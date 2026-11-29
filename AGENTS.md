@@ -37,7 +37,8 @@ being defined.
 
 ## Change Log
 
-- 2026-11-29: Created the standalone public repository for Grocery Organizer.
+- 2026-11-29: Separated Grocery Organizer from `local_python` and published
+  its own public repository.
 - 2026-11-29: Added the requested specification, workflow, units, and validation rules.
 - 2026-11-29: Defined the app purpose as generating a combined grocery list
   from weekly meals.

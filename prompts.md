@@ -4,8 +4,8 @@
 
 - **Entered by:** Carter Kriese
 - **Asked:** Make `Grocery_organizer` its own repository so the project can continue through the repository setup steps.
-- **Changed:** Initialized a local Git repository and created its public GitHub repository; removing the tracked copy from `local_python` and pushing the project are in progress.
-- **Worked:** In progress.
+- **Changed:** Initialized the local Git repository on `master`, created its public GitHub repository, pushed the starter files, and removed the tracked copy from `local_python` without deleting the local project folder.
+- **Worked:** Yes.
 
 ## 2026-11-29
 
