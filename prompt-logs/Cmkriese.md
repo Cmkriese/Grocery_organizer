@@ -81,3 +81,10 @@
 
 **Summary of response:** Updated `spec.md` to define the app as a single-file GitHub Pages web application with Recipes, Weekly Plan, Grocery List, and Purchase sections. Added a clear navigation flow from recipe selection through purchasing groceries. Updated the project prompt history.
 **Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:00 (local time)
+**Prompt:**
+> also under the platfrom and structure section only, please add a budget function. I want it to be some kind of way to enter in a budget, whether they want to spend as little money as possible, or they can choose to spend more depending on their choice. Make this as one of the main sections as well.
+
+**Summary of response:** Added Budget as a main Platform and Structure section in `spec.md`, including entering a budget and choosing between minimum spending or spending up to the chosen budget. Updated the navigation flow and project prompt history.
+**Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`

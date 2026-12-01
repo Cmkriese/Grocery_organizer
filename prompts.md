@@ -2,6 +2,13 @@
 
 ## 2026-12-01
 
+- **Entered by:** William Taylor
+- **Asked:** Add a budget function to the Platform and Structure section, with an entered budget and a choice to spend as little as possible or spend more up to the user's choice.
+- **Changed:** Added Budget as a main section and updated the user navigation flow in `spec.md`.
+- **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
+
+## 2026-12-01
+
 - **Entered by:** Carter Kriese
 - **Asked:** Update the Platform and Structure section to describe a web app, not a desktop app, with the application sections and recipe-to-grocery-purchase flow.
 - **Changed:** Replaced the platform placeholder in `spec.md` with a GitHub Pages web-app structure covering Recipes, Weekly Plan, Grocery List, and Purchase.
