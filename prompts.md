@@ -3,6 +3,13 @@
 ## 2026-12-01
 
 - **Entered by:** Carter Kriese
+- **Asked:** Push all local commits to origin.
+- **Changed:** Merged the latest remote commit with the local commits and pushed them to `origin/master`.
+- **Worked:** Yes. `git diff --check` passed.
+
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
 - **Asked:** Add the proposed topics to the Requirements section.
 - **Changed:** Added initial requirements for recipes, servings, meal planning, grocery lists, budgets, store comparisons, nutrition, persistence, and error handling. Open data and storage decisions remain identified.
 - **Worked:** Yes. `git diff --check` passed; the change remains local because the branch is behind origin and the rebase cleanup issue persists.
@@ -13,6 +20,13 @@
 - **Asked:** Discuss what the Requirements section should cover without writing it yet.
 - **Changed:** No spec changes; provided a planning outline for requirements.
 - **Worked:** Yes. The prompt histories are updated; the prior Git rebase issue still prevents pushing.
+
+## 2026-12-01
+
+- **Entered by:** William Taylor
+- **Asked:** Separate Weekly Meal Plan, Store Comparison, and Nutrition into distinct optional features that users can skip.
+- **Changed:** Split Store Comparison and Nutrition into separate optional sections, marked Weekly Meal Plan optional, and clarified that these features can be skipped independently.
+- **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
 
 ## 2026-12-01
 

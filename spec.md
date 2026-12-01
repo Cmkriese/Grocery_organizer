@@ -58,18 +58,21 @@ The main sections are:
 - **Budget:** Enter a grocery budget and choose whether the app should
   prioritize spending as little as possible or allow spending up to the chosen
   budget.
-- **Weekly Meal Plan:** Organize selected recipes into a plan for the week.
-- **Store Comparison and Nutrition:** Instead of purchasing groceries in the
-  app, compare the generated grocery list's estimated costs across stores such
-  as Walmart, Smith's, Kroger, and Trader Joe's. Track calories and macros for
-  selected recipes and planned meals.
+- **Weekly Meal Plan (optional):** Organize selected recipes into a plan for
+  the week.
+- **Store Comparison (optional):** Instead of purchasing groceries in the app,
+  compare the generated grocery list's estimated costs across stores such as
+  Walmart, Smith's, Kroger, and Trader Joe's.
+- **Nutrition (optional):** Track calories and macros for selected recipes and
+  planned meals.
 
-Users choose recipes, optionally arrange them in a Weekly Meal Plan, set a
-Budget and serving amounts, then review the updated Grocery List and compare
-its cost across stores. They can also review nutrition information. Users can
-navigate between sections at any time; their recipes, plan, budget, serving
-amounts, and grocery list edits remain saved when they leave a section and
-return, so they can resume where they left off.
+Users choose recipes, set a Budget and serving amounts, then review the updated
+Grocery List. They can independently use the optional Weekly Meal Plan, Store
+Comparison, and Nutrition features, or skip any of them without interrupting
+the recipe and grocery-list flow. Users can navigate between sections at any
+time; their recipes, optional plan, budget, serving amounts, and grocery list
+edits remain saved when they leave a section and return, so they can resume
+where they left off.
 
 ## Requirements
 
