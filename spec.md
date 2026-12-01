@@ -7,7 +7,18 @@ combined list of the ingredients and other items they need to buy.
 
 ## Users
 
-To be defined.
+Who will use the app, and what do they already know?
+
+## Screens
+
+What the user sees first, what they click, and what happens. A photo of a paper
+sketch is fine.
+
+## Platform and Structure
+
+A web app (a single `index.html` file on GitHub Pages) or a desktop app (a Python
+app built with Tkinter, CustomTkinter, or PySide6 and started with
+`python app.py`), and the files the project will have.
 
 ## Requirements
 

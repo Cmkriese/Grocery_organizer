@@ -3,6 +3,13 @@
 ## 2026-12-01
 
 - **Entered by:** Carter Kriese
+- **Asked:** Add Users, Screens, and Platform and Structure sections to `spec.md` without writing anything else yet.
+- **Changed:** Added the three requested sections with the supplied guiding questions and choices.
+- **Worked:** Yes. `git diff --check` passed; `spec.md` defines no concrete validation cases.
+
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
 - **Asked:** Add the student-specific prompt-log rules that are not already in `AGENTS.md`.
 - **Changed:** Added the required identity check, per-student append-only log format and location, secret redaction, and per-prompt logging requirements to `AGENTS.md`; created the student's prompt log.
 - **Worked:** Yes. The specification defines no concrete validation cases to rerun.

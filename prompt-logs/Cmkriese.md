@@ -47,3 +47,14 @@
 
 **Summary of response:** Added the student-specific prompt logging workflow to `AGENTS.md`, created this student's log, and updated the project prompt history. No concrete validation cases are listed in `spec.md`.
 **Files changed:** `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 13:17 (local time)
+**Prompt:**
+> - **Users:** Who will use the app, and what do they already know?
+> - **Screens:** What the user sees first, what they click, and what happens. A photo of a paper sketch is fine.
+> - **Platform and structure:** A web app (a single `index.html` file on GitHub Pages) or a desktop app (a Python app built with Tkinter, CustomTkinter, or PySide6 and started with `python app.py`), and the files the project will have.
+>
+> add these sections to the spec file. dont write anything else yet
+
+**Summary of response:** Added the requested sections and their guiding questions to `spec.md`, without filling in the project decisions. Updated the project prompt history.
+**Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
