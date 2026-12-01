@@ -95,3 +95,10 @@
 
 **Summary of response:** Removed the Weekly Plan main section from `spec.md` and updated the Platform and Structure navigation flow to move directly from recipes and budgeting to the grocery list. Updated the project prompt history.
 **Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:07 (local time)
+**Prompt:**
+> make sure as well that if the user goes back into the budget or the recipe per say (just an example) that it saves their progress and they can jump back to where they want to go
+
+**Summary of response:** Updated the Platform and Structure section to state that users can navigate between sections at any time and that recipe details, budget choices, and grocery list edits remain saved when they return. Updated the project prompt history.
+**Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`

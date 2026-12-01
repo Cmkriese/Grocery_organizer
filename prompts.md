@@ -3,6 +3,13 @@
 ## 2026-12-01
 
 - **Entered by:** William Taylor
+- **Asked:** Make sure that if users go back into the budget or a recipe, their progress is saved and they can jump back to where they want to go.
+- **Changed:** Clarified that users can navigate between sections at any time and that recipes, budget choices, and grocery list edits are retained.
+- **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
+
+## 2026-12-01
+
+- **Entered by:** William Taylor
 - **Asked:** Remove the Weekly Plan section from the Platform and Structure section.
 - **Changed:** Removed Weekly Plan and updated the navigation flow in `spec.md`.
 - **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.

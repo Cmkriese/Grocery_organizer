@@ -33,8 +33,9 @@ The main sections are:
 
 Users select or enter Recipes and set a Budget, then generate a Grocery List.
 They can review quantities and totals, adjust the list, and continue to
-Purchase to obtain the groceries. Navigation stays available so users can
-return to recipes or the budget and update them before purchasing.
+Purchase to obtain the groceries. Users can navigate between sections at any
+time; recipes, budget choices, and grocery list edits remain saved when they
+leave a section and return, so they can resume where they left off.
 
 ## Requirements
 
