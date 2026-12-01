@@ -151,3 +151,17 @@
 
 **Summary of response:** Updated the Screens section to allow setting servings per meal, default to two servings, and adjust grocery ingredient quantities to match. Updated the required project history.
 **Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:30 (local time)
+**Prompt:**
+> so we are pivoting from a 3rd party grocery ordering app to more of a multi use app. Instead of doing the purchasing, we want this app to continue to do what we have it doing up until the purchase part. Instead of doing any purchasing, we want it to compare the cost of the grocery list across different store (walmart, smiths, kroger, trader joes etc.), Autoserving adjustments that prompts the user to say how much food they want to make, and it will automatically update the recipe and the grocery lsit accordingly. We want that to be built in to the grocery lsit section. We want the cost comparison to be a feature that is in place of the purcahse that takes the generated grocery lsit and compares. Another feature we want to be added is a saved recipes and favorites section in the recipe prompt. allow the user to access the favorites when choosing a recipe. Thefavorites are chosen by the user, they are not generic. Another feature we want to add is the macro and calorie tracker. Add that in the same section as the price comparison. We also want to add a weekly meal plan feature as well in the same part.
+
+**Summary of response:** Captured the requested shift away from grocery purchasing and the additional planning, serving adjustment, comparison, favorites, and nutrition features. Applied these changes to the Platform and Structure section after the follow-up clarified scope; no app behavior was implemented.
+**Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:30 (local time)
+**Prompt:**
+> I dont want you to make the app yet, but take waht i jsut said and I want oyu to update the platform and structure section in the spec
+
+**Summary of response:** Updated only the Platform and Structure section to replace purchasing with store price comparison and include serving adjustments, user-selected saved favorites, calorie and macro tracking, and a weekly meal plan. No app behavior was implemented.
+**Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`

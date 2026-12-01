@@ -2,6 +2,20 @@
 
 ## 2026-12-01
 
+- **Entered by:** William Taylor
+- **Asked:** Pivot from grocery ordering to a multi-use recipe and grocery planning app with serving adjustments, store price comparison, user-selected saved favorites, nutrition tracking, and a weekly meal plan.
+- **Changed:** After the follow-up clarified scope, updated only the Platform and Structure section in `spec.md`; no app behavior was implemented.
+- **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
+
+## 2026-12-01
+
+- **Entered by:** William Taylor
+- **Asked:** Update only the Platform and Structure section to reflect the features in the prior prompt without building the app.
+- **Changed:** Replaced purchasing with store cost comparison, added serving adjustments, user-saved favorites, calorie and macro tracking, and a weekly meal plan.
+- **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
+
+## 2026-12-01
+
 - **Entered by:** Carter Kriese
 - **Asked:** Let users set recipe serving sizes, defaulting to enough for two people per meal.
 - **Changed:** Added a two-serving default and serving-size control to Screens; ingredient quantities update to match.
