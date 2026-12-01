@@ -73,8 +73,61 @@ return, so they can resume where they left off.
 
 ## Requirements
 
-Record agreed requirements here before implementing app behavior. For each
-feature, specify expected inputs, behavior, outputs, and error handling.
+Each feature must define its inputs, behavior, outputs, and error handling before
+implementation.
+
+### Recipes and Favorites
+
+- Provide the built-in recipe options listed in Screens with names, images, and
+  ingredient lists.
+- Let users add and save their own recipes, then reuse them in future plans.
+- Let users mark their own recipes as favorites and access them while choosing
+  recipes. Favorites are user-selected, not preassigned.
+
+### Serving Sizes and Weekly Meal Plan
+
+- Each selected meal starts at two servings and lets the user adjust the
+  serving size.
+- Update recipe ingredient quantities, grocery-list quantities, and nutrition
+  totals when serving sizes change.
+- Let users arrange selected recipes in an optional weekly meal plan. Users can
+  skip this feature and continue with recipe selection and the grocery list.
+
+### Grocery List
+
+- Generate the list from selected recipes and their serving sizes, combining
+  matching ingredients where possible.
+- Let users mark which items they need; only included items count toward store
+  comparison totals.
+- Show quantities with labeled US customary units. Ingredient-matching and
+  unit-conversion rules still need to be defined.
+
+### Budget and Store Comparison
+
+- Let users enter a grocery budget and choose whether to minimize spending or
+  spend up to the budget.
+- Compare the selected grocery list across Smith's, Walmart, Costco, Sam's
+  Club, Kroger, and Trader Joe's. Update estimated store totals when selected
+  items change. The app does not place orders.
+- Price sources, price freshness, product/package matching, and behavior when a
+  store price is unavailable still need to be defined.
+
+### Nutrition Tracking
+
+- Show calorie and macro information for selected recipes and planned meals.
+- Update nutrition totals when serving sizes change.
+- The nutrition data source, tracked nutrient fields, and behavior when
+  nutrition information is unavailable still need to be defined.
+
+### Saved Progress and Errors
+
+- Keep recipe choices, favorites, serving sizes, budget, weekly plan, and
+  grocery-list edits when users navigate between sections.
+- Save user-created recipes and favorites for future plans. Whether other
+  planning data persists across separate visits or devices still needs to be
+  defined.
+- Clearly identify incomplete recipe information and unavailable price or
+  nutrition data; do not treat unavailable values as zero.
 
 ## Look and Feel
 

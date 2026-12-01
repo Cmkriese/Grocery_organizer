@@ -3,6 +3,13 @@
 ## 2026-12-01
 
 - **Entered by:** Carter Kriese
+- **Asked:** Add the proposed topics to the Requirements section.
+- **Changed:** Added initial requirements for recipes, servings, meal planning, grocery lists, budgets, store comparisons, nutrition, persistence, and error handling. Open data and storage decisions remain identified.
+- **Worked:** Yes. `git diff --check` passed; the change remains local because the branch is behind origin and the rebase cleanup issue persists.
+
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
 - **Asked:** Discuss what the Requirements section should cover without writing it yet.
 - **Changed:** No spec changes; provided a planning outline for requirements.
 - **Worked:** Yes. The prompt histories are updated; the prior Git rebase issue still prevents pushing.

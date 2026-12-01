@@ -179,3 +179,10 @@
 
 **Summary of response:** Prepared a requirements outline for discussion without changing `spec.md`. Updated the required prompt histories; the existing Git state still prevents pushing.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:41 (local time)
+**Prompt:**
+> can you add those to the requirements
+
+**Summary of response:** Added the agreed requirement topics to `spec.md`, marking unresolved price, nutrition, unit-conversion, and persistence details for later definition. The existing Git state still prevents pushing.
+**Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
