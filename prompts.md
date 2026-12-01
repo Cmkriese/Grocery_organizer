@@ -1,5 +1,12 @@
 # Prompts
 
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
+- **Asked:** Add the student-specific prompt-log rules that are not already in `AGENTS.md`.
+- **Changed:** Added the required identity check, per-student append-only log format and location, secret redaction, and per-prompt logging requirements to `AGENTS.md`; created the student's prompt log.
+- **Worked:** Yes. The specification defines no concrete validation cases to rerun.
+
 ## 2026-11-29
 
 - **Entered by:** Carter Kriese

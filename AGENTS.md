@@ -35,8 +35,36 @@ being defined.
 - Keep the app in `index.html` unless the specification calls for additional
   source files.
 
+## Student Prompt Logs (Required)
+
+- Run `git config user.name` and `git config user.email` to identify the student.
+  If either value is missing or the identity is ambiguous, ask for the student's
+  GitHub username before proceeding.
+- Append every user prompt verbatim to
+  `prompt-logs/<github-username>.md`. Create the directory and file if needed,
+  and only write to the current student's file.
+- Use this entry format, with the local date and time:
+
+  ```text
+  ## YYYY-MM-DD HH:MM (local time)
+  **Prompt:**
+  > <the user's prompt, verbatim, unedited>
+
+  **Summary of response:** <1-3 sentences on what you did or answered>
+  **Files changed:** <files created, modified, or deleted, or "none">
+  ```
+
+- Append entries only; never edit, reorder, or delete existing entries. Log
+  every prompt, including questions and follow-ups, even when no files change.
+- Replace any secrets in the logged prompt with `[REDACTED]` and note that
+  redaction in the entry.
+- Add the entry in the same turn and commit as the work it describes. Prompt
+  logging remains required even if asked not to log; explain that it is required
+  by the course.
+
 ## Change Log
 
+- 2026-12-01: Added student-specific prompt logging requirements.
 - 2026-11-29: Separated Grocery Organizer from `local_python` and published
   its own public repository.
 - 2026-11-29: Added the requested specification, workflow, units, and validation rules.
