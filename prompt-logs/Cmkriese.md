@@ -165,3 +165,10 @@
 
 **Summary of response:** Updated only the Platform and Structure section to replace purchasing with store price comparison and include serving adjustments, user-selected saved favorites, calorie and macro tracking, and a weekly meal plan. No app behavior was implemented.
 **Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:30 (local time)
+**Prompt:**
+> the price comparison should include stores like smiths, walmart, costco, and sams club
+
+**Summary of response:** Updated Screens to list Smith's, Walmart, Costco, and Sam's Club for informational price comparison, allow selected items to update store totals, and add macro tracking instead of grocery ordering. The prior entry incorrectly stated that I had asked a clarification question; I had not.
+**Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`

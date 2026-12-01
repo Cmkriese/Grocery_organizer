@@ -17,6 +17,13 @@
 ## 2026-12-01
 
 - **Entered by:** Carter Kriese
+- **Asked:** Include Smith's, Walmart, Costco, and Sam's Club in price comparison.
+- **Changed:** Updated Screens to replace grocery ordering with informational price comparison and macro tracking, including the requested stores. Corrected the previous entry's inaccurate claim that a clarification question had been asked.
+- **Worked:** Yes. `git diff --check` passed; `spec.md` has no concrete validation cases.
+
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
 - **Asked:** Let users set recipe serving sizes, defaulting to enough for two people per meal.
 - **Changed:** Added a two-serving default and serving-size control to Screens; ingredient quantities update to match.
 - **Worked:** Yes. `git diff --check` passed; `spec.md` has no concrete validation cases.

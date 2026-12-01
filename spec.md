@@ -15,23 +15,31 @@ staying within a budget.
 The user moves through these screens:
 
 - **Welcome:** Introduce the grocery-planning process and provide a clear
-  button to begin.
-- **Set Your Budget:** Let the user enter a budget for the grocery plan and
-  continue to recipe selection.
+  button to begin, highlighting meal planning, store price comparison, and
+  nutrition tracking.
+- **Set Your Budget:** Let the user enter a grocery budget and choose whether
+  to minimize spending or spend up to that budget.
 - **Choose Recipes and Meals:** Show built-in recipe cards with a food image
   and name, including pizza, tacos, spaghetti, chicken, rice, breakfast
   burritos, and lunch sandwiches. Selecting a recipe adds its ingredient list
-  to the plan. Let users add recipes and save them in a personal recipe
-  collection so they remain available for future plans. Let users set the
-  serving size for each meal, defaulting to two servings. Adjusting the serving
-  size updates the ingredient quantities used for the grocery list.
-- **Grocery Order:** Show the combined ingredients as an editable checklist.
-  Each item displays its estimated cost; selecting or deselecting an item
-  updates the estimated grocery total.
+  to the plan. Let users save recipes and mark their own favorites for later;
+  favorites are user-selected, not generic defaults. Let users set servings
+  for each meal, defaulting to two servings. Adjusting servings updates recipe
+  quantities and nutrition totals.
+- **Weekly Meal Plan:** Organize selected recipes into a plan for the week.
+- **Grocery List:** Show the combined ingredients as an editable checklist so
+  users can choose which items they need. The list updates when recipe serving
+  sizes change.
+- **Store Comparison and Macro Tracker:** Compare the selected grocery list's
+  estimated costs at Smith's, Walmart, Costco, Sam's Club, Kroger, and Trader
+  Joe's. Let users adjust which items to compare and update store totals when
+  selections change. Show calories and macro information for selected recipes
+  and planned meals. This is for comparison and tracking only; the app does not
+  place grocery orders.
 
 Provide clear navigation between screens and preserve the user's work when
-they move between them. The source of ingredient cost estimates remains to be
-defined.
+they move between them. Sources for store prices and nutrition information
+remain to be defined.
 
 ## Platform and Structure
 

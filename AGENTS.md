@@ -64,6 +64,7 @@ being defined.
 
 ## Change Log
 
+- 2026-12-01: Pivoted Screens from grocery ordering to store price comparison and macro tracking.
 - 2026-12-01: Added adjustable meal servings with a two-serving default to the Screens section in `spec.md`.
 - 2026-12-01: Defined the Screens flow, recipe selection and saving, and grocery cost updates in `spec.md`.
 - 2026-12-01: Added Users, Screens, and Platform and Structure sections to `spec.md`.
