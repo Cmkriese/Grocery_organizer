@@ -3,6 +3,13 @@
 ## 2026-12-01
 
 - **Entered by:** Carter Kriese
+- **Asked:** Pivot the Screens section toward features such as comparing prices across stores and tracking macros.
+- **Changed:** No spec changes yet; pulled the latest changes and asked whether these features should replace or extend the current flow.
+- **Worked:** Awaiting clarification before revising Screens.
+
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
 - **Asked:** Add the discussed recipe images, saved recipe choices, and ingredient-based cost updates to Screens.
 - **Changed:** Confirmed and recorded these details in the Screens section.
 - **Worked:** Yes. `git diff --check` passed; `spec.md` has no concrete validation cases.

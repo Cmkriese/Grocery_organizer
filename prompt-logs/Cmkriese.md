@@ -137,3 +137,10 @@
 
 **Summary of response:** Added the requested recipe-card, saved-recipe, ingredient-selection, and estimated-cost behavior to the Screens section.
 **Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:25 (local time)
+**Prompt:**
+> lets change the screens section. I am pivoting it to be less of an app that orders all the groceries you need to be more an app that has features such as price comparison between different stores and a macro tracker and other features.
+
+**Summary of response:** Pulled the latest changes and asked whether price comparison and macro tracking should replace or extend the existing recipe and budget flow, and what other features to include.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
