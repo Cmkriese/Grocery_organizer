@@ -17,9 +17,22 @@ sketch is fine.
 
 ## Platform and Structure
 
-A web app (a single `index.html` file on GitHub Pages) or a desktop app (a Python
-app built with Tkinter, CustomTkinter, or PySide6 and started with
-`python app.py`), and the files the project will have.
+This is a web-based grocery shopping application hosted on GitHub Pages. The
+application is implemented in a single `index.html` file.
+
+The main sections are:
+
+- **Recipes:** Browse or enter the recipes the user plans to prepare.
+- **Weekly Plan:** Select recipes and assign them to the days of the week.
+- **Grocery List:** Review and edit the combined ingredients needed for the
+  selected recipes and stay within the planned budget.
+- **Purchase:** Use the grocery list to purchase the needed items through a
+  connected grocery service or an exported shopping list.
+
+Users move from Recipes to their Weekly Plan, then generate a Grocery List.
+They can review quantities and totals, adjust the list, and continue to
+Purchase to obtain the groceries. Navigation stays available so users can
+return to recipes or the weekly plan and update them before purchasing.
 
 ## Requirements
 

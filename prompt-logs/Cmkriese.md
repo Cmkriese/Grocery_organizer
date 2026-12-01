@@ -72,3 +72,12 @@
 
 **Summary of response:** Pulled the latest commits from `origin/master`, fast-forwarding to `277f3aa`. Updated the required project prompt history.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 13:56 (local time)
+**Prompt:**
+> update the platform and structure section in the spec to be a web app and not a desktop app.
+>
+> Update the Platform and Structure section of the existing specification to reflect a web-based grocery shopping application centered around recipes. Clearly describe the platform, main application sections, navigation, and how users move from selecting recipes to generating a grocery list and purchasing groceries. Keep the section simple, clear, and consistent with the rest of the specification.
+
+**Summary of response:** Updated `spec.md` to define the app as a single-file GitHub Pages web application with Recipes, Weekly Plan, Grocery List, and Purchase sections. Added a clear navigation flow from recipe selection through purchasing groceries. Updated the project prompt history.
+**Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`

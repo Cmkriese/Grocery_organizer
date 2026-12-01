@@ -3,6 +3,13 @@
 ## 2026-12-01
 
 - **Entered by:** Carter Kriese
+- **Asked:** Update the Platform and Structure section to describe a web app, not a desktop app, with the application sections and recipe-to-grocery-purchase flow.
+- **Changed:** Replaced the platform placeholder in `spec.md` with a GitHub Pages web-app structure covering Recipes, Weekly Plan, Grocery List, and Purchase.
+- **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
+
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
 - **Asked:** Pull the recent commits from GitHub.
 - **Changed:** Pulled the latest commits from `origin/master`; the branch fast-forwarded to `277f3aa`.
 - **Worked:** Yes. Updated the required prompt histories; `git diff --check` passed.
