@@ -144,3 +144,10 @@
 
 **Summary of response:** Pulled the latest changes and asked whether price comparison and macro tracking should replace or extend the existing recipe and budget flow, and what other features to include.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:26 (local time)
+**Prompt:**
+> i want the choosing recipes and meals to allow you to set the serving size and default to the amount of servings needed to feed 2 people for a meal
+
+**Summary of response:** Updated the Screens section to allow setting servings per meal, default to two servings, and adjust grocery ingredient quantities to match. Updated the required project history.
+**Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`

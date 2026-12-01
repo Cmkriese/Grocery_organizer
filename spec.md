@@ -22,7 +22,9 @@ The user moves through these screens:
   and name, including pizza, tacos, spaghetti, chicken, rice, breakfast
   burritos, and lunch sandwiches. Selecting a recipe adds its ingredient list
   to the plan. Let users add recipes and save them in a personal recipe
-  collection so they remain available for future plans.
+  collection so they remain available for future plans. Let users set the
+  serving size for each meal, defaulting to two servings. Adjusting the serving
+  size updates the ingredient quantities used for the grocery list.
 - **Grocery Order:** Show the combined ingredients as an editable checklist.
   Each item displays its estimated cost; selecting or deselecting an item
   updates the estimated grocery total.

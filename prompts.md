@@ -3,6 +3,13 @@
 ## 2026-12-01
 
 - **Entered by:** Carter Kriese
+- **Asked:** Let users set recipe serving sizes, defaulting to enough for two people per meal.
+- **Changed:** Added a two-serving default and serving-size control to Screens; ingredient quantities update to match.
+- **Worked:** Yes. `git diff --check` passed; `spec.md` has no concrete validation cases.
+
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
 - **Asked:** Pivot the Screens section toward features such as comparing prices across stores and tracking macros.
 - **Changed:** No spec changes yet; pulled the latest changes and asked whether these features should replace or extend the current flow.
 - **Worked:** Awaiting clarification before revising Screens.
