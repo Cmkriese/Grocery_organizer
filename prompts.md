@@ -3,6 +3,13 @@
 ## 2026-12-01
 
 - **Entered by:** William Taylor
+- **Asked:** Remove the Weekly Plan section from the Platform and Structure section.
+- **Changed:** Removed Weekly Plan and updated the navigation flow in `spec.md`.
+- **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
+
+## 2026-12-01
+
+- **Entered by:** William Taylor
 - **Asked:** Add a budget function to the Platform and Structure section, with an entered budget and a choice to spend as little as possible or spend more up to the user's choice.
 - **Changed:** Added Budget as a main section and updated the user navigation flow in `spec.md`.
 - **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.

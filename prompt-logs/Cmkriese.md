@@ -88,3 +88,10 @@
 
 **Summary of response:** Added Budget as a main Platform and Structure section in `spec.md`, including entering a budget and choosing between minimum spending or spending up to the chosen budget. Updated the navigation flow and project prompt history.
 **Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:05 (local time)
+**Prompt:**
+> lets get rid of the weekly plan section.
+
+**Summary of response:** Removed the Weekly Plan main section from `spec.md` and updated the Platform and Structure navigation flow to move directly from recipes and budgeting to the grocery list. Updated the project prompt history.
+**Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
