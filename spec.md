@@ -23,8 +23,10 @@ application is implemented in a single `index.html` file.
 The main sections are:
 
 - **Recipes:** Browse or enter the recipes the user plans to prepare.
-- **Grocery List:** Review and edit the combined ingredients needed for the
-  selected recipes and stay within the planned budget.
+- **Grocery List:** Show recipe ingredients as an editable checklist. Users
+  decide which suggested items they need to buy, such as by leaving out items
+  they already have or do not need. Do not assume every suggested item must be
+  purchased; include only items the user marks as needed.
 - **Budget:** Enter a grocery budget and choose whether the app should
   prioritize spending as little as possible or allow spending up to the chosen
   budget.

@@ -102,3 +102,10 @@
 
 **Summary of response:** Updated the Platform and Structure section to state that users can navigate between sections at any time and that recipe details, budget choices, and grocery list edits remain saved when they return. Updated the project prompt history.
 **Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:09 (local time)
+**Prompt:**
+> under the grocery list section, iwant it to almost be like a check list that is editable by the user to check whether or not they need the specific item that was suggested from the recipe. Maybe they already have that certain item or they dont need it. Make it so that it does not jsut automatically assume that everything needs to be bought
+
+**Summary of response:** Updated the Grocery List description in `spec.md` to make recipe-suggested ingredients an editable checklist. Users decide which items need to be purchased, excluding items they already have or do not need. Updated the project prompt history.
+**Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`

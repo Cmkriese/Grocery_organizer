@@ -3,6 +3,13 @@
 ## 2026-12-01
 
 - **Entered by:** William Taylor
+- **Asked:** Make the Grocery List an editable checklist so users can decide whether they need each recipe-suggested item, rather than assuming everything must be bought.
+- **Changed:** Updated the Grocery List description in `spec.md` to let users exclude items they already have or do not need, and include only items marked as needed.
+- **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
+
+## 2026-12-01
+
+- **Entered by:** William Taylor
 - **Asked:** Make sure that if users go back into the budget or a recipe, their progress is saved and they can jump back to where they want to go.
 - **Changed:** Clarified that users can navigate between sections at any time and that recipes, budget choices, and grocery list edits are retained.
 - **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
