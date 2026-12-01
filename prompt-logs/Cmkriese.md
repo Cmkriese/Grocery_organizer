@@ -109,3 +109,31 @@
 
 **Summary of response:** Updated the Grocery List description in `spec.md` to make recipe-suggested ingredients an editable checklist. Users decide which items need to be purchased, excluding items they already have or do not need. Updated the project prompt history.
 **Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:00 (local time)
+**Prompt:**
+> lets work only in the screens section. i want you to help me plan first what the screen could look like so that the user has an easy smooth transition. The flow of the screens should start with a welcome page move on to a set your budget page and then a choose your recipes and meals page and finally to a list of your grocery order
+
+**Summary of response:** Prepared a screen-flow proposal for discussion without changing the app specification. The attempted pull was denied, so no remote changes were pulled.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:08 (local time)
+**Prompt:**
+> i want to edit the choose recipes and meals page to have already set recipes for some basic meals. I want the recipes that i add to be saveable so that they remain an option to choose from in the future. I want some of those already included recipes to be pizza, tacos, spagetti, chicken, rice, breakfast burritos, lunch sandwiches, etc
+
+**Summary of response:** Updated the Screens section with built-in basic recipe choices and a personal recipe collection for recipes users save for future plans. Pulled the latest GitHub changes before editing.
+**Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:08 (local time)
+**Prompt:**
+> also for the screen with the recipes i want the recipes that are already included to have a good image of what the food looks like and the name of it. By clicking on the meal the user is choosing that list of food items. I want the user in the end to adjust the items they are purchasing by clicking on the ingredient in the list and thus change the cost
+
+**Summary of response:** Specified recipe cards with images and names, adding a selected recipe's ingredients, and an editable grocery checklist that recalculates the estimated total when item selection changes.
+**Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 14:08 (local time)
+**Prompt:**
+> can you add this to screens now.
+
+**Summary of response:** Added the requested recipe-card, saved-recipe, ingredient-selection, and estimated-cost behavior to the Screens section.
+**Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`

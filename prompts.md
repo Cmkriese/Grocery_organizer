@@ -2,6 +2,27 @@
 
 ## 2026-12-01
 
+- **Entered by:** Carter Kriese
+- **Asked:** Add the discussed recipe images, saved recipe choices, and ingredient-based cost updates to Screens.
+- **Changed:** Confirmed and recorded these details in the Screens section.
+- **Worked:** Yes. `git diff --check` passed; `spec.md` has no concrete validation cases.
+
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
+- **Asked:** Add starter recipe choices and let users save custom recipes for future plans.
+- **Changed:** Expanded the Screens section to describe built-in recipes, selecting their ingredients, and saving user-added recipes for later.
+- **Worked:** Yes. `git diff --check` passed; `spec.md` has no concrete validation cases.
+
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
+- **Asked:** Show names and images on included recipes, add their ingredients when selected, and let grocery-list selections change the cost.
+- **Changed:** Added recipe-card images and names, ingredient selection, and estimated-cost updates to the Screens section.
+- **Worked:** Yes. `git diff --check` passed; `spec.md` has no concrete validation cases.
+
+## 2026-12-01
+
 - **Entered by:** William Taylor
 - **Asked:** Make the Grocery List an editable checklist so users can decide whether they need each recipe-suggested item, rather than assuming everything must be bought.
 - **Changed:** Updated the Grocery List description in `spec.md` to let users exclude items they already have or do not need, and include only items marked as needed.
@@ -34,6 +55,13 @@
 - **Asked:** Update the Platform and Structure section to describe a web app, not a desktop app, with the application sections and recipe-to-grocery-purchase flow.
 - **Changed:** Replaced the platform placeholder in `spec.md` with a GitHub Pages web-app structure covering Recipes, Weekly Plan, Grocery List, and Purchase.
 - **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
+
+## 2026-12-01
+
+- **Entered by:** Carter Kriese
+- **Asked:** Plan the Screens section around a welcome page, budget page, recipe-and-meal selection page, and grocery order list, with an easy transition between screens.
+- **Changed:** No app specification changes yet; prepared a screen-flow proposal for discussion. The requested pull was denied, so the repository was not updated from GitHub.
+- **Worked:** Planning response provided; no validation cases are defined in `spec.md`.
 
 ## 2026-12-01
 

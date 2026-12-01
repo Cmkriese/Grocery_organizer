@@ -64,6 +64,7 @@ being defined.
 
 ## Change Log
 
+- 2026-12-01: Defined the Screens flow, recipe selection and saving, and grocery cost updates in `spec.md`.
 - 2026-12-01: Added Users, Screens, and Platform and Structure sections to `spec.md`.
 - 2026-12-01: Added student-specific prompt logging requirements.
 - 2026-11-29: Separated Grocery Organizer from `local_python` and published

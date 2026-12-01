@@ -12,8 +12,24 @@ staying within a budget.
 
 ## Screens
 
-What the user sees first, what they click, and what happens. A photo of a paper
-sketch is fine.
+The user moves through these screens:
+
+- **Welcome:** Introduce the grocery-planning process and provide a clear
+  button to begin.
+- **Set Your Budget:** Let the user enter a budget for the grocery plan and
+  continue to recipe selection.
+- **Choose Recipes and Meals:** Show built-in recipe cards with a food image
+  and name, including pizza, tacos, spaghetti, chicken, rice, breakfast
+  burritos, and lunch sandwiches. Selecting a recipe adds its ingredient list
+  to the plan. Let users add recipes and save them in a personal recipe
+  collection so they remain available for future plans.
+- **Grocery Order:** Show the combined ingredients as an editable checklist.
+  Each item displays its estimated cost; selecting or deselecting an item
+  updates the estimated grocery total.
+
+Provide clear navigation between screens and preserve the user's work when
+they move between them. The source of ingredient cost estimates remains to be
+defined.
 
 ## Platform and Structure
 
