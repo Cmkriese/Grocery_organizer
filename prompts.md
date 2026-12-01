@@ -3,6 +3,13 @@
 ## 2026-12-01
 
 - **Entered by:** William Taylor
+- **Asked:** Separate Weekly Meal Plan, Store Comparison, and Nutrition into distinct optional features that users can skip.
+- **Changed:** Split Store Comparison and Nutrition into separate optional sections, marked Weekly Meal Plan optional, and clarified that these features can be skipped independently.
+- **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
+
+## 2026-12-01
+
+- **Entered by:** William Taylor
 - **Asked:** Pivot from grocery ordering to a multi-use recipe and grocery planning app with serving adjustments, store price comparison, user-selected saved favorites, nutrition tracking, and a weekly meal plan.
 - **Changed:** After the follow-up clarified scope, updated only the Platform and Structure section in `spec.md`; no app behavior was implemented.
 - **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
