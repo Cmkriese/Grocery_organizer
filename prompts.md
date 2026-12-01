@@ -2,6 +2,13 @@
 
 ## 2026-12-01
 
+- **Entered by:** William Taylor
+- **Asked:** Change the Users section under the spec to describe people who already have recipes in mind and need to buy groceries with a budget in mind.
+- **Changed:** Updated `spec.md` with the requested Users description and the existing placeholder text was replaced.
+- **Worked:** Yes. `git diff --check` passed; no numbered validation cases exist in `spec.md`.
+
+## 2026-12-01
+
 - **Entered by:** Carter Kriese
 - **Asked:** Add Users, Screens, and Platform and Structure sections to `spec.md` without writing anything else yet.
 - **Changed:** Added the three requested sections with the supplied guiding questions and choices.

@@ -58,3 +58,10 @@
 
 **Summary of response:** Added the requested sections and their guiding questions to `spec.md`, without filling in the project decisions. Updated the project prompt history.
 **Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-01 13:48 (local time)
+**Prompt:**
+> change the users section under the spec to be people who already have recipes in mind that need to buy groceries with a budget in mind
+
+**Summary of response:** Replaced the Users placeholder in `spec.md` with a description of users who already have recipes and need to buy groceries within a budget. Updated the project prompt history.
+**Files changed:** `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`

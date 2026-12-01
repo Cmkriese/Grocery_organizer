@@ -7,7 +7,8 @@ combined list of the ingredients and other items they need to buy.
 
 ## Users
 
-Who will use the app, and what do they already know?
+People who already have recipes in mind and need to buy groceries while
+staying within a budget.
 
 ## Screens
 
