@@ -1,5 +1,12 @@
 # Prompts
 
+## 2026-12-02
+
+- **Entered by:** Carter Kriese
+- **Asked:** Pull new changes.
+- **Changed:** Checked the project specification and Git state, then pulled `origin/master`; it was already up to date.
+- **Worked:** Yes. The working tree was clean before the required prompt-history updates.
+
 ## 2026-12-01
 
 - **Entered by:** Carter Kriese
