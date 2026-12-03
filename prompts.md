@@ -3,6 +3,11 @@
 ## 2026-12-03
 
 - **Entered by:** Carter Kriese
+- **Asked:** build phase 2
+- **Changed:** Completed the Phase 2 core planning flow in `index.html`, including starter and saved recipes, editing, favorites, serving controls, budget preferences, editable grocery items, and browser-local persistence. Updated `spec.md` with the related behavior and marked Phase 2 complete.
+- **Worked:** Yes. Browser checks covered recipe rendering and editing, favorites, serving-scaled ingredient merging, budget and grocery-list persistence, input errors, six-section navigation, narrow-screen layout, and no third-party requests.
+
+- **Entered by:** Carter Kriese
 - **Asked:** can you build phase 1 now
 - **Changed:** Completed the Phase 1 foundation in `index.html` and defined data sources, local-only persistence, ingredient matching, unit conversions, missing-data behavior, and expected validation results in `spec.md`. No live prices or nutrition values were added because recipes do not yet have ingredient quantities and no price market was specified.
 - **Worked:** Yes. `git diff --check`, HTML structure checks, direct-link and browser-history navigation checks, and a narrow-screen layout check passed.

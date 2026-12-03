@@ -64,6 +64,9 @@ being defined.
 
 ## Change Log
 
+- 2026-12-03: Completed Phase 2 with editable and saved recipes, personal
+  favorites, serving-scaled grocery lists, budget preferences, and
+  browser-local persistence in `index.html`.
 - 2026-12-03: Completed Phase 1 by defining shared/local data, source and
   matching rules, validation expectations, and the single-page navigation
   foundation in `index.html`.
