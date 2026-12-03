@@ -18,3 +18,10 @@
 
 **Summary of response:** Explained the feasibility and tradeoffs of manually curated, dated price snapshots versus automated, authorized retailer data access. No app or specification changes were requested.
 **Files changed:** prompts.md, prompt-logs/billiamtaylor.md
+
+## 2026-12-03 14:23 (local time)
+**Prompt:**
+> can we give you screenshots of prices from different places and you update that dependig on where we got the screenshot from?
+
+**Summary of response:** Confirmed that identifiable price screenshots can be used to create dated local price snapshots and listed the product, package, retailer, market, price, and check-date details needed.
+**Files changed:** prompts.md, prompt-logs/billiamtaylor.md

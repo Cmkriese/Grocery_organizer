@@ -3,6 +3,11 @@
 ## 2026-12-03
 
 - **Entered by:** William Taylor
+- **Asked:** can we give you screenshots of prices from different places and you update that dependig on where we got the screenshot from?
+- **Changed:** Confirmed that price screenshots can be transcribed into dated local snapshots when the retailer, market, product, package size, price, and check date are identifiable.
+- **Worked:** Yes. Explained what information is needed; no app or specification changes were requested.
+
+- **Entered by:** William Taylor
 - **Asked:** is it possible for you to pull prices from the walmart, smiths, or costco website to bring prices into this website?
 - **Changed:** Explained the difference between curated dated price snapshots and automatic live pricing, and the need for authorized data sources and secure credential handling.
 - **Worked:** Yes. Provided a feasibility answer; no app or specification changes were requested.
