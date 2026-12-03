@@ -134,7 +134,14 @@ implementation.
 
 ## Look and Feel
 
-To be defined.
+Use a friendly, food-focused style with a clean layout, readable text, and
+consistent navigation between sections. Show recipes as image-and-name cards,
+with selection and personal-favorite states easy to recognize. Make the grocery
+list a scannable checklist with clear checked and unchecked states, quantities,
+and costs. Present the budget and any store-comparison or nutrition details
+clearly, and label displayed amounts with US customary units or US dollars as
+appropriate. Keep optional features visibly separate and mark them as
+optional, so users can focus on the core recipe and grocery-list flow.
 
 ## Data
 

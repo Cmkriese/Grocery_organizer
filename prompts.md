@@ -1,5 +1,12 @@
 # Prompts
 
+## 2026-12-03
+
+- **Entered by:** William Taylor
+- **Asked:** Look at the rest of the spec and update the Look and Feel section based on how the rest of the spec is.
+- **Changed:** Defined a friendly, food-focused visual style with clear recipe cards, checklist states, labeled amounts, and distinct optional features.
+- **Worked:** Yes. `git diff --check` passed; `spec.md` contains no concrete validation test cases.
+
 ## 2026-12-02
 
 - **Entered by:** Carter Kriese
