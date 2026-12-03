@@ -8,6 +8,9 @@ Date: 2026-12-03
 - Checked responsive layout at 320 px, 768 px, and 1280 px; no horizontal
   overflow was found.
 - No uncaught page errors or third-party HTTP(S) requests were observed.
+- Reran all 18 specification cases after adding the Smith's catalog. All
+  runnable browser assertions passed; cases requiring an isolated profile,
+  market-specific price records, or complete USDA records remain partial.
 
 ## Specification cases
 
@@ -22,7 +25,7 @@ Date: 2026-12-03
 | 7. Incompatible units | Pass | Volume/weight, can/package, and differing package sizes stay separate. |
 | 8. Serving and grocery updates | Pass | Default servings, scaling, checklist edits, custom items, removal, and persistence. |
 | 9. Budget entry | Pass | Valid, zero, and blank budgets; spending strategy persistence; invalid negative and over-precision values. |
-| 10. Price availability | Partial | No snapshots are bundled. Unavailable prices and totals are explicit and never `$0`; current/stale snapshot branches cannot be exercised without records. |
+| 10. Price availability | Partial | Smith's prices are displayed as reference-only because the market is unspecified; totals remain unavailable and never `$0`. Current/stale market-specific snapshot branches cannot be exercised. |
 | 11. Nutrition availability | Partial | No USDA records are bundled. Missing ingredients produce an unavailable result without partial totals; complete-record calculations cannot be exercised. |
 | 12. Persistence and privacy | Partial | Local persistence, blocked-storage warning, and no third-party requests verified. Separate-profile isolation could not be tested in this browser environment. |
 | 13. Storage errors | Pass | Corrupt JSON triggers a warning, remains untouched, and does not prevent session use. |
@@ -30,6 +33,7 @@ Date: 2026-12-03
 | 15. Store comparison | Pass | Needed-item counts update; all six stores show unavailable totals without zero prices. |
 | 16. Nutrition tracking | Partial | Missing-record behavior and affected ingredients verified; complete source-record calculations cannot be exercised without bundled records. |
 | 17. Phase 3 persistence and privacy | Pass | Weekday assignments remain local after reload; no third-party requests observed. |
+| 18. Categorized price catalog | Pass | All 19 listed prices appear under the six categories; Pantry is empty, the date and required product fields display, and the conditional Soda entry is excluded from totals. |
 
 ## Release status
 

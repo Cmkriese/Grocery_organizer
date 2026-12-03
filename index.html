@@ -764,7 +764,7 @@
       <p class="eyebrow">A calmer way to plan</p>
       <h2 id="welcome-title">Make a meal plan that works for you.</h2>
       <p class="lead">Choose recipes, set your budget, and build a grocery list you can adjust to fit what you already have.</p>
-      <div class="notice">Recipe choices, servings, budget settings, and grocery-list edits are saved in this browser profile. Prices remain unavailable until verified store data is added.</div>
+      <div class="notice">Recipe choices, servings, budget settings, and grocery-list edits are saved in this browser profile. Smith's reference prices are listed in comparison; store totals need an exact market and product/package match.</div>
       <div class="actions">
         <a class="button" href="#budget">Set your budget</a>
         <a class="button button-secondary" href="#recipes">Explore recipes</a>
@@ -893,13 +893,18 @@
     <section class="screen" id="comparison" data-screen aria-labelledby="comparison-title" hidden>
       <p class="eyebrow">Optional features</p>
       <h2 id="comparison-title">Store comparison and nutrition</h2>
+      <div class="tracking-section" aria-labelledby="price-catalog-title">
+        <h3 id="price-catalog-title">Smith's price database</h3>
+        <p class="panel-note">User-provided prices marked verified by the requester, last updated 2026-12-03. The market was not specified, so these entries are reference-only and are not used in store totals. The generic soda offer also needs product/package and coupon-eligibility verification.</p>
+        <div id="smiths-price-catalog" class="feature-grid" aria-label="Smith's prices by category"></div>
+      </div>
       <div class="tracking-section" aria-labelledby="store-comparison-title">
         <h3 id="store-comparison-title">Store comparison</h3>
         <p class="panel-note">Only grocery items marked as needed are compared. Totals require a current, exact product and package match for every selected item.</p>
         <div class="field market-field">
           <label for="comparison-market">Price snapshot market</label>
           <select id="comparison-market" disabled>
-            <option value="">No verified market data bundled</option>
+            <option value="">No market-specific price data bundled</option>
           </select>
         </div>
         <p id="comparison-summary" class="notice" role="status" aria-live="polite"></p>
@@ -1011,7 +1016,43 @@
 
     const WEEK_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
     const STORE_NAMES = ["Smith's", "Walmart", "Costco", "Sam's Club", "Kroger", "Trader Joe's"];
-    const PRICE_SNAPSHOTS = [];
+    const PRICE_CATEGORIES = ["Dairy", "Meat", "Produce", "Grains", "Pantry", "Beverages"];
+    const smithsPrice = (category, itemName, brand, quantity, unit, packageSize, priceUSD, saleTerms = "") => ({
+      category,
+      itemName,
+      brand,
+      quantity,
+      store: "Smith's",
+      market: "Not specified",
+      unit,
+      packageSize,
+      priceUSD,
+      checkedOn: "2026-12-03",
+      lastUpdated: "2026-12-03",
+      comparisonEligible: false,
+      saleTerms
+    });
+    const PRICE_SNAPSHOTS = [
+      smithsPrice("Dairy", "Whole milk", "Not specified", "1 gallon", "package", "1 gallon", 4.09),
+      smithsPrice("Dairy", "2% milk", "Not specified", "1/2 gallon", "package", "1/2 gallon", 2.69),
+      smithsPrice("Dairy", "Large white eggs", "Not specified", "12 count", "package", "12 count", 1.79),
+      smithsPrice("Dairy", "Unsalted butter", "Not specified", "16 oz", "package", "16 oz", 3.39),
+      smithsPrice("Dairy", "Cream cheese", "Not specified", "8 oz", "package", "8 oz", 2.49),
+      smithsPrice("Meat", "Chicken breast", "Not specified", "per lb", "lb", "", 3.99),
+      smithsPrice("Meat", "Ground beef 85/15", "Not specified", "per lb", "lb", "", 7.49),
+      smithsPrice("Meat", "Ground beef 80/20", "Not specified", "1 lb", "package", "1 lb", 7.29),
+      smithsPrice("Produce", "Bananas", "Not specified", "per lb", "lb", "", 0.59),
+      smithsPrice("Produce", "Cosmic Crisp apples", "Not specified", "per lb", "lb", "", 2.79),
+      smithsPrice("Produce", "Strawberries", "Not specified", "1 lb", "package", "1 lb", 4.79),
+      smithsPrice("Produce", "Russet potatoes", "Not specified", "5 lb bag", "package", "5 lb bag", 2.69),
+      smithsPrice("Produce", "Yellow onions", "Not specified", "per lb", "lb", "", 0.99),
+      smithsPrice("Produce", "Iceberg lettuce", "Not specified", "1 head", "head", "1 head", 2.59),
+      smithsPrice("Produce", "Romaine lettuce hearts", "Not specified", "18 oz", "package", "18 oz", 4.79),
+      smithsPrice("Grains", "White bread", "Grandma Sycamore's", "24 oz", "package", "24 oz", 4.69),
+      smithsPrice("Beverages", "Purified water", "Kroger", "40 bottles", "package", "40 bottles", 5.29),
+      smithsPrice("Beverages", "Coca-Cola cans", "Coca-Cola", "12-pack", "package", "12-pack", 11.99),
+      smithsPrice("Beverages", "Soda", "Not specified", "Not specified", "package", "Not specified", 3.99, "Weekly digital deal; coupon eligibility must be verified.")
+    ];
     const NUTRITION_RECORDS = [];
 
     const UNIT_ALIASES = {
@@ -1703,7 +1744,8 @@
     }
 
     function priceRecordMatches(record, store, item) {
-      return record.store === store &&
+      return record.comparisonEligible === true &&
+        record.store === store &&
         normalizeText(record.market) === normalizeText(state.comparisonMarket) &&
         normalizeText(record.itemName) === normalizeText(item.name) &&
         unitInfo(record.unit).unit === unitInfo(item.unit).unit &&
@@ -1751,16 +1793,64 @@
       return { status: "unavailable", reason: "No exact current price snapshot is available." };
     }
 
+    function renderPriceCatalog() {
+      const container = document.getElementById("smiths-price-catalog");
+      container.replaceChildren();
+
+      PRICE_CATEGORIES.forEach((category) => {
+        const card = document.createElement("article");
+        card.className = "feature-card";
+        const heading = document.createElement("h4");
+        heading.textContent = category;
+        card.append(heading);
+
+        const products = PRICE_SNAPSHOTS.filter((record) =>
+          record.store === "Smith's" && record.category === category
+        );
+        if (products.length === 0) {
+          const empty = document.createElement("p");
+          empty.textContent = "No verified products yet.";
+          card.append(empty);
+        } else {
+          const list = document.createElement("ul");
+          products.forEach((record) => {
+            const item = document.createElement("li");
+            const product = document.createElement("strong");
+            product.textContent = record.itemName;
+            const details = document.createElement("p");
+            details.textContent = `Brand: ${record.brand} · Quantity: ${record.quantity} · Retailer: ${record.store} · Price: ${new Intl.NumberFormat("en-US", {
+              style: "currency",
+              currency: "USD"
+            }).format(record.priceUSD)} USD · Last updated: ${record.lastUpdated}.`;
+            item.append(product, details);
+
+            const status = document.createElement("p");
+            status.textContent = "Reference only: market not specified; excluded from store totals.";
+            item.append(status);
+            if (record.saleTerms) {
+              const sale = document.createElement("p");
+              sale.textContent = record.saleTerms;
+              item.append(sale);
+            }
+            list.append(item);
+          });
+          card.append(list);
+        }
+        container.append(card);
+      });
+    }
+
     function renderComparison() {
       const market = document.getElementById("comparison-market");
       const previousMarket = state.comparisonMarket;
       const markets = Array.from(new Set(PRICE_SNAPSHOTS
+        .filter((record) => record.comparisonEligible === true)
         .map((record) => typeof record.market === "string" ? record.market.trim() : "")
         .filter(Boolean))).sort((left, right) => left.localeCompare(right));
       market.replaceChildren();
       const prompt = document.createElement("option");
       prompt.value = "";
-      prompt.textContent = markets.length === 0 ? "No verified market data bundled" : "Select a market";
+      prompt.textContent = markets.length === 0 ? "No market-specific price data bundled" : "Select a market";
       market.append(prompt);
       markets.forEach((name) => {
         const option = document.createElement("option");
@@ -1981,7 +2071,7 @@
         ? "Spending preference: minimize spending."
         : "Spending preference: spend up to the budget.";
       document.getElementById("budget-message").textContent =
-        `${amount} ${strategy} Cost totals and budget fit remain unavailable until verified prices exist.`;
+        `${amount} ${strategy} Cost totals and budget fit remain unavailable until exact market-matched prices exist.`;
     }
 
     function renderAll() {
@@ -1990,6 +2080,7 @@
       renderGroceryList();
       renderWeeklyPlan();
       renderBudget();
+      renderPriceCatalog();
       renderComparison();
       renderNutrition();
     }
@@ -2186,7 +2277,7 @@
       saveState();
       setMessage("budget-error", "", false);
       renderBudget();
-      setMessage("app-status", "Budget and spending preference saved. Cost totals are unavailable until verified prices exist.", false);
+      setMessage("app-status", "Budget and spending preference saved. Cost totals are unavailable until exact market-matched prices exist.", false);
     }
 
     function handleRecipeSubmit(event) {

@@ -4,8 +4,13 @@
 
 - **Entered by:** William Taylor
 - **Asked:** Update the grocery price database using the listed Smith's prices, grouped into six categories, and make the website use the data.
-- **Changed:** No price records added yet; requested the missing market, verification date, and exact soda product/package details needed for reliable exact-match records.
-- **Worked:** Awaiting clarification. No location, date, brand, or product details were invented.
+- **Changed:** Added the 19 listed prices to a six-category Smith's catalog in `index.html`, with brand, quantity, retailer, USD price, and 2026-12-03 update date. Added market and sale eligibility handling so unspecified-market prices and the generic soda deal stay out of comparison totals.
+- **Worked:** Yes. The catalog displays the listed data. Comparison totals remain unavailable until an exact market is supplied; the soda entry is labeled as a conditional digital deal.
+
+- **Entered by:** William Taylor
+- **Asked:** smithsMarket=no address needed; dateChecked=2026/12/03; sodaDetails=just keep it as is
+- **Changed:** Recorded the provided date, left the market unspecified, and retained the generic $3.99 soda deal as a conditional reference entry.
+- **Worked:** Yes. The unspecified market and soda terms are shown transparently and are not used in store totals.
 
 - **Entered by:** William Taylor
 - **Asked:** can we give you screenshots of prices from different places and you update that dependig on where we got the screenshot from?

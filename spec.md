@@ -149,11 +149,16 @@ implementation.
 - Store a nonnegative budget in US dollars and the selected spending strategy.
   The amount may be left blank; when provided, accept zero or a positive
   amount with no more than two decimal places.
-  Until verified price records are available, clearly report that costs and
-  budget fit are unavailable; do not claim to optimize or validate spending.
+  Until current, exact market-matched price records are available, clearly
+  report that costs and budget fit are unavailable; do not claim to optimize
+  or validate spending.
 - Compare the selected grocery list across Smith's, Walmart, Costco, Sam's
   Club, Kroger, and Trader Joe's. Update estimated store totals when selected
   items change. The app does not place orders.
+- Show a local Smith's price catalog organized into Dairy, Meat, Produce,
+  Grains, Pantry, and Beverages. For each listed price, show product name,
+  brand (or "Not specified"), quantity/package, retailer, USD price, and last
+  updated date. Do not add entries without a listed price.
 - The grocery-list "needed" checkboxes determine which items are compared.
   Show each store's current matched-item count and total. A total is available
   only when every needed item has an exact current price record for its store,
@@ -201,8 +206,9 @@ implementation.
 3. **Add optional planning and tracking (complete):** Implement the optional
    weekday meal plan, store comparison, and nutrition tracking. Keep each
    feature skippable and update its displayed quantities or totals when
-   relevant selections change. Until verified price and nutrition records are
-   bundled, show explicit unavailable states rather than fabricated values.
+   relevant selections change. Until market-matched price and complete
+   nutrition records are bundled, show explicit unavailable states rather than
+   fabricated values.
 4. **Validate and release:** Run the agreed validation cases, including
    incomplete recipe data and unavailable price or nutrition information.
    Check navigation and presentation across supported screen sizes and
@@ -240,10 +246,11 @@ optional, so users can focus on the core recipe and grocery-list flow.
 
 ### Price Data
 
-- Use Walmart as the first planned price source. Price records are curated
-  snapshots of public product listings, not live quotes. Each record must
-  identify the product and package size, market/store, price in US dollars, and
-  date checked.
+- Put Smith's first in the local retailer catalog. Price records are curated
+  snapshots, not live quotes. Each record identifies the category, product,
+  brand (or "Not specified"), quantity/package, retailer, market, price in US
+  dollars, and date checked/last updated. Exclude products without a listed
+  price.
 - Keep price snapshots bundled locally in the single-page app. A snapshot must
   include the store, market, grocery-item name, compatible unit, package-size
   description, USD price for one matching item unit, and date checked. Match
@@ -255,6 +262,15 @@ optional, so users can focus on the core recipe and grocery-list flow.
   last seven days. Show older records as stale with their check date and do not
   include them in current totals. If the market or product/package does not
   match, show the price as unavailable rather than estimating or using zero.
+- The first Smith's price batch is user-provided and dated 2026-12-03. Its
+  market was not supplied, so display it as reference-only and exclude it from
+  store totals until an exact market is identified. Keep brands not supplied
+  by the user as "Not specified". Display the $3.99 generic soda entry as a
+  weekly digital sale requiring coupon-eligibility verification; because its
+  product/package and coupon eligibility are unknown, exclude it from totals.
+- Organize the catalog in this order: Dairy, Meat, Produce, Grains, Pantry,
+  Beverages. Pantry may be empty; show an empty-state message instead of
+  inventing products.
 - Do not make live retailer requests from the single-page app or embed API
   credentials. Walmart's developer documentation describes localized pricing
   by store or ZIP code and token-based API access; any future live integration
@@ -281,10 +297,10 @@ optional, so users can focus on the core recipe and grocery-list flow.
   nutrition when every included ingredient has a matched source record and a
   known compatible quantity conversion. Otherwise, label the result
   unavailable; do not treat missing values as zero.
-- No verified price snapshots or complete nutrition ingredient records are
-  currently bundled. Until these are added, store totals and meal nutrition
-  values remain unavailable; the app must show the exact affected items or
-  ingredients.
+- No market-matched Smith's price snapshots or complete nutrition ingredient
+  records are currently bundled. Until exact market and product/package
+  matches are available, store totals and meal nutrition values remain
+  unavailable; the app must show the exact affected items or ingredients.
 
 ### Ingredient Matching and Units
 
@@ -337,7 +353,7 @@ optional, so users can focus on the core recipe and grocery-list flow.
    after reload. Invalid negative or malformed input is rejected. Until
    matching current price records exist, budget cost and fit are reported as
    unavailable.
-10. **Price availability:** A matching Walmart snapshot checked within seven
+10. **Price availability:** A matching retailer snapshot checked within seven
    days displays its USD price, market, and check date. An older snapshot is
    labeled stale and excluded from current totals. A missing or mismatched
    snapshot displays unavailable, never `$0`.
@@ -368,3 +384,9 @@ optional, so users can focus on the core recipe and grocery-list flow.
 17. **Phase 3 persistence and privacy:** Weekday assignments remain after
     reload in the same browser profile. Weekly planning, price comparison, and
     nutrition tracking make no third-party requests and send no user data.
+18. **Categorized price catalog:** Show the Smith's price records in the six
+    specified categories, with product, brand, quantity/package, retailer,
+    price, and last-updated date. Show all 19 entries with listed prices.
+    Pantry remains empty; records with no price are omitted. Market-unspecified
+    records and the conditional generic soda deal remain visible as reference
+    entries but are excluded from store totals.

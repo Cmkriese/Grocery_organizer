@@ -64,6 +64,7 @@ being defined.
 
 ## Change Log
 
+- 2026-12-03: Added 19 user-provided Smith's prices to a categorized reference catalog in `index.html`. The batch is dated 2026-12-03; no market was specified, so entries remain excluded from store totals, and the generic soda deal is flagged as conditional. Added validation case 18 and reran the browser checks.
 - 2026-12-03: Ran local Phase 4 validation; 12 specification cases passed and 5 were partially verifiable because separate browser profiles and verified price/nutrition records were unavailable. GitHub Pages publication remains pending repository Pages configuration.
 - 2026-12-03: Completed Phase 3 with weekday meal scheduling, store
   comparison availability, and USDA-based nutrition tracking states in
