@@ -25,3 +25,58 @@
 
 **Summary of response:** Confirmed that identifiable price screenshots can be used to create dated local price snapshots and listed the product, package, retailer, market, price, and check-date details needed.
 **Files changed:** prompts.md, prompt-logs/billiamtaylor.md
+
+## 2026-12-03 14:27 (local time)
+**Prompt:**
+> Update the grocery price database for my grocery shopping website using the following six categories and verified Smith's grocery prices.
+>
+> ## 1. Dairy
+>
+> - Whole milk (1 gallon): $4.09
+> - 2% milk (1/2 gallon): $2.69
+> - Large white eggs (12 count): $1.79
+> - Unsalted butter (16 oz): $3.39
+> - Cream cheese (8 oz): $2.49
+>
+> ## 2. Meat
+>
+> - Chicken breast (per lb): $3.99
+> - Ground beef 85/15 (per lb): $7.49
+> - Ground beef 80/20 (1 lb): $7.29
+>
+> ## 3. Produce
+>
+> - Bananas (per lb): $0.59
+> - Cosmic Crisp apples (per lb): $2.79
+> - Strawberries (1 lb): $4.79
+> - Russet potatoes (5 lb bag): $2.69
+> - Yellow onions (per lb): $0.99
+> - Iceberg lettuce (1 head): $2.59
+> - Romaine lettuce hearts (18 oz): $4.79
+>
+> ## 4. Grains
+>
+> - White bread, Grandma Sycamore's (24 oz): $4.69
+>
+> ## 5. Pantry
+>
+> - No verified products yet. Leave this category empty for now.
+>
+> ## 6. Beverages
+>
+> - Kroger purified water (40 bottles): $5.29
+> - Coca-Cola cans (12-pack): $11.99
+> - Soda: $3.99 (weekly digital deal; mark as a sale price requiring verification of coupon eligibility).
+>
+> ## Additional requirements
+>
+> - Smith's should be the first grocery retailer in the database.
+> - Only include products with a listed price.
+> - Do not include products marked "Price not verified."
+> - Organize products by the six categories above.
+> - Store the product name, brand, quantity, price, retailer, and last-updated date
+>
+> These are the detials for smiths. Update a database so that the website refers to this
+
+**Summary of response:** Requested the Smith's market/branch, the date these prices were verified, and the exact product/package for the $3.99 soda offer before adding current, exact-match price records.
+**Files changed:** prompts.md, prompt-logs/billiamtaylor.md

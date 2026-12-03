@@ -3,6 +3,11 @@
 ## 2026-12-03
 
 - **Entered by:** William Taylor
+- **Asked:** Update the grocery price database using the listed Smith's prices, grouped into six categories, and make the website use the data.
+- **Changed:** No price records added yet; requested the missing market, verification date, and exact soda product/package details needed for reliable exact-match records.
+- **Worked:** Awaiting clarification. No location, date, brand, or product details were invented.
+
+- **Entered by:** William Taylor
 - **Asked:** can we give you screenshots of prices from different places and you update that dependig on where we got the screenshot from?
 - **Changed:** Confirmed that price screenshots can be transcribed into dated local snapshots when the retailer, market, product, package size, price, and check date are identifiable.
 - **Worked:** Yes. Explained what information is needed; no app or specification changes were requested.
