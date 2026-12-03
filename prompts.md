@@ -3,6 +3,11 @@
 ## 2026-12-03
 
 - **Entered by:** Carter Kriese
+- **Asked:** i see that this isnt working. what if i gave you a big list of the macro counts. could you store all of the macro counts and then once the recipes and ingredients are added you can see the macros that are stored and organize them respectively?
+- **Changed:** Explained how a locally stored ingredient nutrition catalog could map ingredient names and amounts to per-serving and per-meal macro totals, with estimates clearly labeled. No app or specification changes were requested.
+- **Worked:** Yes. Confirmed this approach is feasible and described the data needed for each ingredient.
+
+- **Entered by:** Carter Kriese
 - **Asked:** pull
 - **Changed:** Pulled the latest changes from `origin/master`, fast-forwarding `master` from `781128f` to `71bcca4`. Updated the required prompt history.
 - **Worked:** Yes. The pull completed successfully.
