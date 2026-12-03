@@ -38,8 +38,8 @@ The user moves through these screens:
   place grocery orders.
 
 Provide clear navigation between screens and preserve the user's work when
-they move between them. Sources for store prices and nutrition information
-remain to be defined.
+they move between them. Source and data-handling decisions are defined in the
+Data section.
 
 ## Platform and Structure
 
@@ -74,6 +74,11 @@ time; their recipes, optional plan, budget, serving amounts, and grocery list
 edits remain saved when they leave a section and return, so they can resume
 where they left off.
 
+The Phase 1 foundation presents one section at a time in the single-page app.
+The navigation includes Welcome, Budget, Recipes, Weekly Meal Plan, Grocery
+List, and Store Comparison and Nutrition. Navigation links update the URL
+fragment so users can open a section directly and use browser back and forward.
+
 ## Requirements
 
 Each feature must define its inputs, behavior, outputs, and error handling before
@@ -99,7 +104,8 @@ implementation.
 ### Grocery List
 
 - Generate the list from selected recipes and their serving sizes, combining
-  matching ingredients where possible.
+  matching ingredients according to the matching and unit-conversion rules in
+  the Data section.
 - Let users mark which items they need; only included items count toward store
   comparison totals.
 - Show quantities with labeled US customary units. Ingredient-matching and
@@ -113,7 +119,7 @@ implementation.
   Club, Kroger, and Trader Joe's. Update estimated store totals when selected
   items change. The app does not place orders.
 - Price sources, price freshness, product/package matching, and behavior when a
-  store price is unavailable still need to be defined.
+  non-Walmart store price is unavailable are defined in the Data section.
 
 ### Nutrition Tracking
 
@@ -134,11 +140,10 @@ implementation.
 
 ## Build Phases
 
-1. **Finalize requirements and foundation:** Define the remaining data-source,
-   ingredient-matching, unit-conversion, persistence, privacy, and missing-data
-   decisions. Add expected results for validation cases before implementing
-   the corresponding behavior, then establish the single-page layout and
-   navigation.
+1. **Foundation (complete):** Define the data-source, ingredient-matching,
+   unit-conversion, persistence, privacy, and missing-data decisions. Add
+   expected validation results before implementing corresponding behavior,
+   and establish the single-page layout and navigation.
 2. **Build the core planning flow:** Implement recipe browsing and saving,
    personal favorites, serving adjustments, the budget, and the combined
    editable grocery list. Preserve the user's work when navigating between
@@ -165,11 +170,97 @@ optional, so users can focus on the core recipe and grocery-list flow.
 
 ## Data
 
-To be defined. Document any data sources, formats, units, and privacy
-expectations before using real grocery or household data.
+### Shared and Saved Data
+
+- Bundle the built-in recipe options in the app so every visitor sees the same
+  starter catalog.
+- Save user-created recipes, favorites, and planning progress in browser
+  `localStorage` on that device and browser profile. These personal recipes and
+  plans are not shared with other visitors; accounts and cloud synchronization
+  are out of scope.
+- Keep user recipes and plans in the browser. Do not send them to retailer,
+  nutrition, analytics, or other third-party services. If local storage is
+  unavailable, explain that changes will not persist after the page is closed.
+
+### Price Data
+
+- Use Walmart as the first planned price source. Price records are curated
+  snapshots of public product listings, not live quotes. Each record must
+  identify the product and package size, market/store, price in US dollars, and
+  date checked.
+- Treat a price as current for comparison only when it was checked within the
+  last seven days. Show older records as stale with their check date and do not
+  include them in current totals. If the market or product/package does not
+  match, show the price as unavailable rather than estimating or using zero.
+- Do not make live retailer requests from the single-page app or embed API
+  credentials. Walmart's developer documentation describes localized pricing
+  by store or ZIP code and token-based API access; any future live integration
+  needs an approved, secure service and a separate privacy decision
+  ([Walmart pricing documentation](https://www.walmart.io/docs/opd/product-snapshot-category/catalog-pricing-and-availability-realtime)).
+- Price sources for other listed stores are not yet selected. Do not invent
+  prices for them; show unavailable until a verified source and matching data
+  are defined.
+
+### Nutrition Data
+
+- Use USDA FoodData Central as the reference source for individual food
+  ingredients. Store the FoodData Central identifier and source record with
+  each locally bundled nutrient value
+  ([USDA FoodData Central API guide](https://fdc.nal.usda.gov/api-guide/)).
+- Do not make live nutrition requests or transmit user recipes. Only calculate
+  nutrition when every included ingredient has a matched source record and a
+  known compatible quantity conversion. Otherwise, label the result
+  unavailable; do not treat missing values as zero.
+
+### Ingredient Matching and Units
+
+- Match ingredient names after trimming leading/trailing whitespace, converting
+  to lowercase, and collapsing repeated spaces. Do not infer synonyms,
+  substitutions, or singular/plural matches; keep uncertain ingredients
+  separate.
+- Convert only known units within the same measurement dimension. For US
+  customary volume, use 3 teaspoons = 1 tablespoon, 16 tablespoons = 1 cup,
+  8 fluid ounces = 1 cup, 2 cups = 1 pint, 2 pints = 1 quart, and 4 quarts =
+  1 gallon. For weight, use 16 ounces = 1 pound. Normalize common singular,
+  plural, and abbreviated forms of these units.
+- Never convert volume to weight, weight to volume, or one count/package unit
+  to another. Combine count or package quantities only when the normalized
+  unit and package-size description match.
+- Display quantities with labeled US customary units. If a name, unit, or
+  package size cannot be safely matched, keep it separate in the grocery list.
 
 ## Validation
 
-Add test cases and expected results here as requirements are agreed.
-
-Make sure users can select, create, and save recipes. Make sure different serving sizes updates required ingredient quantities. Make sure all the ingredients from each selected recipe is combined into one grocery list. Make it so that users can add and remove items from the list. Make sure prices are updated in the grocery list when the list changes. Allow users to set a budget. Allow users to organize meals throughout the week. Save the information when the user moves between different sections. Clearly identify missing prices and nutrition information.
+1. **Section navigation:** Opening the app without a URL fragment shows Welcome.
+   Selecting a navigation link shows only its matching section and updates the
+   fragment. Direct links and browser back/forward return to the expected
+   section.
+2. **Shared recipe catalog:** Two separate browser profiles see the same
+   built-in recipe options. A user-created recipe or favorite in one profile
+   does not appear in the other.
+3. **Ingredient matching:** `All-purpose flour` and ` all-purpose  FLOUR `
+   match. `green onion` and `scallion` remain separate. Matching quantities
+   combine only when their normalized names, compatible units, and any package
+   size descriptions match.
+4. **Volume conversion:** 3 teaspoons plus 1 tablespoon displays as 2
+   tablespoons. 8 fluid ounces plus 1 cup displays as 2 cups.
+5. **Weight conversion:** 8 ounces plus 1 pound displays as 1 pound 8 ounces
+   (or the equivalent normalized weight).
+6. **Incompatible units:** 1 cup and 8 ounces by weight remain separate; 1
+   can and 1 package remain separate; different can sizes remain separate.
+7. **Price availability:** A matching Walmart snapshot checked within seven
+   days displays its USD price, market, and check date. An older snapshot is
+   labeled stale and excluded from current totals. A missing or mismatched
+   snapshot displays unavailable, never `$0`.
+8. **Nutrition availability:** A recipe with complete matched ingredient
+   records displays a calculated value with its USDA source. If any ingredient
+   lacks a source match or compatible quantity conversion, the result is
+   labeled unavailable, never zero.
+9. **Persistence and privacy:** Saved recipes, favorites, and planning progress
+   remain after reloading in the same browser profile and are absent from a
+   separate profile. No user recipe or plan is sent in a network request. If
+   local storage is blocked, the app clearly warns that changes are temporary.
+10. **Core planning flow:** Selecting recipes, changing servings, editing
+    grocery items, setting a budget, and arranging the optional weekly plan
+    produce the corresponding quantities and list updates described above;
+    navigation between sections preserves the work.

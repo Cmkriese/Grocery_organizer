@@ -3,6 +3,16 @@
 ## 2026-12-03
 
 - **Entered by:** Carter Kriese
+- **Asked:** can you build phase 1 now
+- **Changed:** Completed the Phase 1 foundation in `index.html` and defined data sources, local-only persistence, ingredient matching, unit conversions, missing-data behavior, and expected validation results in `spec.md`. No live prices or nutrition values were added because recipes do not yet have ingredient quantities and no price market was specified.
+- **Worked:** Yes. `git diff --check`, HTML structure checks, direct-link and browser-history navigation checks, and a narrow-screen layout check passed.
+
+- **Entered by:** Carter Kriese
+- **Asked:** can you access the prices from walmart and add those? / can you browse to find what nutrition values are? / i want other people to be able to see the recipes options too so what do you suggest / conservative / local-only
+- **Changed:** Set Walmart as the first planned source for dated local price snapshots, USDA FoodData Central as the nutrition reference, the built-in catalog as shared for all visitors, and personal recipes and plans as local-only. Applied conservative ingredient matching.
+- **Worked:** Yes. Official Walmart and USDA documentation are linked in `spec.md`.
+
+- **Entered by:** Carter Kriese
 - **Asked:** can you add to the spec 4 phases to building out the app
 - **Changed:** Added a four-phase roadmap to `spec.md`, covering requirement decisions and foundation, the core planning flow, optional features, and validation and release. Added a dated project change-log entry.
 - **Worked:** Yes. `git diff --check` passed.

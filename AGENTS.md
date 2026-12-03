@@ -64,6 +64,9 @@ being defined.
 
 ## Change Log
 
+- 2026-12-03: Completed Phase 1 by defining shared/local data, source and
+  matching rules, validation expectations, and the single-page navigation
+  foundation in `index.html`.
 - 2026-12-03: Added a four-phase implementation roadmap to `spec.md`, from
   finalizing requirements through validation and GitHub Pages release.
 - 2026-12-03: Defined a friendly, food-focused visual style and clear

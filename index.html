@@ -3,14 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Grocery Organizer project starter">
+  <meta name="description" content="Plan meals and organize a grocery list with Grocery Organizer.">
   <title>Grocery Organizer</title>
   <style>
     :root {
       color-scheme: light;
       font-family: "Segoe UI", system-ui, sans-serif;
-      color: #1f2937;
-      background: #f5f7f4;
+      color: #23372d;
+      background: #f3f5ef;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --green: #245c3b;
+      --green-dark: #17442b;
+      --green-light: #e6f0e5;
+      --cream: #fffdf7;
+      --border: #d7dfd4;
+      --muted: #59665d;
     }
 
     * {
@@ -18,40 +26,387 @@
     }
 
     body {
-      display: grid;
+      min-width: 320px;
       min-height: 100vh;
       margin: 0;
-      padding: 24px;
-      place-items: center;
-    }
-
-    main {
-      width: min(100%, 640px);
-      padding: 32px;
-      background: #fff;
-      border: 1px solid #dfe5dc;
-      border-radius: 12px;
-    }
-
-    h1 {
-      margin-top: 0;
-      color: #25643b;
-    }
-
-    p {
-      line-height: 1.6;
     }
 
     a {
-      color: #25643b;
+      color: var(--green-dark);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #bd6b25;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 1;
+      top: 8px;
+      left: 8px;
+      padding: 10px 14px;
+      transform: translateY(-150%);
+      border-radius: 6px;
+      background: var(--cream);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      padding: 28px max(20px, calc((100% - 1080px) / 2));
+      background: var(--green);
+      color: #fff;
+    }
+
+    .brand {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      letter-spacing: -0.035em;
+    }
+
+    .tagline {
+      margin: 7px 0 0;
+      color: #e3eee4;
+      line-height: 1.5;
+    }
+
+    .phase-label {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 5px 10px;
+      border: 1px solid #b9d1bd;
+      border-radius: 999px;
+      color: #f6fff5;
+      font-size: 0.88rem;
+    }
+
+    .site-nav {
+      padding: 12px max(20px, calc((100% - 1080px) / 2));
+      border-bottom: 1px solid var(--border);
+      background: var(--cream);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      padding: 8px 13px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #344a3c;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      border-color: #c9dbc9;
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    main {
+      width: min(100% - 40px, 1080px);
+      min-height: 420px;
+      margin: 34px auto 48px;
+    }
+
+    .screen {
+      padding: clamp(24px, 5vw, 48px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--cream);
+      box-shadow: 0 12px 30px rgb(34 55 42 / 7%);
+    }
+
+    .screen[hidden] {
+      display: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      color: #203d2c;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    h3 {
+      color: #254a34;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 18px 0 0;
+      color: #43564a;
+      font-size: 1.12rem;
+      line-height: 1.7;
+    }
+
+    .notice {
+      max-width: 760px;
+      margin-top: 26px;
+      padding: 16px 18px;
+      border-left: 4px solid #b5cda9;
+      border-radius: 4px 10px 10px 4px;
+      background: #f0f5eb;
+      color: #3d5143;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border: 2px solid var(--green);
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      border-color: var(--green-dark);
+      background: var(--green-dark);
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--green-dark);
+    }
+
+    .button-secondary:hover {
+      color: #fff;
+    }
+
+    .recipe-grid,
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .recipe-tile,
+    .feature-card {
+      min-height: 116px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .recipe-tile h3,
+    .feature-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .recipe-tile p,
+    .feature-card p {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 28px;
+      font-weight: 700;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .site-footer p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      .site-header {
+        padding-top: 22px;
+        padding-bottom: 22px;
+      }
+
+      .nav-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links a {
+        width: 100%;
+        border-color: #e5e9e1;
+      }
+
+      main {
+        width: min(100% - 24px, 1080px);
+        margin-top: 18px;
+      }
+
+      .screen {
+        border-radius: 14px;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Grocery Organizer</h1>
-    <p>The project starter is ready. App requirements and behavior are being defined.</p>
-    <p>See <a href="spec.md">the project specification</a> to record agreed requirements.</p>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <p class="brand">Grocery Organizer</p>
+    <p class="tagline">Plan meals, simplify your grocery list, and make informed choices.</p>
+    <span class="phase-label">Phase 1 foundation</span>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul class="nav-links">
+      <li><a href="#welcome" aria-current="page">Welcome</a></li>
+      <li><a href="#budget">Budget</a></li>
+      <li><a href="#recipes">Recipes</a></li>
+      <li><a href="#weekly-plan">Weekly Meal Plan</a></li>
+      <li><a href="#grocery-list">Grocery List</a></li>
+      <li><a href="#comparison">Compare &amp; Nutrition</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <section class="screen" id="welcome" data-screen aria-labelledby="welcome-title">
+      <p class="eyebrow">A calmer way to plan</p>
+      <h2 id="welcome-title">Make a meal plan that works for you.</h2>
+      <p class="lead">Bring your recipes together, keep track of the groceries you need, and explore optional planning tools at your own pace.</p>
+      <div class="notice">The foundation is ready. This phase establishes the app structure and navigation; interactive planning features will be added in later phases.</div>
+      <div class="actions">
+        <a class="button" href="#budget">Start planning</a>
+        <a class="button button-secondary" href="#recipes">Explore recipe options</a>
+      </div>
+    </section>
+
+    <section class="screen" id="budget" data-screen aria-labelledby="budget-title" hidden>
+      <p class="eyebrow">Your plan, your priorities</p>
+      <h2 id="budget-title">Set your budget</h2>
+      <p class="lead">Budget entry and spending preferences are planned for Phase 2.</p>
+      <div class="notice">Your budget controls are not active yet. No spending totals are estimated in this foundation phase.</div>
+      <a class="text-link" href="#recipes">Continue to recipe options</a>
+    </section>
+
+    <section class="screen" id="recipes" data-screen aria-labelledby="recipes-title" hidden>
+      <p class="eyebrow">Shared starter catalog</p>
+      <h2 id="recipes-title">Recipe options</h2>
+      <p class="lead">These starter options are built into the app so every visitor sees the same choices. Ingredient details, recipe selection, saving, and favorites are planned for Phase 2.</p>
+      <div class="recipe-grid" aria-label="Built-in recipe options">
+        <article class="recipe-tile"><h3>Pizza</h3><p>Shared starter option</p></article>
+        <article class="recipe-tile"><h3>Tacos</h3><p>Shared starter option</p></article>
+        <article class="recipe-tile"><h3>Spaghetti</h3><p>Shared starter option</p></article>
+        <article class="recipe-tile"><h3>Chicken</h3><p>Shared starter option</p></article>
+        <article class="recipe-tile"><h3>Rice</h3><p>Shared starter option</p></article>
+        <article class="recipe-tile"><h3>Breakfast burritos</h3><p>Shared starter option</p></article>
+        <article class="recipe-tile"><h3>Lunch sandwiches</h3><p>Shared starter option</p></article>
+      </div>
+      <a class="text-link" href="#weekly-plan">Continue to weekly meal plan</a>
+    </section>
+
+    <section class="screen" id="weekly-plan" data-screen aria-labelledby="weekly-plan-title" hidden>
+      <p class="eyebrow">Optional feature</p>
+      <h2 id="weekly-plan-title">Weekly meal plan</h2>
+      <p class="lead">Organizing selected recipes across the week is planned as an optional feature in Phase 3.</p>
+      <div class="notice">You will be able to skip this section and continue to your grocery list.</div>
+      <a class="text-link" href="#grocery-list">Continue to grocery list</a>
+    </section>
+
+    <section class="screen" id="grocery-list" data-screen aria-labelledby="grocery-list-title" hidden>
+      <p class="eyebrow">Your combined list</p>
+      <h2 id="grocery-list-title">Grocery list</h2>
+      <p class="lead">Combining recipe ingredients and editing the grocery checklist are planned for Phase 2.</p>
+      <div class="notice">Ingredient quantities will use labeled US customary units. Unmatched ingredients will remain separate rather than being combined by guesswork.</div>
+      <a class="text-link" href="#comparison">Continue to comparison and nutrition</a>
+    </section>
+
+    <section class="screen" id="comparison" data-screen aria-labelledby="comparison-title" hidden>
+      <p class="eyebrow">Optional features</p>
+      <h2 id="comparison-title">Store comparison and nutrition</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Store comparison</h3>
+          <p>Walmart is the first planned price source. Future prices will be dated estimates for a matching market and package; live prices are not available in this foundation.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Nutrition tracking</h3>
+          <p>USDA FoodData Central is the planned reference for ingredient nutrition. Values will be unavailable when a reliable match cannot be made.</p>
+        </article>
+      </div>
+      <a class="text-link" href="#welcome">Back to welcome</a>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <p>The privacy plan keeps personal recipes and plans in this browser. This foundation phase does not yet save personal data; account and cloud sync are out of scope.</p>
+  </footer>
+
+  <script>
+    const screens = Array.from(document.querySelectorAll("[data-screen]"));
+    const navigationLinks = Array.from(document.querySelectorAll(".nav-links a"));
+
+    function showCurrentScreen() {
+      const requestedId = window.location.hash.slice(1);
+      const activeId = screens.some((screen) => screen.id === requestedId)
+        ? requestedId
+        : "welcome";
+
+      screens.forEach((screen) => {
+        screen.hidden = screen.id !== activeId;
+      });
+
+      navigationLinks.forEach((link) => {
+        if (link.hash === `#${activeId}`) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    window.addEventListener("hashchange", showCurrentScreen);
+    showCurrentScreen();
+  </script>
 </body>
 </html>
