@@ -64,6 +64,10 @@ being defined.
 
 ## Change Log
 
+- 2026-12-03: Retested the app against the revised specification in Chromium.
+  Recorded navigation, catalog, comparison, responsive, keyboard-focus, and
+  input-label results, plus the outstanding or failing requirements in
+  `02_validation/phase-4-results.md`.
 - 2026-12-03: Revised the specification to separate U.S.-wide benchmarks from
   retailer snapshots, define package-based cost and price-provenance rules,
   clarify budget and nutrition semantics, and add privacy, accessibility,

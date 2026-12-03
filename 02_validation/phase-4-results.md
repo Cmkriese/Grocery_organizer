@@ -12,12 +12,21 @@ Date: 2026-12-03
   comparison. Only Ground beef and Lettuce displayed related reference prices;
   the count remained 0 of 9 and the total remained unavailable. Verified
   responsive widths at 320 px, 768 px, and 1280 px after this UI change.
+- Retested on 2026-12-03 at 16:26 local time. No-fragment startup showed
+  Welcome; navigation to Comparison and browser Back returned the expected
+  sections. The catalog contained 19 products in six categories, and all six
+  store cards showed 0 of 9 matches with unavailable totals. No horizontal
+  overflow appeared at 320 px, 768 px, or 1280 px; reload produced no page
+  errors or external HTTP(S) requests. The first Tab focused the skip link,
+  and all 25 inputs had labels or accessible names. No saved selections were
+  changed during this read-only retest.
 - Results for cases 1-18 are from the prior catalog validation run. Cases
   requiring an isolated profile, market-specific price records, or complete
   USDA records remain partial.
-- Cases 20-26 were added with the specification revision and have not been
-  fully implemented or run. Several assertions in cases 9, 13, and 15 were
-  also expanded and are not fully covered by the earlier run.
+- New or expanded requirements remain incomplete. Cases 21, 23, and 26 fail
+  based on missing implementation; cases 20 and 22 cannot be fully exercised
+  without benchmark or market-matched price fixtures; cases 24 and 25 remain
+  partial.
 
 ## Specification cases
 
@@ -33,22 +42,22 @@ Date: 2026-12-03
 | 8. Serving and grocery updates | Pass | Default servings, scaling, checklist edits, custom items, removal, and persistence. |
 | 9. Budget entry | Partial | Valid, zero, and blank budgets; spending preference persistence; invalid negative and over-precision values. New budget-fit semantics and ensuring preferences do not change selections remain unverified. |
 | 10. Price availability | Partial | Smith's prices are displayed as reference-only because the market is unspecified; totals remain unavailable and never `$0`. Current/stale market-specific snapshot branches cannot be exercised. |
-| 11. Nutrition availability | Partial | No USDA records are bundled. Missing ingredients produce an unavailable result without partial totals; complete-record calculations cannot be exercised. |
+| 11. Nutrition availability | Partial | No USDA records are bundled. Missing ingredients produce an unavailable result without partial totals; complete calculations cannot be exercised. The app supports USDA records only, not the specification's labeled user-provided records. |
 | 12. Persistence and privacy | Partial | Local persistence, blocked-storage warning, and no third-party requests verified. Separate-profile isolation could not be tested in this browser environment. |
 | 13. Storage errors | Partial | Corrupt JSON triggers a warning, remains untouched, and does not prevent session use. Migration-failure preservation is unverified. |
 | 14. Weekly meal plan | Pass | New meals are unscheduled; multiple meals group by weekday; assignments persist and are removed with their meal. |
-| 15. Store comparison | Partial | Needed-item counts update; all six stores show unavailable totals without zero prices. Complete package-cost fixtures, national-benchmark isolation, and the empty-selection state are unverified. |
-| 16. Nutrition tracking | Partial | Missing-record behavior and affected ingredients verified; complete source-record calculations and the empty-selection state cannot be exercised without fixtures. |
+| 15. Store comparison | Partial | Needed-item counts update; all six stores show unavailable totals without zero prices. Complete package-cost fixtures and national-benchmark isolation are unverified. The empty-selection state was not exercised to preserve the shared saved plan. |
+| 16. Nutrition tracking | Partial | Missing-record behavior and affected ingredients verified; complete source-record calculations are unavailable, and the empty-selection state was not exercised to preserve the shared saved plan. The current implementation is USDA-only. |
 | 17. Phase 3 persistence and privacy | Pass | Weekday assignments remain local after reload; no third-party requests observed. |
 | 18. Categorized price catalog | Pass | All 19 listed prices appear under the six categories; Pantry is empty, the date and required product fields display, and the conditional Soda entry is excluded from totals. |
 | 19. Reference-only comparison hints | Pass | Smith's shows the 85/15 and 80/20 ground beef prices and iceberg and romaine lettuce prices beside generic items; both remain excluded from current match counts and totals. No unrelated catalog prices are shown. |
-| 20. National benchmark isolation | Not run | National benchmark behavior and source-backed data are not implemented. |
-| 21. Package-purchase calculation | Not run | Package rounding, loose-unit cost, and missing-yield handling are not implemented. |
-| 22. Price provenance and conditions | Not run | Source/market/date display, coupon eligibility, and benchmark freshness rules need implementation and fixtures. |
-| 23. Budget result semantics | Not run | Complete retailer and national benchmark budget comparisons are not implemented. |
-| 24. Accessibility and supported browsers | Not run | Keyboard, focus, accessible announcements, WCAG contrast, and the complete browser matrix have not been validated. |
-| 25. Input bounds and numeric safety | Not run | New length-limit, unsafe-number, and overflow assertions have not been tested. |
-| 26. Saved-data migration | Not run | Successful migration of a prior-version fixture has not been tested. |
+| 20. National benchmark isolation | Not run | No source-backed U.S.-wide benchmark records are bundled, so the benchmark panel and partial-basket behavior cannot be exercised. |
+| 21. Package-purchase calculation | Fail | Retail totals multiply required quantity by listed price; whole-package rounding and package-yield conversions are absent. |
+| 22. Price provenance and conditions | Partial | The reference catalog labels its user-provided source, unspecified market, date, and conditional sale. No market-matched snapshots are available to test current/stale selection or coupon eligibility. |
+| 23. Budget result semantics | Fail | The app saves the budget and preference but has no budget-fit calculation for retailer or national totals. |
+| 24. Accessibility and supported browsers | Partial | Chromium spot checks passed for first keyboard focus, input names, and responsive widths. WCAG 2.2 AA contrast and other supported browsers were not tested. |
+| 25. Input bounds and numeric safety | Partial | Input limits and basic HTML constraints are present, but invalid-boundary submission and overflow behavior were not exercised. |
+| 26. Saved-data migration | Fail | Saved-state loading accepts only version 1; no migration path for an earlier schema is implemented. |
 
 ## Release status
 
