@@ -4,3 +4,10 @@
 
 **Summary of response:** Pulled the latest changes from `origin/master`, fast-forwarding `master` to `ee2658c`. Updated the required project prompt history.
 **Files changed:** `AGENTS.md`, `index.html`, `spec.md`, `prompts.md`, `prompt-logs/Cmkriese.md`, `prompt-logs/bradengt.md`
+
+## 2026-12-03 14:08 (local time)
+**Prompt:**
+> Build phase 3
+
+**Summary of response:** Implemented optional weekday scheduling, store comparison, and USDA-based nutrition calculations, and documented their behavior and validation. No verified price snapshots or complete nutrition records are bundled, so those values remain explicitly unavailable rather than fabricated.
+**Files changed:** `AGENTS.md`, `index.html`, `spec.md`, `prompts.md`, `prompt-logs/bradengt.md`

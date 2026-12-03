@@ -64,6 +64,9 @@ being defined.
 
 ## Change Log
 
+- 2026-12-03: Completed Phase 3 with weekday meal scheduling, store
+  comparison availability, and USDA-based nutrition tracking states in
+  `index.html`; detailed behavior and validation are defined in `spec.md`.
 - 2026-12-03: Completed Phase 2 with editable and saved recipes, personal
   favorites, serving-scaled grocery lists, budget preferences, and
   browser-local persistence in `index.html`.

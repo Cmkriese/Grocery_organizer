@@ -3,6 +3,11 @@
 ## 2026-12-03
 
 - **Entered by:** Braden Thurgood
+- **Asked:** Build phase 3
+- **Changed:** Completed optional weekday meal scheduling, persistent day assignments, six-store price availability comparisons, and USDA-based calorie and macro calculations in `index.html`. Defined Phase 3 behavior and validation in `spec.md`; no verified price snapshots or complete nutrition records are bundled, so the app reports those values unavailable rather than inventing them.
+- **Worked:** Yes. Thirteen browser checks passed, including scheduling, persistence and Phase 2 migration, current and stale price handling, nutrition calculation and serving scaling, and no third-party requests.
+
+- **Entered by:** Braden Thurgood
 - **Asked:** Pull recent changes from GitHub
 - **Changed:** Pulled the latest changes from `origin/master`, fast-forwarding `master` to `ee2658c`. Updated the required project prompt history.
 - **Worked:** Yes. The pull completed successfully.

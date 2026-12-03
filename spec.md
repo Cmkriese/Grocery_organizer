@@ -120,8 +120,13 @@ implementation.
 - Scale ingredient quantities by selected servings divided by the recipe's
   base servings. Update the grocery list when servings change. Nutrition totals
   are part of Phase 3.
-- Let users arrange selected recipes in an optional weekly meal plan. Users can
-  skip this feature and continue with recipe selection and the grocery list.
+- Let users optionally assign each selected meal to one weekday, Monday through
+  Sunday. Multiple meals may be assigned to the same day. New meals start
+  unscheduled; users can change or clear a day assignment at any time.
+- Show assigned meals grouped by weekday. Meal assignments are planning
+  metadata only and do not change the grocery list. Removing a meal also
+  removes its day assignment. Users can skip weekly scheduling and continue
+  with recipe selection and the grocery list.
 
 ### Grocery List
 
@@ -149,15 +154,26 @@ implementation.
 - Compare the selected grocery list across Smith's, Walmart, Costco, Sam's
   Club, Kroger, and Trader Joe's. Update estimated store totals when selected
   items change. The app does not place orders.
+- The grocery-list "needed" checkboxes determine which items are compared.
+  Show each store's current matched-item count and total. A total is available
+  only when every needed item has an exact current price record for its store,
+  market, product, unit, and package size. Otherwise show unavailable and
+  identify missing or stale prices; never estimate a total.
 - Price sources, price freshness, product/package matching, and behavior when a
-  non-Walmart store price is unavailable are defined in the Data section.
+  store price is unavailable are defined in the Data section.
 
 ### Nutrition Tracking
 
-- Show calorie and macro information for selected recipes and planned meals.
-- Update nutrition totals when serving sizes change.
+- Track energy (Calories), protein (g), total carbohydrate (g), and total fat
+  (g). Show per-serving and selected-meal totals for each selected recipe.
+- Calculate each value from locally bundled USDA FoodData Central ingredient
+  records and explicit compatible quantity-to-gram conversions. Update totals
+  when servings change. If any ingredient lacks a complete source record or a
+  compatible conversion, mark the entire meal's nutrition unavailable and
+  identify the missing ingredient; do not show partial totals or treat missing
+  nutrients as zero.
 - The nutrition source and missing-data behavior are defined in the Data
-  section. The exact nutrient fields remain to be defined in Phase 3.
+  section.
 
 ### Saved Progress and Errors
 
@@ -182,10 +198,11 @@ implementation.
    saving, personal favorites, serving adjustments, the budget, and the
    combined editable grocery list. Preserve the user's work when navigating
    between sections.
-3. **Add optional planning and tracking:** Implement the optional weekly meal
-   plan, store comparison, and nutrition tracking. Keep each feature skippable
-   and update its displayed quantities or totals when relevant selections
-   change.
+3. **Add optional planning and tracking (complete):** Implement the optional
+   weekday meal plan, store comparison, and nutrition tracking. Keep each
+   feature skippable and update its displayed quantities or totals when
+   relevant selections change. Until verified price and nutrition records are
+   bundled, show explicit unavailable states rather than fabricated values.
 4. **Validate and release:** Run the agreed validation cases, including
    incomplete recipe data and unavailable price or nutrition information.
    Check navigation and presentation across supported screen sizes and
@@ -227,6 +244,13 @@ optional, so users can focus on the core recipe and grocery-list flow.
   snapshots of public product listings, not live quotes. Each record must
   identify the product and package size, market/store, price in US dollars, and
   date checked.
+- Keep price snapshots bundled locally in the single-page app. A snapshot must
+  include the store, market, grocery-item name, compatible unit, package-size
+  description, USD price for one matching item unit, and date checked. Match
+  names, units, and package sizes conservatively; the user selects a market
+  from markets present in the bundled snapshots. Do not treat an unmatched
+  item as covered by a store total. A total is calculated as the listed
+  quantity multiplied by the snapshot price per exact item unit.
 - Treat a price as current for comparison only when it was checked within the
   last seven days. Show older records as stale with their check date and do not
   include them in current totals. If the market or product/package does not
@@ -246,10 +270,21 @@ optional, so users can focus on the core recipe and grocery-list flow.
   ingredients. Store the FoodData Central identifier and source record with
   each locally bundled nutrient value
   ([USDA FoodData Central API guide](https://fdc.nal.usda.gov/api-guide/)).
+- Bundle exact ingredient matches with Calories per 100 g, protein per 100 g,
+  total carbohydrate per 100 g, total fat per 100 g, and the ingredient's
+  known compatible gram conversions for units used by recipes. Each record
+  contains an exact ingredient name, FoodData Central ID, source description,
+  source URL, nutrient values, and ingredient-specific grams per unit for
+  non-weight units. Retain the FoodData Central ID, description, and source
+  URL with each record.
 - Do not make live nutrition requests or transmit user recipes. Only calculate
   nutrition when every included ingredient has a matched source record and a
   known compatible quantity conversion. Otherwise, label the result
   unavailable; do not treat missing values as zero.
+- No verified price snapshots or complete nutrition ingredient records are
+  currently bundled. Until these are added, store totals and meal nutrition
+  values remain unavailable; the app must show the exact affected items or
+  ingredients.
 
 ### Ingredient Matching and Units
 
@@ -317,3 +352,19 @@ optional, so users can focus on the core recipe and grocery-list flow.
 13. **Storage errors:** If stored JSON is unreadable, show a clear warning,
     keep the app usable for the current session, and do not overwrite the saved
     value.
+14. **Weekly meal plan:** A new meal is unscheduled. Assigning meals to
+    weekdays groups them in the weekly plan, supports multiple meals per day,
+    and persists after reload. Clearing or removing a meal removes its
+    assignment without changing other meals.
+15. **Store comparison:** Only grocery items marked as needed are considered.
+    Changing an item's checkbox updates the selected-item count. With no
+    matching current price snapshot, each store total is unavailable and no
+    price is shown as `$0`.
+16. **Nutrition tracking:** Show Calories, protein, total carbohydrate, and
+    total fat for selected meals only when every ingredient has a matched
+    USDA record and compatible conversion. If any ingredient is missing a
+    record or conversion, show the meal as unavailable and identify the
+    ingredient; do not show partial or zero-filled nutrition values.
+17. **Phase 3 persistence and privacy:** Weekday assignments remain after
+    reload in the same browser profile. Weekly planning, price comparison, and
+    nutrition tracking make no third-party requests and send no user data.

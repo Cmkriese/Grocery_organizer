@@ -417,6 +417,10 @@
       width: 112px;
     }
 
+    .meal-controls select {
+      min-width: 150px;
+    }
+
     .field,
     .field-row {
       display: grid;
@@ -434,7 +438,8 @@
     }
 
     input[type="text"],
-    input[type="number"] {
+    input[type="number"],
+    select {
       width: 100%;
       min-height: 42px;
       padding: 8px 10px;
@@ -559,7 +564,64 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
       gap: 14px;
-      margin-top: 22px;
+      margin-top: 16px;
+    }
+
+    .tracking-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tracking-section > h3 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .market-field {
+      max-width: 420px;
+    }
+
+    .weekly-plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .day-card {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .day-card h3 {
+      margin: 0 0 12px;
+    }
+
+    .day-card ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .day-card li {
+      padding-top: 10px;
+      border-top: 1px solid #e8ece5;
+    }
+
+    .day-card li:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .day-card .muted,
+    .nutrition-sources {
+      margin: 0;
     }
 
     .feature-card {
@@ -567,13 +629,39 @@
     }
 
     .feature-card h3 {
-      margin: 0;
+      margin: 0 0 8px;
     }
 
     .feature-card p {
       margin: 9px 0 0;
       color: var(--muted);
       line-height: 1.55;
+    }
+
+    .feature-card p:first-of-type {
+      margin-top: 0;
+    }
+
+    .metric-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      margin: 12px 0;
+    }
+
+    .metric-list div {
+      padding: 8px 0;
+      border-top: 1px solid #e8ece5;
+    }
+
+    .metric-list dt {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .metric-list dd {
+      margin: 3px 0 0;
+      font-weight: 700;
     }
 
     .site-footer {
@@ -642,6 +730,10 @@
       .grocery-row {
         grid-template-columns: 1fr;
       }
+
+      .metric-list {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -650,7 +742,7 @@
   <header class="site-header">
     <p class="brand">Grocery Organizer</p>
     <p class="tagline">Plan meals, simplify your grocery list, and make informed choices.</p>
-    <span class="phase-label">Phase 2: core planning</span>
+    <span class="phase-label">Phase 3: planning and tracking</span>
   </header>
 
   <nav class="site-nav" aria-label="Main navigation">
@@ -753,8 +845,10 @@
     <section class="screen" id="weekly-plan" data-screen aria-labelledby="weekly-plan-title" hidden>
       <p class="eyebrow">Optional feature</p>
       <h2 id="weekly-plan-title">Weekly meal plan</h2>
-      <p class="lead">Weekly scheduling is planned for Phase 3. Your selected meals and servings are already saved in the plan.</p>
-      <div class="notice">You can skip weekly scheduling and continue with your grocery list.</div>
+      <p class="lead">Assign selected meals to a day of the week. You can schedule more than one meal per day or leave meals unscheduled.</p>
+      <p id="weekly-plan-empty" class="notice" hidden>Add recipes on the Recipes screen to start your optional weekly plan.</p>
+      <p id="weekly-plan-unscheduled" class="muted" hidden></p>
+      <div id="weekly-plan-days" class="weekly-plan-grid"></div>
       <a class="text-link" href="#grocery-list">Continue to grocery list</a>
     </section>
 
@@ -799,15 +893,22 @@
     <section class="screen" id="comparison" data-screen aria-labelledby="comparison-title" hidden>
       <p class="eyebrow">Optional features</p>
       <h2 id="comparison-title">Store comparison and nutrition</h2>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <h3>Store comparison</h3>
-          <p>Walmart is the first planned source for dated local price snapshots. Live prices and verified package matches are not available yet, so costs remain unavailable.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Nutrition tracking</h3>
-          <p>USDA FoodData Central is the planned ingredient reference. Nutrition calculations are planned for Phase 3.</p>
-        </article>
+      <div class="tracking-section" aria-labelledby="store-comparison-title">
+        <h3 id="store-comparison-title">Store comparison</h3>
+        <p class="panel-note">Only grocery items marked as needed are compared. Totals require a current, exact product and package match for every selected item.</p>
+        <div class="field market-field">
+          <label for="comparison-market">Price snapshot market</label>
+          <select id="comparison-market" disabled>
+            <option value="">No verified market data bundled</option>
+          </select>
+        </div>
+        <p id="comparison-summary" class="notice" role="status" aria-live="polite"></p>
+        <div id="store-results" class="feature-grid"></div>
+      </div>
+      <div class="tracking-section" aria-labelledby="nutrition-title">
+        <h3 id="nutrition-title">Nutrition tracking</h3>
+        <p class="panel-note">Calories and macros are calculated only from complete, locally bundled USDA FoodData Central records and compatible quantity conversions.</p>
+        <div id="nutrition-results" class="feature-grid"></div>
       </div>
       <a class="text-link" href="#welcome">Back to welcome</a>
     </section>
@@ -908,6 +1009,11 @@
       }
     ];
 
+    const WEEK_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const STORE_NAMES = ["Smith's", "Walmart", "Costco", "Sam's Club", "Kroger", "Trader Joe's"];
+    const PRICE_SNAPSHOTS = [];
+    const NUTRITION_RECORDS = [];
+
     const UNIT_ALIASES = {
       teaspoon: "tsp",
       teaspoons: "tsp",
@@ -983,7 +1089,9 @@
         recipeOverrides: [],
         favorites: [],
         selectedMeals: [],
+        mealDays: {},
         budget: { amount: "", strategy: "minimize" },
+        comparisonMarket: "",
         itemPreferences: {},
         customGroceryItems: []
       };
@@ -1039,11 +1147,20 @@
           Number.isSafeInteger(meal.servings) &&
           meal.servings > 0
         ) &&
+        (value.mealDays === undefined ||
+          (value.mealDays &&
+            typeof value.mealDays === "object" &&
+            !Array.isArray(value.mealDays) &&
+            Object.entries(value.mealDays).every(([mealId, day]) =>
+              value.selectedMeals.some((meal) => meal.id === mealId) &&
+              WEEK_DAYS.includes(day)
+            ))) &&
         value.budget &&
         typeof value.budget.amount === "string" &&
         (value.budget.amount === "" ||
           (Number.isFinite(Number(value.budget.amount)) && Number(value.budget.amount) >= 0)) &&
         ["minimize", "use-budget"].includes(value.budget.strategy) &&
+        (value.comparisonMarket === undefined || typeof value.comparisonMarket === "string") &&
         value.itemPreferences &&
         typeof value.itemPreferences === "object" &&
         !Array.isArray(value.itemPreferences) &&
@@ -1106,6 +1223,8 @@
     }
 
     let state = loadState();
+    state.mealDays = state.mealDays || {};
+    state.comparisonMarket = state.comparisonMarket || "";
     let currentFilter = "all";
     let ingredientEditorId = 0;
     let editingRecipeId = null;
@@ -1367,6 +1486,24 @@
         input.setAttribute("aria-label", `Servings for ${recipe.name}`);
         label.append(input);
 
+        const dayLabel = document.createElement("label");
+        dayLabel.textContent = "Day of week";
+        const daySelect = document.createElement("select");
+        daySelect.setAttribute("aria-label", `Schedule ${recipe.name}`);
+        daySelect.dataset.mealDay = meal.id;
+        const unscheduled = document.createElement("option");
+        unscheduled.value = "";
+        unscheduled.textContent = "Not scheduled";
+        daySelect.append(unscheduled);
+        WEEK_DAYS.forEach((day) => {
+          const option = document.createElement("option");
+          option.value = day;
+          option.textContent = day;
+          daySelect.append(option);
+        });
+        daySelect.value = state.mealDays[meal.id] || "";
+        dayLabel.append(daySelect);
+
         const removeButton = document.createElement("button");
         removeButton.type = "button";
         removeButton.className = "button-secondary icon-button";
@@ -1374,10 +1511,54 @@
         removeButton.dataset.action = "remove-meal";
         removeButton.dataset.mealId = meal.id;
 
-        controls.append(label, removeButton);
+        controls.append(label, dayLabel, removeButton);
         card.append(title, controls);
         item.append(card);
         list.append(item);
+      });
+    }
+
+    function renderWeeklyPlan() {
+      const container = document.getElementById("weekly-plan-days");
+      container.replaceChildren();
+      document.getElementById("weekly-plan-empty").hidden = state.selectedMeals.length > 0;
+      const unscheduledCount = state.selectedMeals.filter((meal) => !state.mealDays[meal.id]).length;
+      const unscheduledMessage = document.getElementById("weekly-plan-unscheduled");
+      unscheduledMessage.hidden = unscheduledCount === 0;
+      unscheduledMessage.textContent = unscheduledCount === 1
+        ? "1 meal is not scheduled. Assign a day from the Recipes screen or leave it unscheduled."
+        : `${unscheduledCount} meals are not scheduled. Assign days from the Recipes screen or leave them unscheduled.`;
+
+      WEEK_DAYS.forEach((day) => {
+        const section = document.createElement("section");
+        section.className = "day-card";
+        const heading = document.createElement("h3");
+        heading.textContent = day;
+        const meals = document.createElement("ul");
+        const scheduledMeals = state.selectedMeals.filter((meal) => state.mealDays[meal.id] === day);
+        if (scheduledMeals.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "muted";
+          empty.textContent = "No meals scheduled.";
+          meals.append(empty);
+        } else {
+          scheduledMeals.forEach((meal) => {
+            const recipe = findRecipe(meal.recipeId);
+            if (!recipe) {
+              return;
+            }
+            const item = document.createElement("li");
+            const name = document.createElement("strong");
+            name.textContent = recipe.name;
+            const servings = document.createElement("p");
+            servings.className = "muted";
+            servings.textContent = `${meal.servings} servings`;
+            item.append(name, servings);
+            meals.append(item);
+          });
+        }
+        section.append(heading, meals);
+        container.append(section);
       });
     }
 
@@ -1511,6 +1692,283 @@
         `${selectedCount} of ${items.length} grocery items marked as needed.`;
     }
 
+    function includedComparisonItems() {
+      return currentItems().filter((item) => {
+        if (item.key.startsWith("custom:")) {
+          return item.included;
+        }
+        const preference = state.itemPreferences[item.key];
+        return !preference || preference.included;
+      });
+    }
+
+    function priceRecordMatches(record, store, item) {
+      return record.store === store &&
+        normalizeText(record.market) === normalizeText(state.comparisonMarket) &&
+        normalizeText(record.itemName) === normalizeText(item.name) &&
+        unitInfo(record.unit).unit === unitInfo(item.unit).unit &&
+        normalizeText(record.packageSize) === normalizeText(item.packageSize);
+    }
+
+    function priceRecordAgeDays(checkedOn) {
+      if (typeof checkedOn !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(checkedOn)) {
+        return null;
+      }
+      const date = new Date(`${checkedOn}T00:00:00Z`);
+      if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== checkedOn) {
+        return null;
+      }
+      const today = new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
+      return (today.getTime() - date.getTime()) / 86400000;
+    }
+
+    function priceStatusFor(store, item) {
+      if (!state.comparisonMarket) {
+        return { status: "unavailable", reason: "Choose a market with verified price snapshots." };
+      }
+      const matches = PRICE_SNAPSHOTS.filter((record) => priceRecordMatches(record, store, item));
+      const validMatches = matches.filter((record) =>
+        Number.isFinite(record.priceUSD) && record.priceUSD >= 0
+      );
+      const current = validMatches
+        .filter((record) => {
+          const age = priceRecordAgeDays(record.checkedOn);
+          return age !== null && age >= 0 && age <= 7;
+        })
+        .sort((left, right) => right.checkedOn.localeCompare(left.checkedOn))[0];
+      if (current) {
+        return { status: "current", record: current };
+      }
+      const stale = validMatches
+        .filter((record) => {
+          const age = priceRecordAgeDays(record.checkedOn);
+          return age !== null && age > 7;
+        })
+        .sort((left, right) => right.checkedOn.localeCompare(left.checkedOn))[0];
+      if (stale) {
+        return { status: "stale", record: stale };
+      }
+      return { status: "unavailable", reason: "No exact current price snapshot is available." };
+    }
+
+    function renderComparison() {
+      const market = document.getElementById("comparison-market");
+      const previousMarket = state.comparisonMarket;
+      const markets = Array.from(new Set(PRICE_SNAPSHOTS
+        .map((record) => typeof record.market === "string" ? record.market.trim() : "")
+        .filter(Boolean))).sort((left, right) => left.localeCompare(right));
+      market.replaceChildren();
+      const prompt = document.createElement("option");
+      prompt.value = "";
+      prompt.textContent = markets.length === 0 ? "No verified market data bundled" : "Select a market";
+      market.append(prompt);
+      markets.forEach((name) => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        market.append(option);
+      });
+      market.disabled = markets.length === 0;
+      state.comparisonMarket = markets.includes(previousMarket) ? previousMarket : "";
+      market.value = state.comparisonMarket;
+
+      const items = includedComparisonItems();
+      const summary = document.getElementById("comparison-summary");
+      summary.textContent = items.length === 0
+        ? "No grocery items are marked as needed. Select items on the Grocery List screen to compare them."
+        : `${items.length} grocery ${items.length === 1 ? "item is" : "items are"} marked as needed for comparison. Missing or stale prices keep a store total unavailable.`;
+
+      const results = document.getElementById("store-results");
+      results.replaceChildren();
+      STORE_NAMES.forEach((store) => {
+        const card = document.createElement("article");
+        card.className = "feature-card";
+        const heading = document.createElement("h4");
+        heading.textContent = store;
+        const coverage = document.createElement("p");
+        const records = items.map((item) => priceStatusFor(store, item));
+        const currentCount = records.filter((result) => result.status === "current").length;
+        coverage.textContent = `${currentCount} of ${items.length} selected ${items.length === 1 ? "item has" : "items have"} current matching prices.`;
+        const total = document.createElement("p");
+        if (items.length === 0) {
+          total.textContent = "Total unavailable: no items selected.";
+        } else if (currentCount !== items.length) {
+          const missingNames = items
+            .filter((item, index) => records[index].status === "unavailable")
+            .map((item) => item.name);
+          const staleNames = items
+            .filter((item, index) => records[index].status === "stale")
+            .map((item) => item.name);
+          const missingNote = missingNames.length > 0
+            ? ` No current matching prices for: ${missingNames.join(", ")}.`
+            : "";
+          const staleNote = staleNames.length > 0
+            ? ` Stale prices for: ${staleNames.join(", ")}.`
+            : "";
+          total.textContent = `Total unavailable.${missingNote}${staleNote} No prices are estimated.`;
+        } else {
+          const totalUSD = items.reduce((sum, item, index) =>
+            sum + item.amount * records[index].record.priceUSD, 0
+          );
+          total.textContent = Number.isFinite(totalUSD)
+            ? `Current total for ${state.comparisonMarket}: ${new Intl.NumberFormat("en-US", {
+              style: "currency",
+              currency: "USD"
+            }).format(totalUSD)} USD.`
+            : "Total unavailable because the selected quantities exceed the supported numeric range.";
+        }
+        card.append(heading, coverage, total);
+        if (items.length > 0) {
+          const itemDetails = document.createElement("ul");
+          items.forEach((item, index) => {
+            const detail = document.createElement("li");
+            const result = records[index];
+            if (result.status === "current") {
+              const unit = formatQuantity(1, item.unit, item.packageSize);
+              const price = new Intl.NumberFormat("en-US", {
+                style: "currency",
+                currency: "USD"
+              }).format(result.record.priceUSD);
+              detail.textContent = `${item.name}: ${price} USD per ${unit}; checked ${result.record.checkedOn}.`;
+            } else if (result.status === "stale") {
+              detail.textContent = `${item.name}: stale price snapshot checked ${result.record.checkedOn}; excluded from the total.`;
+            } else {
+              detail.textContent = `${item.name}: price unavailable.`;
+            }
+            itemDetails.append(detail);
+          });
+          card.append(itemDetails);
+        }
+        results.append(card);
+      });
+    }
+
+    function nutritionRecordFor(ingredient) {
+      return NUTRITION_RECORDS.find((record) =>
+        normalizeText(record.ingredientName) === normalizeText(ingredient.name)
+      );
+    }
+
+    function gramsForIngredient(ingredient, record) {
+      const info = unitInfo(ingredient.unit);
+      if (info.dimension === "weight") {
+        return ingredient.amount * info.factor * 28.349523125;
+      }
+      const gramsPerUnit = record.gramsPerUnit && record.gramsPerUnit[info.unit];
+      return Number.isFinite(gramsPerUnit) && gramsPerUnit > 0
+        ? ingredient.amount * gramsPerUnit
+        : null;
+    }
+
+    function nutritionForMeal(recipe, meal) {
+      const totals = { calories: 0, proteinG: 0, carbohydrateG: 0, fatG: 0 };
+      const missing = [];
+      const sources = new Map();
+      const scale = meal.servings / recipe.servings;
+      recipe.ingredients.forEach((ingredient) => {
+        const record = nutritionRecordFor(ingredient);
+        const grams = record ? gramsForIngredient(ingredient, record) : null;
+        const nutrients = record && record.nutrientsPer100g;
+        const complete = record &&
+          Number.isSafeInteger(record.fdcId) &&
+          typeof record.description === "string" &&
+          typeof record.sourceUrl === "string" &&
+          Number.isFinite(grams) &&
+          nutrients &&
+          ["calories", "proteinG", "carbohydrateG", "fatG"].every((key) =>
+            Number.isFinite(nutrients[key]) && nutrients[key] >= 0
+          );
+        if (!complete) {
+          missing.push(ingredient.name);
+          return;
+        }
+        const factor = grams * scale / 100;
+        Object.keys(totals).forEach((key) => {
+          totals[key] += nutrients[key] * factor;
+        });
+        sources.set(record.fdcId, record);
+      });
+      return { available: missing.length === 0, missing, totals, sources };
+    }
+
+    function appendNutritionMetrics(container, headingText, values) {
+      const heading = document.createElement("h5");
+      heading.textContent = headingText;
+      const list = document.createElement("dl");
+      list.className = "metric-list";
+      const metrics = [
+        ["Calories", `${Math.round(values.calories)} Calories`],
+        ["Protein", `${formatNumber(values.proteinG)} g`],
+        ["Total carbohydrate", `${formatNumber(values.carbohydrateG)} g`],
+        ["Total fat", `${formatNumber(values.fatG)} g`]
+      ];
+      metrics.forEach(([label, value]) => {
+        const item = document.createElement("div");
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const description = document.createElement("dd");
+        description.textContent = value;
+        item.append(term, description);
+        list.append(item);
+      });
+      container.append(heading, list);
+    }
+
+    function renderNutrition() {
+      const container = document.getElementById("nutrition-results");
+      container.replaceChildren();
+      if (state.selectedMeals.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "notice";
+        empty.textContent = "Add a recipe to view nutrition for a selected meal.";
+        container.append(empty);
+        return;
+      }
+
+      state.selectedMeals.forEach((meal) => {
+        const recipe = findRecipe(meal.recipeId);
+        if (!recipe) {
+          return;
+        }
+        const card = document.createElement("article");
+        card.className = "feature-card";
+        const heading = document.createElement("h4");
+        heading.textContent = recipe.name;
+        const servingLine = document.createElement("p");
+        servingLine.textContent = `Selected meal: ${meal.servings} servings.`;
+        card.append(heading, servingLine);
+        const result = nutritionForMeal(recipe, meal);
+        if (!result.available) {
+          const unavailable = document.createElement("p");
+          unavailable.className = "notice";
+          unavailable.textContent = `Nutrition unavailable. Missing a USDA FoodData Central record or compatible quantity conversion for: ${result.missing.join(", ")}.`;
+          card.append(unavailable);
+        } else {
+          const perServing = Object.fromEntries(
+            Object.entries(result.totals).map(([key, value]) => [key, value / meal.servings])
+          );
+          appendNutritionMetrics(card, "Per serving", perServing);
+          appendNutritionMetrics(card, "Selected meal total", result.totals);
+          const sources = document.createElement("p");
+          sources.className = "nutrition-sources";
+          sources.append("USDA FoodData Central sources: ");
+          Array.from(result.sources.values()).forEach((record, index) => {
+            if (index > 0) {
+              sources.append(", ");
+            }
+            const link = document.createElement("a");
+            link.href = record.sourceUrl;
+            link.target = "_blank";
+            link.rel = "noreferrer";
+            link.textContent = `${record.description} (FDC ${record.fdcId})`;
+            sources.append(link);
+          });
+          card.append(sources);
+        }
+        container.append(card);
+      });
+    }
+
     function renderBudget() {
       document.getElementById("budget-amount").value = state.budget.amount;
       document.querySelectorAll('input[name="strategy"]').forEach((radio) => {
@@ -1530,7 +1988,10 @@
       renderRecipes();
       renderMeals();
       renderGroceryList();
+      renderWeeklyPlan();
       renderBudget();
+      renderComparison();
+      renderNutrition();
     }
 
     function setFilter(filter) {
@@ -1663,9 +2124,31 @@
 
     function removeMeal(mealId) {
       state.selectedMeals = state.selectedMeals.filter((meal) => meal.id !== mealId);
+      delete state.mealDays[mealId];
       saveState();
       renderAll();
       setMessage("app-status", "Meal removed from your plan.", false);
+    }
+
+    function handleMealDayChange(select) {
+      const meal = state.selectedMeals.find((item) => item.id === select.dataset.mealDay);
+      if (!meal) {
+        return;
+      }
+      if (select.value === "") {
+        delete state.mealDays[meal.id];
+      } else if (WEEK_DAYS.includes(select.value)) {
+        state.mealDays[meal.id] = select.value;
+      } else {
+        select.value = state.mealDays[meal.id] || "";
+        setMessage("app-status", "Choose a weekday or leave the meal unscheduled.", true);
+        return;
+      }
+      saveState();
+      renderWeeklyPlan();
+      setMessage("app-status", select.value
+        ? `${findRecipe(meal.recipeId).name} scheduled for ${select.value}.`
+        : "Meal left unscheduled.", false);
     }
 
     function handleServingsChange(input) {
@@ -1814,6 +2297,7 @@
       document.getElementById("custom-item-form").reset();
       setMessage("item-form-error", "", false);
       renderGroceryList();
+      renderComparison();
       setMessage("app-status", `${name} added to your grocery list.`, false);
     }
 
@@ -1834,6 +2318,7 @@
       const items = currentItems();
       input.closest(".grocery-row").classList.toggle("is-excluded", !input.checked);
       updateGrocerySummary(items);
+      renderComparison();
       setMessage("app-status", input.checked ? "Item marked as needed." : "Item marked as not needed.", false);
     }
 
@@ -1846,7 +2331,18 @@
       }
       saveState();
       renderGroceryList();
+      renderComparison();
       setMessage("app-status", "Grocery item removed from the list.", false);
+    }
+
+    function handleComparisonMarketChange(select) {
+      if (!Array.from(select.options).some((option) => option.value === select.value && option.value !== "")) {
+        select.value = state.comparisonMarket;
+        return;
+      }
+      state.comparisonMarket = select.value;
+      saveState();
+      renderComparison();
     }
 
     document.querySelectorAll(".nav-links a").forEach((link) => {
@@ -1910,6 +2406,8 @@
     document.getElementById("meal-list").addEventListener("change", (event) => {
       if (event.target.matches("input[data-meal-id]")) {
         handleServingsChange(event.target);
+      } else if (event.target.matches("select[data-meal-day]")) {
+        handleMealDayChange(event.target);
       }
     });
 
@@ -1924,6 +2422,10 @@
       if (button) {
         removeGroceryItem(button.dataset.itemKey);
       }
+    });
+
+    document.getElementById("comparison-market").addEventListener("change", (event) => {
+      handleComparisonMarketChange(event.target);
     });
 
     document.getElementById("recipe-ingredient-rows").append(createIngredientEditorRow());
