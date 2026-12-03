@@ -64,6 +64,7 @@ being defined.
 
 ## Change Log
 
+- 2026-12-03: Ran local Phase 4 validation; 12 specification cases passed and 5 were partially verifiable because separate browser profiles and verified price/nutrition records were unavailable. GitHub Pages publication remains pending repository Pages configuration.
 - 2026-12-03: Completed Phase 3 with weekday meal scheduling, store
   comparison availability, and USDA-based nutrition tracking states in
   `index.html`; detailed behavior and validation are defined in `spec.md`.
