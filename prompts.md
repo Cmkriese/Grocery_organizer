@@ -18,6 +18,16 @@
 - **Worked:** Yes. All seven targeted catalog and comparison checks passed.
 
 - **Entered by:** William Taylor
+- **Asked:** Review our entire specification and identify weaknesses, missing requirements, inconsistencies, and areas that need improvement
+- **Changed:** Reviewed all sections of `spec.md` and identified priority conflicts and missing decisions, including pricing modes, checkout-cost calculation, budget behavior, data provenance, nutrition semantics, accessibility, and validation coverage.
+- **Worked:** Yes. Returned a prioritized review with line references; no specification or app behavior was changed.
+
+- **Entered by:** William Taylor
+- **Asked:** estimateSource=Use U.S.-wide grocery averages, not retailer-specific, market=
+- **Changed:** Recorded the national-average preference for the interrupted price-estimate request. No prices were added or attributed to Smith's.
+- **Worked:** Yes. Kept the preference distinct from retailer-specific prices.
+
+- **Entered by:** William Taylor
 - **Asked:** retailerScope=Smith's first, then all six; marketBasis=U.S.-wide ballpark estimates; no address
 - **Changed:** Confirmed the planned retailer sequence and broad estimate basis. Smith's public product prices are currently localized to Provo, Utah, so asked how to handle the mismatch before adding store-specific estimates.
 - **Worked:** Awaiting clarification. No localized Smith's price has been represented as a U.S.-wide price.

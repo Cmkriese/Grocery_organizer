@@ -124,3 +124,17 @@
 
 **Summary of response:** Recorded the requested retailer scope and U.S.-wide estimate preference. Smith's public listing is localized to Provo, Utah, so asked how to proceed without treating that local listing as a national price.
 **Files changed:** prompts.md, prompt-logs/billiamtaylor.md
+
+## 2026-12-03 16:00 (local time)
+**Prompt:**
+> estimateSource=Use U.S.-wide grocery averages, not retailer-specific, market=
+
+**Summary of response:** Recorded the preference for U.S.-wide averages rather than retailer-specific prices. No prices were added before the task was redirected.
+**Files changed:** prompts.md, prompt-logs/billiamtaylor.md
+
+## 2026-12-03 16:13 (local time)
+**Prompt:**
+> Review our entire specification and identify weaknesses, missing requirements, inconsistencies, and areas that need improvement
+
+**Summary of response:** Reviewed the full specification and prepared prioritized findings with line references. No specification or app behavior was changed.
+**Files changed:** prompts.md, prompt-logs/billiamtaylor.md
