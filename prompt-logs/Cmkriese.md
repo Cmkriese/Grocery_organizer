@@ -252,3 +252,10 @@
 
 **Summary of response:** Built the Phase 2 core planning flow with editable and saved recipes, personal favorites, serving adjustments, budget preferences, editable grocery items, and browser-local persistence. Updated the specification and marked Phase 2 complete after browser and static validation.
 **Files changed:** `index.html`, `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-03 14:12 (local time)
+**Prompt:**
+> pull
+
+**Summary of response:** Pulled the latest changes from `origin/master`, fast-forwarding `master` from `ee2658c` to `98e748a`. Updated the required project prompt history.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
