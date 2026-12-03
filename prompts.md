@@ -2,6 +2,11 @@
 
 ## 2026-12-03
 
+- **Entered by:** William Taylor
+- **Asked:** The Smith's comparison showed 0 of 9 selected items with current matching prices and listed Pizza dough, Pizza sauce, Mozzarella cheese, Pepperoni, Ground beef, Tortillas, Cheddar cheese, Lettuce, and Salsa as unavailable; "Display prices here."
+- **Changed:** Added clearly labeled reference-only Smith's catalog prices beside generic Ground beef and Lettuce comparison entries. The variants are not treated as exact current matches and do not affect matched counts or totals.
+- **Worked:** Yes. Ground beef displays both catalog variants and Lettuce displays both catalog variants with prices, quantities, and update dates; unrelated products remain unavailable.
+
 - **Entered by:** Carter Kriese
 - **Asked:** pull
 - **Changed:** Pulled the latest changes from `origin/master`, fast-forwarding `master` from `997a75c` to `eac20f5`. Updated the required prompt history.

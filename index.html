@@ -1017,6 +1017,10 @@
     const WEEK_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
     const STORE_NAMES = ["Smith's", "Walmart", "Costco", "Sam's Club", "Kroger", "Trader Joe's"];
     const PRICE_CATEGORIES = ["Dairy", "Meat", "Produce", "Grains", "Pantry", "Beverages"];
+    const SMITHS_REFERENCE_VARIANTS = new Map([
+      ["ground beef", ["ground beef 85/15", "ground beef 80/20"]],
+      ["lettuce", ["iceberg lettuce", "romaine lettuce hearts"]]
+    ]);
     const smithsPrice = (category, itemName, brand, quantity, unit, packageSize, priceUSD, saleTerms = "") => ({
       category,
       itemName,
@@ -1840,6 +1844,17 @@
       });
     }
 
+    function smithsReferencePricesFor(item) {
+      const variants = SMITHS_REFERENCE_VARIANTS.get(normalizeText(item.name)) || [];
+      return PRICE_SNAPSHOTS.filter((record) =>
+        record.store === "Smith's" &&
+        record.comparisonEligible !== true &&
+        variants.includes(normalizeText(record.itemName)) &&
+        Number.isFinite(record.priceUSD) &&
+        record.priceUSD >= 0
+      );
+    }
+
     function renderComparison() {
       const market = document.getElementById("comparison-market");
       const previousMarket = state.comparisonMarket;
@@ -1924,6 +1939,19 @@
               detail.textContent = `${item.name}: stale price snapshot checked ${result.record.checkedOn}; excluded from the total.`;
             } else {
               detail.textContent = `${item.name}: price unavailable.`;
+              const referencePrices = store === "Smith's" ? smithsReferencePricesFor(item) : [];
+              if (referencePrices.length > 0) {
+                const formatPrice = new Intl.NumberFormat("en-US", {
+                  style: "currency",
+                  currency: "USD"
+                });
+                const reference = document.createElement("p");
+                const prices = referencePrices.map((record) =>
+                  `${record.itemName}: ${formatPrice.format(record.priceUSD)} USD (${record.quantity}; updated ${record.lastUpdated})`
+                );
+                reference.textContent = `Related catalog prices for reference only—not exact current matches; market unspecified and excluded from totals: ${prices.join("; ")}.`;
+                detail.append(reference);
+              }
             }
             itemDetails.append(detail);
           });

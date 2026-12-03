@@ -87,3 +87,26 @@
 
 **Summary of response:** Recorded the provided check date, kept the market unspecified as requested, and retained Soda at $3.99 as a conditional weekly digital deal with unspecified product/package details.
 **Files changed:** index.html, spec.md, AGENTS.md, prompts.md, prompt-logs/billiamtaylor.md, 02_validation/phase-4-results.md
+
+## 2026-12-03 14:39 (local time)
+**Prompt:**
+> #### Smith's
+> 0 of 9 selected items have current matching prices.
+>
+> Total unavailable. No current matching prices for: Pizza dough, Pizza sauce, Mozzarella cheese, Pepperoni, Ground beef, Tortillas, Cheddar cheese, Lettuce, Salsa. No prices are estimated.
+>
+> - Pizza dough: price unavailable.
+> - Pizza sauce: price unavailable.
+> - Mozzarella cheese: price unavailable.
+> - Pepperoni: price unavailable.
+> - Ground beef: price unavailable.
+> - Tortillas: price unavailable.
+> - Cheddar cheese: price unavailable.
+> - Lettuce: price unavailable.
+> - Salsa: price unavailable.
+>
+>
+> Display prices here
+
+**Summary of response:** Added the related Ground beef and Lettuce catalog variants to the Smith's comparison display as reference-only prices, without treating them as current matches or including them in totals.
+**Files changed:** index.html, spec.md, AGENTS.md, prompts.md, prompt-logs/billiamtaylor.md, 02_validation/phase-4-results.md

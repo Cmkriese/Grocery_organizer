@@ -268,6 +268,10 @@ optional, so users can focus on the core recipe and grocery-list flow.
   by the user as "Not specified". Display the $3.99 generic soda entry as a
   weekly digital sale requiring coupon-eligibility verification; because its
   product/package and coupon eligibility are unknown, exclude it from totals.
+- When a selected generic grocery item has clearly related variants in this
+  reference-only catalog, show those listed prices beside its unavailable
+  comparison result as reference-only candidates. State that they are not
+  exact current matches and remain excluded from matched counts and totals.
 - Organize the catalog in this order: Dairy, Meat, Produce, Grains, Pantry,
   Beverages. Pantry may be empty; show an empty-state message instead of
   inventing products.
@@ -390,3 +394,8 @@ optional, so users can focus on the core recipe and grocery-list flow.
     Pantry remains empty; records with no price are omitted. Market-unspecified
     records and the conditional generic soda deal remain visible as reference
     entries but are excluded from store totals.
+19. **Reference-only comparison hints:** For generic Ground beef and Lettuce,
+    show the corresponding listed Smith's variants, prices, quantities, and
+    update dates beside their unavailable comparison entries. Label them as
+    reference-only, not exact current matches; do not increase matched-item
+    counts or totals. Do not show unrelated catalog prices for other items.

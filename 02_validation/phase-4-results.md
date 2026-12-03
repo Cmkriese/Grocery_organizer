@@ -8,9 +8,13 @@ Date: 2026-12-03
 - Checked responsive layout at 320 px, 768 px, and 1280 px; no horizontal
   overflow was found.
 - No uncaught page errors or third-party HTTP(S) requests were observed.
-- Reran all 18 specification cases after adding the Smith's catalog. All
-  runnable browser assertions passed; cases requiring an isolated profile,
-  market-specific price records, or complete USDA records remain partial.
+- Rechecked case 19 in Chromium with the nine selected items shown in the
+  comparison. Only Ground beef and Lettuce displayed related reference prices;
+  the count remained 0 of 9 and the total remained unavailable. Verified
+  responsive widths at 320 px, 768 px, and 1280 px after this UI change.
+- Results for cases 1-18 are from the prior catalog validation run. Cases
+  requiring an isolated profile, market-specific price records, or complete
+  USDA records remain partial.
 
 ## Specification cases
 
@@ -34,6 +38,7 @@ Date: 2026-12-03
 | 16. Nutrition tracking | Partial | Missing-record behavior and affected ingredients verified; complete source-record calculations cannot be exercised without bundled records. |
 | 17. Phase 3 persistence and privacy | Pass | Weekday assignments remain local after reload; no third-party requests observed. |
 | 18. Categorized price catalog | Pass | All 19 listed prices appear under the six categories; Pantry is empty, the date and required product fields display, and the conditional Soda entry is excluded from totals. |
+| 19. Reference-only comparison hints | Pass | Smith's shows the 85/15 and 80/20 ground beef prices and iceberg and romaine lettuce prices beside generic items; both remain excluded from current match counts and totals. No unrelated catalog prices are shown. |
 
 ## Release status
 
