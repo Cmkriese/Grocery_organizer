@@ -151,3 +151,5 @@ expectations before using real grocery or household data.
 ## Validation
 
 Add test cases and expected results here as requirements are agreed.
+
+Make sure users can select, create, and save recipes. Make sure different serving sizes updates required ingredient quantities. Make sure all the ingredients from each selected recipe is combined into one grocery list. Make it so that users can add and remove items from the list. Make sure prices are updated in the grocery list when the list changes. Allow users to set a budget. Allow users to organize meals throughout the week. Save the information when the user moves between different sections. Clearly identify missing prices and nutrition information.
