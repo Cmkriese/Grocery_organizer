@@ -2,6 +2,11 @@
 
 ## 2026-12-03
 
+- **Entered by:** Braden Thurgood
+- **Asked:** Pull
+- **Changed:** Pulled the latest changes from `origin/master`, fast-forwarding `master` from `98e748a` to `a0b7fbe`. Verified specification cases 18 and 19 in the browser and updated the required prompt history.
+- **Worked:** Yes. All seven targeted catalog and comparison checks passed.
+
 - **Entered by:** William Taylor
 - **Asked:** retailerScope=Smith's first, then all six; marketBasis=U.S.-wide ballpark estimates; no address
 - **Changed:** Confirmed the planned retailer sequence and broad estimate basis. Smith's public product prices are currently localized to Provo, Utah, so asked how to handle the mismatch before adding store-specific estimates.
