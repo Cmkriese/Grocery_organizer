@@ -214,6 +214,13 @@
 **Summary of response:** Updated the Look and Feel section to reflect the recipe-focused workflow, readable recipe cards and grocery checklist, clearly labeled amounts, and visibly optional features. Added a dated project change-log entry.
 **Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
 
+## 2026-12-03 13:20 (local time)
+**Prompt:**
+> can you add to the spec 4 phases to building out the app
+
+**Summary of response:** Added four implementation phases to `spec.md`, covering requirement decisions and the app foundation, the core planning flow, optional features, and validation and release. Added a dated project change-log entry.
+**Files changed:** `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`
+
 ## 2026-12-03 13:06 (local time)
 **Prompt:**
 > can you pull recent  changes

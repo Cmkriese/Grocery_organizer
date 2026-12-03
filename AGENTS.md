@@ -64,6 +64,8 @@ being defined.
 
 ## Change Log
 
+- 2026-12-03: Added a four-phase implementation roadmap to `spec.md`, from
+  finalizing requirements through validation and GitHub Pages release.
 - 2026-12-03: Defined a friendly, food-focused visual style and clear
   presentation guidance in the Look and Feel section of `spec.md`.
 - 2026-12-01: Added initial recipe, serving, grocery-list, budget, comparison, nutrition, persistence, and error requirements to `spec.md`.

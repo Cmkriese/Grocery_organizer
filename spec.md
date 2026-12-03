@@ -132,6 +132,26 @@ implementation.
 - Clearly identify incomplete recipe information and unavailable price or
   nutrition data; do not treat unavailable values as zero.
 
+## Build Phases
+
+1. **Finalize requirements and foundation:** Define the remaining data-source,
+   ingredient-matching, unit-conversion, persistence, privacy, and missing-data
+   decisions. Add expected results for validation cases before implementing
+   the corresponding behavior, then establish the single-page layout and
+   navigation.
+2. **Build the core planning flow:** Implement recipe browsing and saving,
+   personal favorites, serving adjustments, the budget, and the combined
+   editable grocery list. Preserve the user's work when navigating between
+   sections.
+3. **Add optional planning and tracking:** Implement the optional weekly meal
+   plan, store comparison, and nutrition tracking. Keep each feature skippable
+   and update its displayed quantities or totals when relevant selections
+   change.
+4. **Validate and release:** Run the agreed validation cases, including
+   incomplete recipe data and unavailable price or nutrition information.
+   Check navigation and presentation across supported screen sizes and
+   browsers, then publish the completed single-page app to GitHub Pages.
+
 ## Look and Feel
 
 Use a friendly, food-focused style with a clean layout, readable text, and

@@ -3,6 +3,11 @@
 ## 2026-12-03
 
 - **Entered by:** Carter Kriese
+- **Asked:** can you add to the spec 4 phases to building out the app
+- **Changed:** Added a four-phase roadmap to `spec.md`, covering requirement decisions and foundation, the core planning flow, optional features, and validation and release. Added a dated project change-log entry.
+- **Worked:** Yes. `git diff --check` passed.
+
+- **Entered by:** Carter Kriese
 - **Asked:** can you pull recent  changes
 - **Changed:** Pulled the latest changes from `origin/master`, fast-forwarding `master` to `5a3f9fc`. Updated the required prompt histories.
 - **Worked:** Yes. The pull completed successfully and `git diff --check` passed.
