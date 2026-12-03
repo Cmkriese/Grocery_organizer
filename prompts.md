@@ -2,6 +2,16 @@
 
 ## 2026-12-03
 
+- **Entered by:** William Taylor
+- **Asked:** Some of the conversation history has been summarized to free up context.
+- **Changed:** Continued the specification revision from the handoff, added acceptance cases for the revised requirements, and recorded which checks still need implementation.
+- **Worked:** Yes. `git diff --check` passes; the new requirements are clearly marked as not yet fully implemented or validated.
+
+- **Entered by:** William Taylor
+- **Asked:** fix it please
+- **Changed:** Revised `spec.md` to resolve review findings around retailer versus national pricing, checkout-cost math, budget semantics, price and nutrition provenance, accessibility, input safety, privacy, and saved-data migration. Added validation cases 20-26 and marked them pending in the Phase 4 report.
+- **Worked:** Yes. Documentation checks pass; no app behavior was changed, and the newly specified behavior remains future implementation work.
+
 - **Entered by:** Carter Kriese
 - **Asked:** i see that this isnt working. what if i gave you a big list of the macro counts. could you store all of the macro counts and then once the recipes and ingredients are added you can see the macros that are stored and organize them respectively?
 - **Changed:** Explained how a locally stored ingredient nutrition catalog could map ingredient names and amounts to per-serving and per-meal macro totals, with estimates clearly labeled. No app or specification changes were requested.

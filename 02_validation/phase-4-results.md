@@ -15,6 +15,9 @@ Date: 2026-12-03
 - Results for cases 1-18 are from the prior catalog validation run. Cases
   requiring an isolated profile, market-specific price records, or complete
   USDA records remain partial.
+- Cases 20-26 were added with the specification revision and have not been
+  fully implemented or run. Several assertions in cases 9, 13, and 15 were
+  also expanded and are not fully covered by the earlier run.
 
 ## Specification cases
 
@@ -28,17 +31,24 @@ Date: 2026-12-03
 | 6. Weight conversion | Pass | 8 oz plus 1 lb displays as 1.5 lb. |
 | 7. Incompatible units | Pass | Volume/weight, can/package, and differing package sizes stay separate. |
 | 8. Serving and grocery updates | Pass | Default servings, scaling, checklist edits, custom items, removal, and persistence. |
-| 9. Budget entry | Pass | Valid, zero, and blank budgets; spending strategy persistence; invalid negative and over-precision values. |
+| 9. Budget entry | Partial | Valid, zero, and blank budgets; spending preference persistence; invalid negative and over-precision values. New budget-fit semantics and ensuring preferences do not change selections remain unverified. |
 | 10. Price availability | Partial | Smith's prices are displayed as reference-only because the market is unspecified; totals remain unavailable and never `$0`. Current/stale market-specific snapshot branches cannot be exercised. |
 | 11. Nutrition availability | Partial | No USDA records are bundled. Missing ingredients produce an unavailable result without partial totals; complete-record calculations cannot be exercised. |
 | 12. Persistence and privacy | Partial | Local persistence, blocked-storage warning, and no third-party requests verified. Separate-profile isolation could not be tested in this browser environment. |
-| 13. Storage errors | Pass | Corrupt JSON triggers a warning, remains untouched, and does not prevent session use. |
+| 13. Storage errors | Partial | Corrupt JSON triggers a warning, remains untouched, and does not prevent session use. Migration-failure preservation is unverified. |
 | 14. Weekly meal plan | Pass | New meals are unscheduled; multiple meals group by weekday; assignments persist and are removed with their meal. |
-| 15. Store comparison | Pass | Needed-item counts update; all six stores show unavailable totals without zero prices. |
-| 16. Nutrition tracking | Partial | Missing-record behavior and affected ingredients verified; complete source-record calculations cannot be exercised without bundled records. |
+| 15. Store comparison | Partial | Needed-item counts update; all six stores show unavailable totals without zero prices. Complete package-cost fixtures, national-benchmark isolation, and the empty-selection state are unverified. |
+| 16. Nutrition tracking | Partial | Missing-record behavior and affected ingredients verified; complete source-record calculations and the empty-selection state cannot be exercised without fixtures. |
 | 17. Phase 3 persistence and privacy | Pass | Weekday assignments remain local after reload; no third-party requests observed. |
 | 18. Categorized price catalog | Pass | All 19 listed prices appear under the six categories; Pantry is empty, the date and required product fields display, and the conditional Soda entry is excluded from totals. |
 | 19. Reference-only comparison hints | Pass | Smith's shows the 85/15 and 80/20 ground beef prices and iceberg and romaine lettuce prices beside generic items; both remain excluded from current match counts and totals. No unrelated catalog prices are shown. |
+| 20. National benchmark isolation | Not run | National benchmark behavior and source-backed data are not implemented. |
+| 21. Package-purchase calculation | Not run | Package rounding, loose-unit cost, and missing-yield handling are not implemented. |
+| 22. Price provenance and conditions | Not run | Source/market/date display, coupon eligibility, and benchmark freshness rules need implementation and fixtures. |
+| 23. Budget result semantics | Not run | Complete retailer and national benchmark budget comparisons are not implemented. |
+| 24. Accessibility and supported browsers | Not run | Keyboard, focus, accessible announcements, WCAG contrast, and the complete browser matrix have not been validated. |
+| 25. Input bounds and numeric safety | Not run | New length-limit, unsafe-number, and overflow assertions have not been tested. |
+| 26. Saved-data migration | Not run | Successful migration of a prior-version fixture has not been tested. |
 
 ## Release status
 

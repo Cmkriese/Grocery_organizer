@@ -64,6 +64,11 @@ being defined.
 
 ## Change Log
 
+- 2026-12-03: Revised the specification to separate U.S.-wide benchmarks from
+  retailer snapshots, define package-based cost and price-provenance rules,
+  clarify budget and nutrition semantics, and add privacy, accessibility,
+  input-safety, and migration requirements. Added validation cases 20-26;
+  those requirements are not yet fully implemented or validated.
 - 2026-12-03: Added reference-only Smith's catalog prices beside matching generic Ground beef and Lettuce comparison items. Variants remain explicitly non-matching and excluded from totals; added validation case 19.
 - 2026-12-03: Added 19 user-provided Smith's prices to a categorized reference catalog in `index.html`. The batch is dated 2026-12-03; no market was specified, so entries remain excluded from store totals, and the generic soda deal is flagged as conditional. Added validation case 18 and reran the browser checks.
 - 2026-12-03: Ran local Phase 4 validation; 12 specification cases passed and 5 were partially verifiable because separate browser profiles and verified price/nutrition records were unavailable. GitHub Pages publication remains pending repository Pages configuration.
