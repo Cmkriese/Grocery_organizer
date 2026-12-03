@@ -3,6 +3,11 @@
 ## 2026-12-03
 
 - **Entered by:** William Taylor
+- **Asked:** is it possible for you to pull prices from the walmart, smiths, or costco website to bring prices into this website?
+- **Changed:** Explained the difference between curated dated price snapshots and automatic live pricing, and the need for authorized data sources and secure credential handling.
+- **Worked:** Yes. Provided a feasibility answer; no app or specification changes were requested.
+
+- **Entered by:** William Taylor
 - **Asked:** build phase 4 now for me bro
 - **Changed:** Ran local browser validation against the 17 specification cases and recorded results in `02_validation/phase-4-results.md`. Checked responsive layout and no third-party requests; the live GitHub Pages URL returns 404, so release remains blocked pending repository Pages configuration.
 - **Worked:** Partially. The runnable app checks passed; profile-isolation and record-backed price/nutrition branches could not be fully verified in this environment.
