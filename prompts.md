@@ -3,6 +3,11 @@
 ## 2026-12-03
 
 - **Entered by:** William Taylor
+- **Asked:** retailerScope=Smith's first, then all six; marketBasis=U.S.-wide ballpark estimates; no address
+- **Changed:** Confirmed the planned retailer sequence and broad estimate basis. Smith's public product prices are currently localized to Provo, Utah, so asked how to handle the mismatch before adding store-specific estimates.
+- **Worked:** Awaiting clarification. No localized Smith's price has been represented as a U.S.-wide price.
+
+- **Entered by:** William Taylor
 - **Asked:** okay so i need you to pull generic prices for each of the stores to compare. We are just doing this to get a ballpark value and so it doesnt have to be exact, we jsut want someone to be able to have a good idea of what they are going to spend. With that being said, pull values for smiths to compare prices to
 - **Changed:** No prices added yet. Asked whether to start with Smith's or estimate all six stores, and whether to use U.S.-wide ballpark references or a specific market for local listings.
 - **Worked:** Awaiting clarification so estimates can be labeled accurately and assigned to the intended retailers.

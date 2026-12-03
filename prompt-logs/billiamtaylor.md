@@ -117,3 +117,10 @@
 
 **Summary of response:** Asked whether to begin with Smith's or all six retailers and whether to use U.S.-wide ballpark references or a specified market for local listing prices.
 **Files changed:** prompts.md, prompt-logs/billiamtaylor.md
+
+## 2026-12-03 14:43 (local time)
+**Prompt:**
+> retailerScope=Smith's first, then all six; marketBasis=U.S.-wide ballpark estimates; no address
+
+**Summary of response:** Recorded the requested retailer scope and U.S.-wide estimate preference. Smith's public listing is localized to Provo, Utah, so asked how to proceed without treating that local listing as a national price.
+**Files changed:** prompts.md, prompt-logs/billiamtaylor.md
