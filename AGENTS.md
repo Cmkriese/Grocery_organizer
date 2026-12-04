@@ -64,6 +64,9 @@ being defined.
 
 ## Change Log
 
+- 2026-12-04: Removed the duplicated welcome description and phase badge, and
+  replaced colorful header food art with white-outline icons integrated into
+  the ribbon.
 - 2026-12-04: Updated the header tagline and refreshed the top ribbon with
   responsive inline produce illustrations, a garden-green gradient, and a
   subtle decorative texture.

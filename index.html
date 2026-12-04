@@ -127,28 +127,11 @@
     }
 
     .header-food-art {
-      display: flex;
-      flex: 0 0 auto;
-      align-items: center;
-      gap: clamp(8px, 1.5vw, 16px);
-    }
-
-    .header-food-icon {
       display: block;
-      width: clamp(52px, 6vw, 72px);
+      flex: 0 0 auto;
+      width: clamp(180px, 26vw, 300px);
       height: auto;
-      filter: drop-shadow(0 6px 8px rgba(13, 39, 23, 0.22));
-    }
-
-    .phase-label {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 5px 10px;
-      border: 1px solid rgba(246, 239, 210, 0.65);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff9e8;
-      font-size: 0.88rem;
+      opacity: 0.92;
     }
 
     .site-nav {
@@ -962,30 +945,20 @@
       <div class="site-header-copy">
         <p class="brand">Grocery Organizer</p>
         <p class="tagline">Choose recipes, set your budget, and build a grocery list you can adjust to fit what you already have.</p>
-        <span class="phase-label">Phase 3: planning and tracking</span>
       </div>
-      <div class="header-food-art" aria-hidden="true">
-        <svg class="header-food-icon" viewBox="0 0 72 72" focusable="false">
-          <circle cx="36" cy="36" r="34" fill="#f0d98f"/>
-          <path d="M36 23c-3-7 0-12 5-15 2 6 1 11-2 15 7-5 13-4 17 0-6 4-12 5-18 2 2 5 1 11-2 15-3-5-4-10-2-15-5 4-11 5-17 1 5-5 11-6 17-3z" fill="#397247"/>
-          <path d="M19 40c0-11 8-18 17-18s17 7 17 18c0 10-7 16-17 16s-17-6-17-16z" fill="#d95243" stroke="#fff4df" stroke-width="2.5"/>
-          <path d="M27 33c3-3 6-4 9-4" fill="none" stroke="#f5947c" stroke-linecap="round" stroke-width="2.5"/>
-        </svg>
-        <svg class="header-food-icon" viewBox="0 0 72 72" focusable="false">
-          <circle cx="36" cy="36" r="34" fill="#dce8b6"/>
-          <path d="M34 28c-9-11-8-17-4-22 8 4 11 10 10 19 5-9 12-11 18-8-3 8-9 13-20 14z" fill="#397247"/>
-          <path d="M31 25c-12-7-18-6-22-1 6 7 13 9 23 6z" fill="#659354"/>
-          <path d="M25 29c7-5 18-5 25-1l-9 27c-2 6-7 7-10 1z" fill="#e48b42" stroke="#fff4df" stroke-width="2.5"/>
-          <path d="m31 37 5 2m-8 7 5 2" fill="none" stroke="#bd6535" stroke-linecap="round" stroke-width="2"/>
-        </svg>
-        <svg class="header-food-icon" viewBox="0 0 72 72" focusable="false">
-          <circle cx="36" cy="36" r="34" fill="#f3e7c7"/>
-          <path d="M15 39c-2-10 4-17 13-16 2-8 13-9 17-2 9-4 17 3 14 12-2 7-10 10-23 10-12 0-19-1-21-4z" fill="#79a361"/>
-          <path d="M22 30c1-5 6-7 10-4m6-4c-2 5 0 9 4 11m6-8c4 1 6 4 5 7" fill="none" stroke="#527b43" stroke-linecap="round" stroke-width="2.5"/>
-          <path d="M17 39c4 13 13 20 19 20s15-7 19-20z" fill="#fff9e8" stroke="#e0c995" stroke-width="2.5"/>
-          <path d="M25 47c4 4 8 6 11 6s7-2 11-6" fill="none" stroke="#d7be84" stroke-linecap="round" stroke-width="2"/>
-        </svg>
-      </div>
+      <svg class="header-food-art" viewBox="0 0 360 128" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+          <path d="M58 43c-8-7-21-3-24 8-4 14 5 31 16 31 5 0 7-3 12-3s7 3 12 3c10 0 20-17 16-31-3-11-16-15-24-8-3 2-5 2-8 0z"/>
+          <path d="M63 39c-1-8 3-14 10-17"/>
+          <path d="M67 30c6-7 14-7 19-4-3 8-10 11-18 9"/>
+          <path d="M158 38c-8-8-8-14-3-20 7 4 9 10 8 17 5-8 12-10 18-7-3 8-9 13-20 14"/>
+          <path d="M148 43c9-7 23-5 29 4l-16 38c-2 4-6 4-7 0l-11-38c-1-2 2-4 5-4z"/>
+          <path d="m151 55 10 4m-7 8 10 4"/>
+          <path d="M255 76c-14-14-2-31 13-27 4-15 24-14 27 1 17-2 23 14 11 25-12 12-38 13-51 1z"/>
+          <path d="M265 51c2-7 8-10 14-7m8 2c-2 6 0 11 5 14m6-12c6 0 10 4 10 9"/>
+          <path d="M258 77c5 11 14 17 25 17s20-6 25-17"/>
+        </g>
+      </svg>
     </div>
   </header>
 
@@ -1007,7 +980,6 @@
     <section class="screen" id="welcome" data-screen aria-labelledby="welcome-title">
       <p class="eyebrow">A calmer way to plan</p>
       <h2 id="welcome-title">Make a meal plan that works for you.</h2>
-      <p class="lead">Choose recipes, set your budget, and build a grocery list you can adjust to fit what you already have.</p>
       <div class="notice">Recipe choices, servings, budget settings, and grocery-list edits are saved in this browser profile. Smith's reference prices are listed in comparison; store totals need an exact market and product/package match.</div>
       <div class="actions">
         <a class="button" href="#budget">Set your budget</a>

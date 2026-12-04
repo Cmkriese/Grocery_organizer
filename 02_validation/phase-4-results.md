@@ -12,6 +12,11 @@ Date: 2026-12-03
   requested tagline and three decorative inline food illustrations appeared
   without overlap or horizontal overflow at 320 px, 768 px, and 1280 px. No
   page errors or external HTTP(S) requests were observed.
+- Retested on 2026-12-04 at 15:46 local time after the ribbon revision. The
+  repeated welcome description and phase badge were absent; one white-outline
+  illustration appeared on the ribbon's right side without overlapping the
+  text. No horizontal overflow occurred at 320 px, 768 px, 1280 px, or 1600 px;
+  no page errors or external requests were observed.
 - Rechecked case 19 in Chromium with the nine selected items shown in the
   comparison. Only Ground beef and Lettuce displayed related reference prices;
   the count remained 0 of 9 and the total remained unavailable. Verified

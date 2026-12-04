@@ -3,6 +3,11 @@
 ## 2026-12-04
 
 - **Entered by:** Braden Thurgood
+- **Asked:** Get rid of "Choose recipes, set your budget, and build a grocery list you can adjust to fit what you already have." under "Make a meal plan that works for you." and get rid of the "Phase 3: Planning and tracking" line and shape. Get rid of those foods. Add food icons in the right side of the ribbon but incorporate them in the ribbon shape. Make them just white outlines.
+- **Changed:** Removed the repeated welcome description and phase badge, then replaced the colorful header foods with one inline white-outline food illustration on the ribbon's right side. Updated the specification and validation report.
+- **Worked:** Yes. Seventeen responsive browser checks passed at 320 px, 768 px, 1280 px, and 1600 px.
+
+- **Entered by:** Braden Thurgood
 - **Asked:** Replace "Plan meals, simplify your grocery list, and make informed choices." with "Choose recipes, set your budget, and build a grocery list you can adjust to fit what you already have." Add some more food related images and theming on the top ribbon.
 - **Changed:** Replaced the header tagline and added a responsive garden-green ribbon with three decorative inline produce illustrations. Updated the visual specification and recorded responsive validation.
 - **Worked:** Yes. Ten browser checks passed at 320 px, 768 px, and 1280 px, with no overflow, overlap, page errors, or external requests.

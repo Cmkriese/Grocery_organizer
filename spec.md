@@ -16,7 +16,8 @@ The user moves through these screens:
 
 - **Welcome:** Introduce the grocery-planning process and provide a clear
   button to begin, highlighting meal planning, store price comparison, and
-  nutrition tracking.
+  nutrition tracking. Do not repeat the top-ribbon tagline below the welcome
+  heading.
 - **Set Your Budget:** Let the user enter a grocery budget and save a spending
   preference. Report budget fit when complete cost data is available; do not
   claim to optimize or change the grocery list.
@@ -297,11 +298,11 @@ implementation.
 
 Use the exact top-ribbon tagline: "Choose recipes, set your budget, and build
 a grocery list you can adjust to fit what you already have." Give the ribbon a
-garden-green, food-market feel with locally rendered produce illustrations
-and subtle decorative texture; keep the text readable and the imagery
-decorative at narrow widths. Use a friendly, food-focused style with a clean
-layout, readable text, and consistent navigation between sections. Show
-recipes as locally bundled
+garden-green, food-market feel with white-outline food icons on the right,
+integrated into the ribbon without separate colorful food badges or a phase
+label. Keep the text readable and the decorative icons visible at narrow
+widths. Use a friendly, food-focused style with a clean layout, readable text,
+and consistent navigation between sections. Show recipes as locally bundled
 image-or-illustration-and-name cards,
 with selection and personal-favorite states easy to recognize. Make the grocery
 list a scannable checklist with clear checked and unchecked states, quantities,
