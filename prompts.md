@@ -3,6 +3,11 @@
 ## 2026-12-04
 
 - **Entered by:** Braden Thurgood
+- **Asked:** Replace "Plan meals, simplify your grocery list, and make informed choices." with "Choose recipes, set your budget, and build a grocery list you can adjust to fit what you already have." Add some more food related images and theming on the top ribbon.
+- **Changed:** Replaced the header tagline and added a responsive garden-green ribbon with three decorative inline produce illustrations. Updated the visual specification and recorded responsive validation.
+- **Worked:** Yes. Ten browser checks passed at 320 px, 768 px, and 1280 px, with no overflow, overlap, page errors, or external requests.
+
+- **Entered by:** Braden Thurgood
 - **Asked:** pull
 - **Changed:** Pulled the latest changes from `origin/master`, fast-forwarding `master` from `5891231` to `349b51c`. Verified the food-data import and performed five browser smoke checks.
 - **Worked:** Yes. The 200-row CSV matches the embedded copy; the targeted browser checks passed with no external requests or page errors.

@@ -295,8 +295,13 @@ implementation.
 
 ## Look and Feel
 
-Use a friendly, food-focused style with a clean layout, readable text, and
-consistent navigation between sections. Show recipes as locally bundled
+Use the exact top-ribbon tagline: "Choose recipes, set your budget, and build
+a grocery list you can adjust to fit what you already have." Give the ribbon a
+garden-green, food-market feel with locally rendered produce illustrations
+and subtle decorative texture; keep the text readable and the imagery
+decorative at narrow widths. Use a friendly, food-focused style with a clean
+layout, readable text, and consistent navigation between sections. Show
+recipes as locally bundled
 image-or-illustration-and-name cards,
 with selection and personal-favorite states easy to recognize. Make the grocery
 list a scannable checklist with clear checked and unchecked states, quantities,

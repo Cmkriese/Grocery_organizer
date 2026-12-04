@@ -77,9 +77,40 @@
     }
 
     .site-header {
+      position: relative;
+      overflow: hidden;
       padding: 24px max(20px, calc((100% - 1120px) / 2));
-      background: var(--green);
+      background:
+        radial-gradient(circle at 78% 12%, rgba(243, 217, 130, 0.18), transparent 28%),
+        linear-gradient(112deg, #17442b, #245c3b 68%, #34734a);
       color: #fff;
+    }
+
+    .site-header::before {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+      content: "";
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .site-header-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: 100%;
+      max-width: 1120px;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(20px, 4vw, 48px);
+      margin: 0 auto;
+    }
+
+    .site-header-copy {
+      min-width: 0;
+      max-width: 790px;
     }
 
     .brand {
@@ -95,13 +126,28 @@
       line-height: 1.5;
     }
 
+    .header-food-art {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: clamp(8px, 1.5vw, 16px);
+    }
+
+    .header-food-icon {
+      display: block;
+      width: clamp(52px, 6vw, 72px);
+      height: auto;
+      filter: drop-shadow(0 6px 8px rgba(13, 39, 23, 0.22));
+    }
+
     .phase-label {
       display: inline-block;
       margin-top: 12px;
       padding: 5px 10px;
-      border: 1px solid #b9d1bd;
+      border: 1px solid rgba(246, 239, 210, 0.65);
       border-radius: 999px;
-      color: #f6fff5;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff9e8;
       font-size: 0.88rem;
     }
 
@@ -845,7 +891,17 @@
     @media (max-width: 620px) {
       .site-header {
         padding-top: 20px;
-        padding-bottom: 20px;
+        padding-bottom: 16px;
+      }
+
+      .site-header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .header-food-art {
+        align-self: flex-end;
       }
 
       .site-nav {
@@ -902,9 +958,35 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
-    <p class="brand">Grocery Organizer</p>
-    <p class="tagline">Plan meals, simplify your grocery list, and make informed choices.</p>
-    <span class="phase-label">Phase 3: planning and tracking</span>
+    <div class="site-header-content">
+      <div class="site-header-copy">
+        <p class="brand">Grocery Organizer</p>
+        <p class="tagline">Choose recipes, set your budget, and build a grocery list you can adjust to fit what you already have.</p>
+        <span class="phase-label">Phase 3: planning and tracking</span>
+      </div>
+      <div class="header-food-art" aria-hidden="true">
+        <svg class="header-food-icon" viewBox="0 0 72 72" focusable="false">
+          <circle cx="36" cy="36" r="34" fill="#f0d98f"/>
+          <path d="M36 23c-3-7 0-12 5-15 2 6 1 11-2 15 7-5 13-4 17 0-6 4-12 5-18 2 2 5 1 11-2 15-3-5-4-10-2-15-5 4-11 5-17 1 5-5 11-6 17-3z" fill="#397247"/>
+          <path d="M19 40c0-11 8-18 17-18s17 7 17 18c0 10-7 16-17 16s-17-6-17-16z" fill="#d95243" stroke="#fff4df" stroke-width="2.5"/>
+          <path d="M27 33c3-3 6-4 9-4" fill="none" stroke="#f5947c" stroke-linecap="round" stroke-width="2.5"/>
+        </svg>
+        <svg class="header-food-icon" viewBox="0 0 72 72" focusable="false">
+          <circle cx="36" cy="36" r="34" fill="#dce8b6"/>
+          <path d="M34 28c-9-11-8-17-4-22 8 4 11 10 10 19 5-9 12-11 18-8-3 8-9 13-20 14z" fill="#397247"/>
+          <path d="M31 25c-12-7-18-6-22-1 6 7 13 9 23 6z" fill="#659354"/>
+          <path d="M25 29c7-5 18-5 25-1l-9 27c-2 6-7 7-10 1z" fill="#e48b42" stroke="#fff4df" stroke-width="2.5"/>
+          <path d="m31 37 5 2m-8 7 5 2" fill="none" stroke="#bd6535" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+        <svg class="header-food-icon" viewBox="0 0 72 72" focusable="false">
+          <circle cx="36" cy="36" r="34" fill="#f3e7c7"/>
+          <path d="M15 39c-2-10 4-17 13-16 2-8 13-9 17-2 9-4 17 3 14 12-2 7-10 10-23 10-12 0-19-1-21-4z" fill="#79a361"/>
+          <path d="M22 30c1-5 6-7 10-4m6-4c-2 5 0 9 4 11m6-8c4 1 6 4 5 7" fill="none" stroke="#527b43" stroke-linecap="round" stroke-width="2.5"/>
+          <path d="M17 39c4 13 13 20 19 20s15-7 19-20z" fill="#fff9e8" stroke="#e0c995" stroke-width="2.5"/>
+          <path d="M25 47c4 4 8 6 11 6s7-2 11-6" fill="none" stroke="#d7be84" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
   </header>
 
   <nav class="site-nav" aria-label="Main navigation">

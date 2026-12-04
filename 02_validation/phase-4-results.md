@@ -8,6 +8,10 @@ Date: 2026-12-03
 - Checked responsive layout at 320 px, 768 px, and 1280 px; no horizontal
   overflow was found.
 - No uncaught page errors or third-party HTTP(S) requests were observed.
+- Retested on 2026-12-04 at 15:41 local time after the header update. The
+  requested tagline and three decorative inline food illustrations appeared
+  without overlap or horizontal overflow at 320 px, 768 px, and 1280 px. No
+  page errors or external HTTP(S) requests were observed.
 - Rechecked case 19 in Chromium with the nine selected items shown in the
   comparison. Only Ground beef and Lettuce displayed related reference prices;
   the count remained 0 of 9 and the total remained unavailable. Verified

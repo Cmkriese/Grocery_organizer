@@ -64,6 +64,9 @@ being defined.
 
 ## Change Log
 
+- 2026-12-04: Updated the header tagline and refreshed the top ribbon with
+  responsive inline produce illustrations, a garden-green gradient, and a
+  subtle decorative texture.
 - 2026-12-03: Added the 200-row user-provided food macro catalog to
   `01_data/foods.csv`, an offline daily food tracker with search, portions,
   meals, custom foods, favorites, goals, and history, and a reusable CSV
