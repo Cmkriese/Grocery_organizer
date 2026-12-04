@@ -439,6 +439,8 @@
 
     input[type="text"],
     input[type="number"],
+    input[type="search"],
+    input[type="date"],
     select {
       width: 100%;
       min-height: 42px;
@@ -664,6 +666,158 @@
       font-weight: 700;
     }
 
+    .food-tracker-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.9fr);
+      align-items: start;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .food-tracker-tools {
+      display: grid;
+      gap: 18px;
+    }
+
+    .food-results {
+      display: grid;
+      max-height: 560px;
+      gap: 10px;
+      overflow-y: auto;
+      margin: 12px 0 0;
+      padding: 0 4px 0 0;
+      list-style: none;
+    }
+
+    .food-result {
+      padding: 13px;
+    }
+
+    .food-result h5,
+    .food-log-meal h5 {
+      margin: 0 0 6px;
+      color: #254a34;
+      font-size: 1rem;
+    }
+
+    .food-result p {
+      margin: 5px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .food-result .metric-list {
+      gap: 4px 12px;
+      margin: 8px 0;
+    }
+
+    .food-result .metric-list div {
+      padding: 5px 0;
+    }
+
+    .food-result-actions,
+    .food-log-entry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .food-result-actions button,
+    .food-log-entry button {
+      min-height: 38px;
+      padding: 6px 10px;
+    }
+
+    .favorite-filter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .food-tracker-tools .panel,
+    .food-tracker-layout > .panel,
+    .food-day-panel {
+      min-width: 0;
+      padding: 18px;
+    }
+
+    #custom-food-form .ingredient-editor-row {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.75fr);
+    }
+
+    .food-tracker-tools .panel h4,
+    .food-day-panel h4 {
+      margin: 0 0 8px;
+    }
+
+    .food-goal-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+    }
+
+    .food-goal-fields .field {
+      margin: 8px 0;
+    }
+
+    .food-goal-fields label {
+      font-size: 0.9rem;
+    }
+
+    .food-progress-list,
+    .food-log-meals {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .food-progress {
+      padding-top: 9px;
+      border-top: 1px solid #e8ece5;
+    }
+
+    .food-progress p {
+      margin: 0 0 5px;
+    }
+
+    .food-progress progress {
+      width: 100%;
+      height: 12px;
+      accent-color: var(--green);
+    }
+
+    .food-log-meal {
+      padding: 14px;
+    }
+
+    .food-log-meal ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .food-log-entry {
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid #e8ece5;
+    }
+
+    .food-log-entry p {
+      min-width: 0;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    #custom-food-details > summary {
+      cursor: pointer;
+      color: #254a34;
+      font-weight: 700;
+    }
+
     .site-footer {
       padding: 18px 20px;
       border-top: 1px solid var(--border);
@@ -732,6 +886,14 @@
       }
 
       .metric-list {
+        grid-template-columns: 1fr;
+      }
+
+      .food-tracker-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .food-goal-fields {
         grid-template-columns: 1fr;
       }
     }
@@ -915,6 +1077,143 @@
         <p class="panel-note">Calories and macros are calculated only from complete, locally bundled USDA FoodData Central records and compatible quantity conversions.</p>
         <div id="nutrition-results" class="feature-grid"></div>
       </div>
+      <div class="tracking-section" aria-labelledby="food-tracker-title">
+        <h3 id="food-tracker-title">Daily food macro tracker</h3>
+        <p class="panel-note">Search and log foods from the bundled, user-provided reference list. Values are retained as supplied per 100 g, or per 100 ml for beverages; they are not independently verified or medical advice.</p>
+        <p id="food-tracker-error" class="notice" role="alert" hidden></p>
+
+        <div class="food-tracker-layout">
+          <section class="panel" aria-labelledby="food-search-title">
+            <h4 id="food-search-title">Find a food</h4>
+            <div class="field">
+              <label for="food-search">Search by food name</label>
+              <input id="food-search" type="search" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="food-category-filter">Filter by category</label>
+              <select id="food-category-filter">
+                <option value="">All categories</option>
+              </select>
+            </div>
+            <label class="favorite-filter"><input id="food-favorites-only" type="checkbox"> Show favorites only</label>
+            <p id="food-results-summary" class="muted" role="status" aria-live="polite"></p>
+            <ul id="food-results" class="food-results" aria-label="Matching foods" tabindex="0"></ul>
+          </section>
+
+          <div class="food-tracker-tools">
+            <section class="panel" aria-labelledby="food-log-form-title">
+              <h4 id="food-log-form-title">Log a selected food</h4>
+              <p id="food-selected-summary" class="muted">Choose a food from the results to begin.</p>
+              <form id="food-log-form" novalidate>
+                <p id="food-log-error" class="status-message error-message" role="alert" hidden></p>
+                <div class="field">
+                  <label for="food-log-date">Date for logging and history</label>
+                  <input id="food-log-date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="food-amount">Amount consumed (<span id="food-amount-unit">g</span>)</label>
+                  <input id="food-amount" type="number" min="0.001" step="any" inputmode="decimal" required disabled>
+                </div>
+                <div class="field">
+                  <label for="food-log-meal">Meal</label>
+                  <select id="food-log-meal">
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snacks">Snacks</option>
+                  </select>
+                </div>
+                <button id="food-log-submit" type="submit" disabled>Add to daily log</button>
+              </form>
+            </section>
+
+            <section class="panel" aria-labelledby="food-goals-title">
+              <h4 id="food-goals-title">Daily macro goals</h4>
+              <p class="panel-note">Set only the goals you want to track. Leave other fields blank.</p>
+              <form id="food-goals-form" novalidate>
+                <p id="food-goals-error" class="status-message error-message" role="alert" hidden></p>
+                <div class="food-goal-fields">
+                  <div class="field">
+                    <label for="goal-calories">Calories</label>
+                    <input id="goal-calories" type="number" min="0" step="any" inputmode="decimal">
+                  </div>
+                  <div class="field">
+                    <label for="goal-protein">Protein (g)</label>
+                    <input id="goal-protein" type="number" min="0" step="any" inputmode="decimal">
+                  </div>
+                  <div class="field">
+                    <label for="goal-carbs">Carbohydrates (g)</label>
+                    <input id="goal-carbs" type="number" min="0" step="any" inputmode="decimal">
+                  </div>
+                  <div class="field">
+                    <label for="goal-fat">Fat (g)</label>
+                    <input id="goal-fat" type="number" min="0" step="any" inputmode="decimal">
+                  </div>
+                </div>
+                <button type="submit">Save daily goals</button>
+              </form>
+              <div id="food-goal-progress" class="food-progress-list" aria-live="polite"></div>
+            </section>
+
+            <details class="panel" id="custom-food-details">
+              <summary>Create or edit a custom food</summary>
+              <form id="custom-food-form" novalidate>
+                <p id="custom-food-error" class="status-message error-message" role="alert" hidden></p>
+                <div class="field">
+                  <label for="custom-food-name">Food name</label>
+                  <input id="custom-food-name" type="text" maxlength="80" required>
+                </div>
+                <div class="field">
+                  <label for="custom-food-category">Category</label>
+                  <input id="custom-food-category" type="text" maxlength="60" required>
+                </div>
+                <div class="ingredient-editor-row">
+                  <div class="field">
+                    <label for="custom-food-serving-size">Reference serving size</label>
+                    <input id="custom-food-serving-size" type="number" min="0.001" step="any" value="100" required>
+                  </div>
+                  <div class="field">
+                    <label for="custom-food-serving-unit">Serving unit</label>
+                    <select id="custom-food-serving-unit">
+                      <option value="g">g</option>
+                      <option value="ml">ml</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="food-goal-fields">
+                  <div class="field">
+                    <label for="custom-food-calories">Calories</label>
+                    <input id="custom-food-calories" type="number" min="0" step="any" required>
+                  </div>
+                  <div class="field">
+                    <label for="custom-food-protein">Protein (g)</label>
+                    <input id="custom-food-protein" type="number" min="0" step="any" required>
+                  </div>
+                  <div class="field">
+                    <label for="custom-food-carbs">Carbohydrates (g)</label>
+                    <input id="custom-food-carbs" type="number" min="0" step="any" required>
+                  </div>
+                  <div class="field">
+                    <label for="custom-food-fat">Fat (g)</label>
+                    <input id="custom-food-fat" type="number" min="0" step="any" required>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="button-secondary" id="cancel-custom-food-edit" hidden>Cancel editing</button>
+                  <button id="save-custom-food" type="submit">Save custom food</button>
+                </div>
+              </form>
+            </details>
+          </div>
+        </div>
+
+        <section class="food-day-panel" aria-labelledby="food-day-title">
+          <h4 id="food-day-title">Food log</h4>
+          <div id="food-day-totals" class="feature-grid"></div>
+          <p id="food-log-empty" class="muted" hidden>No foods logged for this date.</p>
+          <div id="food-log-entries" class="food-log-meals" aria-label="Foods logged by meal"></div>
+        </section>
+      </div>
       <a class="text-link" href="#welcome">Back to welcome</a>
     </section>
   </main>
@@ -923,6 +1222,209 @@
     <p>Your saved recipes and plan stay in this browser profile. The app does not use accounts, cloud sync, or third-party requests.</p>
   </footer>
 
+  <script id="food-database-csv" type="text/plain">
+id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
+1,Chicken breast (skinless cooked),Meat,100,g,165,31,0,3.6
+2,Chicken thigh (skinless cooked),Meat,100,g,209,26,0,10.9
+3,Turkey breast (skinless cooked),Meat,100,g,135,30,0,1
+4,Ground turkey (93% lean cooked),Meat,100,g,176,27,0,8
+5,Beef sirloin (lean cooked),Meat,100,g,183,29,0,6.8
+6,Ground beef (85% lean cooked),Meat,100,g,250,26,0,15
+7,Ribeye steak (cooked),Meat,100,g,271,24,0,18
+8,Pork tenderloin (cooked),Meat,100,g,143,26,0,4
+9,Pork chop (lean cooked),Meat,100,g,201,25,0,9.5
+10,Bacon (cooked),Meat,100,g,541,37,1.4,42
+11,Lamb leg (lean cooked),Meat,100,g,178,26,0,7.7
+12,Veal cutlet (lean cooked),Meat,100,g,184,31,0,6
+13,Bison (cooked),Meat,100,g,146,28,0,3
+14,Duck breast (skinless cooked),Meat,100,g,201,24,0,11
+15,Atlantic farmed salmon (cooked),Seafood,100,g,208,25,0,13
+16,Wild sockeye salmon (cooked),Seafood,100,g,216,27,0,11
+17,Canned tuna in water,Seafood,100,g,116,26,0,1
+18,Canned tuna in oil,Seafood,100,g,198,29,0,8.2
+19,Cod (cooked),Seafood,100,g,105,23,0,0.9
+20,Tilapia (cooked),Seafood,100,g,129,26,0,2.7
+21,Shrimp (cooked),Seafood,100,g,99,24,0.2,1
+22,Canned sardines in oil,Seafood,100,g,208,25,0,11
+23,Mackerel (cooked),Seafood,100,g,262,24,0,17
+24,Canned anchovies in oil,Seafood,100,g,210,29,0,10
+25,Rainbow trout (cooked),Seafood,100,g,168,24,0,6.6
+26,Pickled herring,Seafood,100,g,262,14,10,18
+27,Halibut (cooked),Seafood,100,g,140,27,0,2.3
+28,Crab (cooked),Seafood,100,g,97,20,0,1.5
+29,Lobster (cooked),Seafood,100,g,89,19,0,0.9
+30,Scallops (cooked),Seafood,100,g,137,24,5.4,1
+31,Whole egg (raw),Dairy and Eggs,100,g,155,13,1.1,11
+32,Egg white (raw),Dairy and Eggs,100,g,52,11,0.7,0.2
+33,Egg yolk (raw),Dairy and Eggs,100,g,322,16,3.6,27
+34,Whole milk (3.25%),Dairy and Eggs,100,g,61,3.2,4.8,3.3
+35,2% milk,Dairy and Eggs,100,g,50,3.3,4.8,2
+36,Skim milk,Dairy and Eggs,100,g,34,3.4,5,0.1
+37,Nonfat Greek yogurt,Dairy and Eggs,100,g,59,10,3.6,0.4
+38,2% Greek yogurt,Dairy and Eggs,100,g,73,8.5,3.6,2
+39,Full-fat Greek yogurt,Dairy and Eggs,100,g,97,8.8,3.6,4.1
+40,Plain whole milk yogurt,Dairy and Eggs,100,g,61,3.5,4.7,3.3
+41,Low-fat cottage cheese,Dairy and Eggs,100,g,72,12,3.4,1
+42,Full-fat cottage cheese,Dairy and Eggs,100,g,98,11,3.4,4.3
+43,Part-skim ricotta,Dairy and Eggs,100,g,138,11,5,8
+44,Part-skim mozzarella,Dairy and Eggs,100,g,254,24,2.7,16
+45,Cheddar cheese,Dairy and Eggs,100,g,403,25,1.3,33
+46,Grated Parmesan,Dairy and Eggs,100,g,431,38,4,29
+47,Feta cheese,Dairy and Eggs,100,g,264,14,4.1,21
+48,Cream cheese,Dairy and Eggs,100,g,342,6.2,4.1,34
+49,Unsalted butter,Dairy and Eggs,100,g,717,0.9,0,81
+50,Heavy cream,Dairy and Eggs,100,g,345,2,2.8,36
+51,Firm tofu,Plant Protein,100,g,176,17,2,11
+52,Silken tofu,Plant Protein,100,g,55,6.8,1.9,3
+53,Tempeh,Plant Protein,100,g,192,19,9.4,11
+54,Edamame (cooked),Plant Protein,100,g,122,11,9.9,5.2
+55,Seitan,Plant Protein,100,g,170,25,14,2
+56,Lentils (cooked),Plant Protein,100,g,116,9,20,0.4
+57,Chickpeas (cooked),Plant Protein,100,g,164,8.9,27,2.6
+58,Black beans (cooked),Plant Protein,100,g,132,8.9,24,0.5
+59,Kidney beans (cooked),Plant Protein,100,g,127,8.7,23,0.5
+60,Pinto beans (cooked),Plant Protein,100,g,143,9,26,0.7
+61,Navy beans (cooked),Plant Protein,100,g,140,8.2,26,0.6
+62,Lima beans (cooked),Plant Protein,100,g,115,7.8,20,0.4
+63,Green peas (cooked),Plant Protein,100,g,84,5.4,16,0.2
+64,Split peas (cooked),Plant Protein,100,g,118,8.3,21,0.4
+65,Hummus,Plant Protein,100,g,177,7.9,14,10
+66,Natural peanut butter,Plant Protein,100,g,588,25,20,50
+67,Almond butter,Plant Protein,100,g,614,21,19,56
+68,Unsweetened soy milk (weight),Plant Protein,100,g,33,3.3,1.2,1.9
+69,Pea protein isolate,Plant Protein,100,g,375,80,5,5
+70,Soy protein isolate,Plant Protein,100,g,360,81,4,3
+71,Hemp seeds,Plant Protein,100,g,553,31,9,49
+72,Chia seeds,Plant Protein,100,g,486,17,42,31
+73,Quinoa (cooked),Plant Protein,100,g,120,4.4,21,1.9
+74,Buckwheat (cooked),Plant Protein,100,g,92,3.4,20,0.6
+75,Mycoprotein,Plant Protein,100,g,86,11,4.5,3
+76,Rolled oats (dry),Grains,100,g,389,13,67,7
+77,Oatmeal (cooked with water),Grains,100,g,68,2.4,12,1.4
+78,Brown rice (cooked),Grains,100,g,112,2.6,23,0.9
+79,White rice (cooked),Grains,100,g,130,2.7,28,0.3
+80,Wild rice (cooked),Grains,100,g,101,4,21,0.3
+81,Basmati rice (cooked),Grains,100,g,121,3.5,25,0.5
+82,Whole wheat bread,Grains,100,g,247,13,41,4.2
+83,White bread,Grains,100,g,265,9,49,3.3
+84,Rye bread,Grains,100,g,259,8.5,48,3.3
+85,Sourdough bread,Grains,100,g,231,9,45,2
+86,Plain bagel,Grains,100,g,257,10,53,1.7
+87,Whole wheat pasta (cooked),Grains,100,g,149,5.3,30,1.1
+88,White pasta (cooked),Grains,100,g,158,5.8,30,0.9
+89,Couscous (cooked),Grains,100,g,112,3.8,23,0.2
+90,Bulgur wheat (cooked),Grains,100,g,83,3.1,19,0.2
+91,Pearled barley (cooked),Grains,100,g,123,2.3,28,0.4
+92,Farro (cooked),Grains,100,g,130,5,26,1
+93,Corn tortilla,Grains,100,g,218,5.7,45,2.9
+94,White flour tortilla,Grains,100,g,306,8,49,8
+95,Plain rice cakes,Grains,100,g,387,8,82,3
+96,Broccoli (raw),Vegetables,100,g,34,2.8,7,0.4
+97,Cauliflower (raw),Vegetables,100,g,25,1.9,5,0.3
+98,Brussels sprouts (raw),Vegetables,100,g,43,3.4,9,0.3
+99,Green cabbage (raw),Vegetables,100,g,25,1.3,5.8,0.1
+100,Kale (raw),Vegetables,100,g,49,4.3,9,0.9
+101,Spinach (raw),Vegetables,100,g,23,2.9,3.6,0.4
+102,Romaine lettuce,Vegetables,100,g,17,1.2,3.3,0.3
+103,Arugula,Vegetables,100,g,25,2.6,3.7,0.7
+104,Swiss chard (raw),Vegetables,100,g,19,1.8,3.7,0.2
+105,Bok choy (raw),Vegetables,100,g,13,1.5,2.2,0.2
+106,Collard greens (raw),Vegetables,100,g,32,3,5.4,0.6
+107,Asparagus (raw),Vegetables,100,g,20,2.2,3.9,0.1
+108,Carrots (raw),Vegetables,100,g,41,0.9,10,0.2
+109,Beets (cooked),Vegetables,100,g,44,1.7,10,0.2
+110,Red bell pepper (raw),Vegetables,100,g,31,1,6,0.3
+111,Green bell pepper (raw),Vegetables,100,g,20,0.9,4.6,0.2
+112,Tomato (raw),Vegetables,100,g,18,0.9,3.9,0.2
+113,Cherry tomatoes,Vegetables,100,g,18,1,3.9,0.2
+114,Cucumber (raw),Vegetables,100,g,16,0.7,3.6,0.1
+115,Zucchini (raw),Vegetables,100,g,17,1.2,3.1,0.3
+116,Eggplant (cooked),Vegetables,100,g,35,0.8,9,0.2
+117,White mushrooms (raw),Vegetables,100,g,22,3.1,3.3,0.3
+118,Onion (raw),Vegetables,100,g,40,1.1,9.3,0.1
+119,Garlic (raw),Vegetables,100,g,149,6.4,33,0.5
+120,Sweet potato (baked),Vegetables,100,g,90,2,21,0.1
+121,Apple (with skin),Fruit,100,g,52,0.3,14,0.2
+122,Banana,Fruit,100,g,89,1.1,23,0.3
+123,Orange,Fruit,100,g,47,0.9,12,0.1
+124,Grapefruit,Fruit,100,g,42,0.8,11,0.1
+125,Strawberries,Fruit,100,g,32,0.7,7.7,0.3
+126,Blueberries,Fruit,100,g,57,0.7,14,0.3
+127,Raspberries,Fruit,100,g,52,1.2,12,0.7
+128,Blackberries,Fruit,100,g,43,1.4,10,0.5
+129,Grapes,Fruit,100,g,69,0.7,18,0.2
+130,Pineapple,Fruit,100,g,50,0.5,13,0.1
+131,Mango,Fruit,100,g,60,0.8,15,0.4
+132,Watermelon,Fruit,100,g,30,0.6,7.6,0.2
+133,Cantaloupe,Fruit,100,g,34,0.8,8.2,0.2
+134,Honeydew melon,Fruit,100,g,36,0.5,9.1,0.1
+135,Kiwi,Fruit,100,g,61,1.1,15,0.5
+136,Pear,Fruit,100,g,57,0.4,15,0.1
+137,Peach,Fruit,100,g,39,0.9,10,0.3
+138,Cherries,Fruit,100,g,63,1.1,16,0.2
+139,Avocado,Fruit,100,g,160,2,8.5,15
+140,Medjool dates,Fruit,100,g,277,1.8,75,0.2
+141,Almonds,Nuts and Seeds,100,g,579,21,22,50
+142,Walnuts,Nuts and Seeds,100,g,654,15,14,65
+143,Cashews,Nuts and Seeds,100,g,553,18,30,44
+144,Pistachios,Nuts and Seeds,100,g,560,20,28,45
+145,Pecans,Nuts and Seeds,100,g,691,9.2,14,72
+146,Brazil nuts,Nuts and Seeds,100,g,656,14,12,66
+147,Hazelnuts,Nuts and Seeds,100,g,628,15,17,61
+148,Macadamia nuts,Nuts and Seeds,100,g,718,8,14,76
+149,Roasted peanuts,Nuts and Seeds,100,g,567,26,16,49
+150,Pine nuts,Nuts and Seeds,100,g,673,14,13,68
+151,Sunflower seeds (dry),Nuts and Seeds,100,g,584,21,20,51
+152,Pumpkin seeds (dry),Nuts and Seeds,100,g,559,30,11,49
+153,Sesame seeds,Nuts and Seeds,100,g,573,18,23,50
+154,Ground flaxseeds,Nuts and Seeds,100,g,534,18,29,42
+155,Unsweetened coconut flakes,Nuts and Seeds,100,g,660,7.5,24,64
+156,Extra virgin olive oil,Fats and Oils,100,g,884,0,0,100
+157,Avocado oil,Fats and Oils,100,g,884,0,0,100
+158,Coconut oil,Fats and Oils,100,g,862,0,0,100
+159,Canola oil,Fats and Oils,100,g,884,0,0,100
+160,Sunflower oil,Fats and Oils,100,g,884,0,0,100
+161,Sesame oil,Fats and Oils,100,g,884,0,0,100
+162,Flaxseed oil,Fats and Oils,100,g,884,0,0,100
+163,Ghee,Fats and Oils,100,g,900,0,0,100
+164,Lard,Fats and Oils,100,g,902,0,0,100
+165,MCT oil,Fats and Oils,100,g,835,0,0,100
+166,Protein bar (average),Packaged Foods,100,g,315,25,28,10
+167,Granola bar (average),Packaged Foods,100,g,406,5.5,66,14
+168,Whey protein isolate,Packaged Foods,100,g,380,90,4,1
+169,Casein protein powder,Packaged Foods,100,g,385,80,9,2
+170,Meal replacement shake (average),Packaged Foods,100,g,170,12,20,4
+171,Honey,Condiments,100,g,304,0.3,82,0
+172,Maple syrup,Condiments,100,g,260,0,67,0.1
+173,Ketchup,Condiments,100,g,112,1,27,0.1
+174,Yellow mustard,Condiments,100,g,66,4.4,6,4
+175,Regular mayonnaise,Condiments,100,g,680,1,0.6,75
+176,Light mayonnaise,Condiments,100,g,278,1,8,26
+177,Regular soy sauce,Condiments,100,g,53,8,4.9,0.6
+178,Balsamic vinegar,Condiments,100,g,88,0.5,17,0
+179,Hot sauce,Condiments,100,g,21,1.3,1,1.8
+180,Commercial hummus (average),Condiments,100,g,177,7.9,14,10
+181,Guacamole,Condiments,100,g,150,1.8,7,13
+182,Tomato salsa,Condiments,100,g,36,1.5,7,0.4
+183,Pesto,Condiments,100,g,418,6,7,39
+184,Tahini,Condiments,100,g,595,17,21,54
+185,Nutritional yeast,Condiments,100,g,290,45,36,8
+186,Water,Beverages,100,ml,0,0,0,0
+187,Black coffee,Beverages,100,ml,2,0.1,0,0
+188,Unsweetened black or green tea,Beverages,100,ml,1,0,0.3,0
+189,100% orange juice,Beverages,100,ml,45,0.7,10,0.2
+190,100% apple juice,Beverages,100,ml,46,0.1,11,0.1
+191,100% cranberry juice,Beverages,100,ml,46,0.4,12,0.1
+192,Unsweetened almond milk,Beverages,100,ml,13,0.4,0.6,1.1
+193,Unsweetened oat milk,Beverages,100,ml,50,1.2,6.7,2.1
+194,Unsweetened soy milk (volume),Beverages,100,ml,33,3.3,1.2,1.9
+195,Coconut water,Beverages,100,ml,19,0.7,3.7,0.2
+196,Lager beer (5% ABV),Beverages,100,ml,43,0.5,3.6,0
+197,Red wine (12% ABV),Beverages,100,ml,85,0.1,2.6,0
+198,White wine (12% ABV),Beverages,100,ml,82,0.1,2.6,0
+199,Distilled spirits (40% ABV),Beverages,100,ml,231,0,0,0
+200,Sports drink,Beverages,100,ml,25,0,6,0
+</script>
   <script>
     const STORAGE_KEY = "grocery-organizer.phase2.v1";
     const BUILT_IN_RECIPES = [
@@ -1058,6 +1560,119 @@
       smithsPrice("Beverages", "Soda", "Not specified", "Not specified", "package", "Not specified", 3.99, "Weekly digital deal; coupon eligibility must be verified.")
     ];
     const NUTRITION_RECORDS = [];
+    const FOOD_TRACKER_KEY = "grocery-organizer.food-tracker.v1";
+    const FOOD_TRACKER_MEALS = [
+      ["breakfast", "Breakfast"],
+      ["lunch", "Lunch"],
+      ["dinner", "Dinner"],
+      ["snacks", "Snacks"]
+    ];
+    const FOOD_TRACKER_NUTRIENTS = [
+      ["calories", "Calories", "Calories"],
+      ["protein", "Protein", "g"],
+      ["carbs", "Carbohydrates", "g"],
+      ["fat", "Fat", "g"]
+    ];
+    let foodDatabaseError = "";
+    let foodTrackerWarning = "";
+    let foodTrackerStorageAvailable = true;
+
+    function parseCsvLine(line) {
+      const values = [];
+      let value = "";
+      let quoted = false;
+      for (let index = 0; index < line.length; index += 1) {
+        const character = line[index];
+        if (quoted) {
+          if (character === '"' && line[index + 1] === '"') {
+            value += '"';
+            index += 1;
+          } else if (character === '"') {
+            quoted = false;
+          } else {
+            value += character;
+          }
+        } else if (character === ",") {
+          values.push(value);
+          value = "";
+        } else if (character === '"' && value === "") {
+          quoted = true;
+        } else {
+          value += character;
+        }
+      }
+      if (quoted) {
+        throw new Error("The bundled food CSV contains an unterminated quoted field.");
+      }
+      values.push(value);
+      return values;
+    }
+
+    function parseFoodDatabase() {
+      const embedded = document.getElementById("food-database-csv").textContent.trim();
+      const rows = embedded.split(/\r?\n/).map(parseCsvLine);
+      const fields = [
+        "id",
+        "name",
+        "category",
+        "serving_size",
+        "serving_unit",
+        "calories",
+        "protein",
+        "carbs",
+        "fat"
+      ];
+      if (!rows.length || rows[0].length !== fields.length ||
+          rows[0].some((field, index) => field !== fields[index]) ||
+          rows.length !== 201) {
+        throw new Error("The bundled food database is incomplete or has an invalid header.");
+      }
+
+      const seenIds = new Set();
+      return rows.slice(1).map((row, rowIndex) => {
+        const id = Number(row[0]);
+        const servingSize = Number(row[3]);
+        const nutrients = row.slice(5).map(Number);
+        const expectedUnit = row[2] === "Beverages" ? "ml" : "g";
+        if (row.length !== fields.length ||
+            !Number.isSafeInteger(id) ||
+            id < 1 ||
+            id > 200 ||
+            seenIds.has(id) ||
+            !row[1].trim() ||
+            !row[2].trim() ||
+            !Number.isFinite(servingSize) ||
+            servingSize !== 100 ||
+            row[4] !== expectedUnit ||
+            nutrients.length !== 4 ||
+            nutrients.some((value) => !Number.isFinite(value) || value < 0)) {
+          throw new Error(`The bundled food database has invalid data on row ${rowIndex + 2}.`);
+        }
+        seenIds.add(id);
+        return {
+          id,
+          name: row[1],
+          category: row[2],
+          servingSize,
+          servingUnit: row[4],
+          calories: nutrients[0],
+          protein: nutrients[1],
+          carbs: nutrients[2],
+          fat: nutrients[3],
+          source: "reference"
+        };
+      });
+    }
+
+    let FOOD_DATABASE = [];
+    try {
+      FOOD_DATABASE = parseFoodDatabase();
+    } catch (error) {
+      if (!(error instanceof Error)) {
+        throw error;
+      }
+      foodDatabaseError = error.message;
+    }
 
     const UNIT_ALIASES = {
       teaspoon: "tsp",
@@ -1267,9 +1882,140 @@
       return parsed;
     }
 
+    function emptyFoodTrackerState() {
+      return {
+        version: 1,
+        customFoods: [],
+        favorites: [],
+        logs: [],
+        goals: { calories: "", protein: "", carbs: "", fat: "" }
+      };
+    }
+
+    function isValidCalendarDate(value) {
+      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        return false;
+      }
+      const [year, month, day] = value.split("-").map(Number);
+      const date = new Date(0);
+      date.setUTCHours(0, 0, 0, 0);
+      date.setUTCFullYear(year, month - 1, day);
+      return date.getUTCFullYear() === year &&
+        date.getUTCMonth() === month - 1 &&
+        date.getUTCDate() === day;
+    }
+
+    function isValidCustomFood(food) {
+      return food &&
+        typeof food.id === "string" &&
+        food.id.startsWith("custom-") &&
+        typeof food.name === "string" &&
+        food.name.trim() !== "" &&
+        typeof food.category === "string" &&
+        food.category.trim() !== "" &&
+        Number.isFinite(food.servingSize) &&
+        food.servingSize > 0 &&
+        ["g", "ml"].includes(food.servingUnit) &&
+        ["calories", "protein", "carbs", "fat"].every((key) =>
+          Number.isFinite(food[key]) && food[key] >= 0
+        );
+    }
+
+    function isValidFoodTrackerState(value) {
+      return value &&
+        value.version === 1 &&
+        Array.isArray(value.customFoods) &&
+        value.customFoods.every(isValidCustomFood) &&
+        new Set(value.customFoods.map((food) => food.id)).size === value.customFoods.length &&
+        Array.isArray(value.favorites) &&
+        value.favorites.every((id) => typeof id === "string") &&
+        Array.isArray(value.logs) &&
+        value.logs.every((entry) =>
+          entry &&
+          typeof entry.id === "string" &&
+          isValidCalendarDate(entry.date) &&
+          FOOD_TRACKER_MEALS.some(([meal]) => meal === entry.meal) &&
+          typeof entry.foodId === "string" &&
+          typeof entry.foodName === "string" &&
+          entry.foodName.trim() !== "" &&
+          typeof entry.category === "string" &&
+          Number.isFinite(entry.servingSize) &&
+          entry.servingSize > 0 &&
+          ["g", "ml"].includes(entry.servingUnit) &&
+          Number.isFinite(entry.amount) &&
+          entry.amount > 0 &&
+          entry.nutrients &&
+          ["calories", "protein", "carbs", "fat"].every((key) =>
+            Number.isFinite(entry.nutrients[key]) && entry.nutrients[key] >= 0
+          )
+        ) &&
+        value.goals &&
+        typeof value.goals === "object" &&
+        !Array.isArray(value.goals) &&
+        ["calories", "protein", "carbs", "fat"].every((key) =>
+          typeof value.goals[key] === "string" &&
+          (value.goals[key] === "" ||
+            (Number.isFinite(Number(value.goals[key])) && Number(value.goals[key]) > 0))
+        );
+    }
+
+    function loadFoodTrackerState() {
+      let raw;
+      try {
+        raw = window.localStorage.getItem(FOOD_TRACKER_KEY);
+      } catch (error) {
+        if (error instanceof DOMException) {
+          foodTrackerStorageAvailable = false;
+          foodTrackerWarning = "Food-tracker storage is unavailable. Food logs and preferences will be temporary.";
+          return emptyFoodTrackerState();
+        }
+        throw error;
+      }
+      if (raw === null) {
+        return emptyFoodTrackerState();
+      }
+
+      let parsed;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (error) {
+        if (error instanceof SyntaxError) {
+          foodTrackerStorageAvailable = false;
+          foodTrackerWarning = "Saved food-tracker data could not be read. The original saved value was left untouched.";
+          return emptyFoodTrackerState();
+        }
+        throw error;
+      }
+      if (!isValidFoodTrackerState(parsed)) {
+        foodTrackerStorageAvailable = false;
+        foodTrackerWarning = "Saved food-tracker data has an unsupported format. The original saved value was left untouched.";
+        return emptyFoodTrackerState();
+      }
+      return parsed;
+    }
+
+    function saveFoodTrackerState() {
+      if (!foodTrackerStorageAvailable) {
+        return;
+      }
+      try {
+        window.localStorage.setItem(FOOD_TRACKER_KEY, JSON.stringify(foodTracker));
+      } catch (error) {
+        if (error instanceof DOMException) {
+          foodTrackerStorageAvailable = false;
+          foodTrackerWarning = "Food-tracker storage failed. Changes will be temporary for this session.";
+          return;
+        }
+        throw error;
+      }
+    }
+
     let state = loadState();
     state.mealDays = state.mealDays || {};
     state.comparisonMarket = state.comparisonMarket || "";
+    let foodTracker = loadFoodTrackerState();
+    let selectedFoodId = "";
+    let editingCustomFoodId = null;
     let currentFilter = "all";
     let ingredientEditorId = 0;
     let editingRecipeId = null;
@@ -2087,6 +2833,461 @@
       });
     }
 
+    function allFoods() {
+      return FOOD_DATABASE.concat(foodTracker.customFoods.map((food) => ({
+        ...food,
+        source: "custom"
+      })));
+    }
+
+    function foodById(foodId) {
+      return allFoods().find((food) => String(food.id) === String(foodId));
+    }
+
+    function formatTrackerNumber(value, maximumFractionDigits = 2) {
+      return new Intl.NumberFormat("en-US", {
+        maximumFractionDigits,
+        useGrouping: true
+      }).format(value);
+    }
+
+    function appendFoodMetrics(container, food, preserveReferenceValues = false) {
+      const list = document.createElement("dl");
+      list.className = "metric-list";
+      const metrics = [
+        ["Calories", food.calories, "Calories"],
+        ["Protein", food.protein, "g"],
+        ["Carbohydrates", food.carbs, "g"],
+        ["Fat", food.fat, "g"]
+      ];
+      metrics.forEach(([label, amount, unit]) => {
+        const item = document.createElement("div");
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const description = document.createElement("dd");
+        const digits = label === "Calories" ? 1 : 2;
+        const value = preserveReferenceValues ? String(amount) : formatTrackerNumber(amount, digits);
+        description.textContent = `${value} ${unit}`;
+        item.append(term, description);
+        list.append(item);
+      });
+      container.append(list);
+    }
+
+    function renderFoodCategoryOptions() {
+      const select = document.getElementById("food-category-filter");
+      const selectedCategory = select.value;
+      const categories = Array.from(new Set(allFoods().map((food) => food.category)))
+        .sort((left, right) => left.localeCompare(right));
+      select.replaceChildren(new Option("All categories", ""));
+      categories.forEach((category) => select.add(new Option(category, category)));
+      select.value = categories.includes(selectedCategory) ? selectedCategory : "";
+    }
+
+    function renderFoodCatalog() {
+      const list = document.getElementById("food-results");
+      const summary = document.getElementById("food-results-summary");
+      list.replaceChildren();
+      const query = normalizeText(document.getElementById("food-search").value);
+      const category = document.getElementById("food-category-filter").value;
+      const favoritesOnly = document.getElementById("food-favorites-only").checked;
+      const foods = allFoods().filter((food) =>
+        (!query || normalizeText(food.name).includes(query)) &&
+        (!category || food.category === category) &&
+        (!favoritesOnly || foodTracker.favorites.includes(String(food.id)))
+      );
+      summary.textContent = `${foods.length} matching ${foods.length === 1 ? "food" : "foods"}.`;
+
+      foods.forEach((food) => {
+        const item = document.createElement("li");
+        const card = document.createElement("article");
+        card.className = "feature-card food-result";
+        const heading = document.createElement("h5");
+        heading.textContent = food.name;
+        const reference = document.createElement("p");
+        reference.textContent = `${food.category} | Reference serving: ${food.servingSize} ${food.servingUnit}`;
+        card.append(heading, reference);
+        appendFoodMetrics(card, food, true);
+
+        const actions = document.createElement("div");
+        actions.className = "food-result-actions";
+        const selectButton = document.createElement("button");
+        selectButton.type = "button";
+        selectButton.dataset.action = "select-food";
+        selectButton.dataset.foodId = String(food.id);
+        selectButton.textContent = "Select food";
+        actions.append(selectButton);
+
+        const isFavorite = foodTracker.favorites.includes(String(food.id));
+        const favoriteButton = document.createElement("button");
+        favoriteButton.type = "button";
+        favoriteButton.className = "button-secondary";
+        favoriteButton.dataset.action = "toggle-food-favorite";
+        favoriteButton.dataset.foodId = String(food.id);
+        favoriteButton.setAttribute("aria-pressed", String(isFavorite));
+        favoriteButton.textContent = isFavorite ? "Remove favorite" : "Add favorite";
+        actions.append(favoriteButton);
+
+        if (food.source === "custom") {
+          const editButton = document.createElement("button");
+          editButton.type = "button";
+          editButton.className = "button-secondary";
+          editButton.dataset.action = "edit-custom-food";
+          editButton.dataset.foodId = String(food.id);
+          editButton.textContent = "Edit";
+          actions.append(editButton);
+        }
+        card.append(actions);
+        item.append(card);
+        list.append(item);
+      });
+
+      if (foods.length === 0) {
+        const item = document.createElement("li");
+        item.className = "muted";
+        item.textContent = "No foods match these search and filter choices.";
+        list.append(item);
+      }
+    }
+
+    function setFoodFormError(elementId, message) {
+      const element = document.getElementById(elementId);
+      element.textContent = message;
+      element.hidden = message === "";
+    }
+
+    function selectFood(food) {
+      selectedFoodId = String(food.id);
+      document.getElementById("food-selected-summary").textContent =
+        `${food.name}; reference serving ${food.servingSize} ${food.servingUnit}.`;
+      document.getElementById("food-amount-unit").textContent = food.servingUnit;
+      const amount = document.getElementById("food-amount");
+      amount.value = String(food.servingSize);
+      amount.disabled = false;
+      document.getElementById("food-log-submit").disabled = false;
+      amount.focus();
+    }
+
+    function trackerTotalsForDate(date) {
+      return foodTracker.logs
+        .filter((entry) => entry.date === date)
+        .reduce((totals, entry) => {
+          FOOD_TRACKER_NUTRIENTS.forEach(([key]) => {
+            totals[key] += entry.nutrients[key];
+          });
+          return totals;
+        }, { calories: 0, protein: 0, carbs: 0, fat: 0 });
+    }
+
+    function renderFoodTotals(totals) {
+      const container = document.getElementById("food-day-totals");
+      container.replaceChildren();
+      const card = document.createElement("article");
+      card.className = "feature-card";
+      const heading = document.createElement("h5");
+      heading.textContent = "Daily totals";
+      card.append(heading);
+      appendFoodMetrics(card, totals);
+      container.append(card);
+    }
+
+    function renderFoodLogEntries(date, entries) {
+      const container = document.getElementById("food-log-entries");
+      container.replaceChildren();
+      FOOD_TRACKER_MEALS.forEach(([meal, label]) => {
+        const group = document.createElement("section");
+        group.className = "feature-card food-log-meal";
+        const heading = document.createElement("h5");
+        heading.textContent = label;
+        const list = document.createElement("ul");
+        const mealEntries = entries.filter((entry) => entry.meal === meal);
+        if (mealEntries.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "muted";
+          empty.textContent = "No foods logged for this meal.";
+          list.append(empty);
+        }
+        mealEntries.forEach((entry) => {
+          const item = document.createElement("li");
+          const row = document.createElement("div");
+          row.className = "food-log-entry";
+          const description = document.createElement("p");
+          const multiplier = entry.amount / entry.servingSize;
+          const consumed = {
+            calories: entry.nutrients.calories,
+            protein: entry.nutrients.protein,
+            carbs: entry.nutrients.carbs,
+            fat: entry.nutrients.fat
+          };
+          description.textContent =
+            `${entry.foodName}: ${formatTrackerNumber(entry.amount, 3)} ${entry.servingUnit}; ` +
+            `${formatTrackerNumber(consumed.calories, 1)} Calories, ` +
+            `${formatTrackerNumber(consumed.protein)} g protein, ` +
+            `${formatTrackerNumber(consumed.carbs)} g carbohydrates, ` +
+            `${formatTrackerNumber(consumed.fat)} g fat (portion multiplier ${formatTrackerNumber(multiplier, 3)}).`;
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.className = "button-secondary";
+          removeButton.dataset.action = "remove-food-log";
+          removeButton.dataset.entryId = entry.id;
+          removeButton.setAttribute("aria-label", `Remove ${entry.foodName} from ${label} on ${date}`);
+          removeButton.textContent = "Remove";
+          row.append(description, removeButton);
+          item.append(row);
+          list.append(item);
+        });
+        group.append(heading, list);
+        container.append(group);
+      });
+    }
+
+    function renderFoodGoalProgress(totals) {
+      const container = document.getElementById("food-goal-progress");
+      container.replaceChildren();
+      const configured = FOOD_TRACKER_NUTRIENTS.filter(([key]) => foodTracker.goals[key] !== "");
+      if (configured.length === 0) {
+        const note = document.createElement("p");
+        note.className = "muted";
+        note.textContent = "No daily goals configured.";
+        container.append(note);
+        return;
+      }
+
+      configured.forEach(([key, label, unit]) => {
+        const goal = Number(foodTracker.goals[key]);
+        const current = totals[key];
+        const row = document.createElement("div");
+        row.className = "food-progress";
+        const note = document.createElement("p");
+        const value = formatTrackerNumber(current, key === "calories" ? 1 : 2);
+        const target = formatTrackerNumber(goal, key === "calories" ? 1 : 2);
+        const percentage = Math.round(current / goal * 100);
+        note.textContent = `${label}: ${value} / ${target} ${unit} (${percentage}%).`;
+        const progress = document.createElement("progress");
+        progress.max = goal;
+        progress.value = Math.min(current, goal);
+        progress.setAttribute("aria-label", `${label} daily goal progress`);
+        row.append(note, progress);
+        container.append(row);
+      });
+    }
+
+    function renderFoodDay() {
+      const dateInput = document.getElementById("food-log-date");
+      const date = dateInput.value;
+      const entries = foodTracker.logs.filter((entry) => entry.date === date);
+      const title = document.getElementById("food-day-title");
+      title.textContent = isValidCalendarDate(date) ? `Food log for ${date}` : "Food log";
+      const empty = entries.length === 0;
+      document.getElementById("food-log-empty").hidden = !empty;
+      document.getElementById("food-day-totals").replaceChildren();
+      if (!empty) {
+        const totals = trackerTotalsForDate(date);
+        renderFoodTotals(totals);
+        renderFoodGoalProgress(totals);
+      } else {
+        renderFoodGoalProgress({ calories: 0, protein: 0, carbs: 0, fat: 0 });
+      }
+      renderFoodLogEntries(date, entries);
+    }
+
+    function renderFoodTracker() {
+      const warning = foodDatabaseError || foodTrackerWarning;
+      const warningElement = document.getElementById("food-tracker-error");
+      warningElement.textContent = warning;
+      warningElement.hidden = warning === "";
+      renderFoodCategoryOptions();
+      renderFoodCatalog();
+      FOOD_TRACKER_NUTRIENTS.forEach(([key]) => {
+        document.getElementById(`goal-${key}`).value = foodTracker.goals[key];
+      });
+      renderFoodDay();
+    }
+
+    function createTrackerId(prefix) {
+      const randomPart = window.crypto && typeof window.crypto.randomUUID === "function"
+        ? window.crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      return `${prefix}-${randomPart}`;
+    }
+
+    function handleFoodLogSubmit(event) {
+      event.preventDefault();
+      setFoodFormError("food-log-error", "");
+      const food = foodById(selectedFoodId);
+      const date = document.getElementById("food-log-date").value;
+      const amountInput = document.getElementById("food-amount");
+      const amount = Number(amountInput.value);
+      if (!food) {
+        setFoodFormError("food-log-error", "Select a food before adding it to the log.");
+        return;
+      }
+      if (!isValidCalendarDate(date)) {
+        setFoodFormError("food-log-error", "Choose a valid calendar date.");
+        return;
+      }
+      if (amountInput.validity.badInput || !Number.isFinite(amount) || amount <= 0) {
+        setFoodFormError("food-log-error", "Enter a finite amount greater than zero.");
+        return;
+      }
+
+      const multiplier = amount / food.servingSize;
+      const nutrients = {};
+      FOOD_TRACKER_NUTRIENTS.forEach(([key]) => {
+        nutrients[key] = food[key] * multiplier;
+      });
+      if (!Number.isFinite(multiplier) ||
+          FOOD_TRACKER_NUTRIENTS.some(([key]) => !Number.isFinite(nutrients[key]))) {
+        setFoodFormError("food-log-error", "That amount exceeds the supported calculation range.");
+        return;
+      }
+      const currentTotals = trackerTotalsForDate(date);
+      if (FOOD_TRACKER_NUTRIENTS.some(([key]) => !Number.isFinite(currentTotals[key] + nutrients[key]))) {
+        setFoodFormError("food-log-error", "That entry would exceed the supported daily-total range.");
+        return;
+      }
+
+      foodTracker.logs.push({
+        id: createTrackerId("log"),
+        date,
+        meal: document.getElementById("food-log-meal").value,
+        foodId: String(food.id),
+        foodName: food.name,
+        category: food.category,
+        servingSize: food.servingSize,
+        servingUnit: food.servingUnit,
+        amount,
+        nutrients
+      });
+      saveFoodTrackerState();
+      renderFoodTracker();
+      document.getElementById("app-status").textContent = `${food.name} added to the ${document.getElementById("food-log-meal").selectedOptions[0].text.toLowerCase()} log.`;
+      document.getElementById("app-status").hidden = false;
+    }
+
+    function handleFoodGoalsSubmit(event) {
+      event.preventDefault();
+      setFoodFormError("food-goals-error", "");
+      const goals = {};
+      for (const [key, label] of FOOD_TRACKER_NUTRIENTS) {
+        const input = document.getElementById(`goal-${key}`);
+        const value = input.value.trim();
+        if (input.validity.badInput ||
+            (value !== "" && (!Number.isFinite(Number(value)) || Number(value) <= 0))) {
+          setFoodFormError("food-goals-error", `${label} goal must be blank or a finite number greater than zero.`);
+          return;
+        }
+        goals[key] = value;
+      }
+      foodTracker.goals = goals;
+      saveFoodTrackerState();
+      renderFoodTracker();
+    }
+
+    function resetCustomFoodForm() {
+      editingCustomFoodId = null;
+      document.getElementById("custom-food-form").reset();
+      document.getElementById("custom-food-serving-size").value = "100";
+      document.getElementById("custom-food-error").hidden = true;
+      document.getElementById("cancel-custom-food-edit").hidden = true;
+      document.getElementById("save-custom-food").textContent = "Save custom food";
+    }
+
+    function handleCustomFoodSubmit(event) {
+      event.preventDefault();
+      setFoodFormError("custom-food-error", "");
+      const name = document.getElementById("custom-food-name").value.trim();
+      const category = document.getElementById("custom-food-category").value.trim();
+      const servingInput = document.getElementById("custom-food-serving-size");
+      const servingSize = Number(servingInput.value);
+      const nutrientInputs = {
+        calories: document.getElementById("custom-food-calories"),
+        protein: document.getElementById("custom-food-protein"),
+        carbs: document.getElementById("custom-food-carbs"),
+        fat: document.getElementById("custom-food-fat")
+      };
+      if (!name || name.length > 80 || !category || category.length > 60) {
+        setFoodFormError("custom-food-error", "Enter a food name and category within the displayed length limits.");
+        return;
+      }
+      if (servingInput.validity.badInput || !Number.isFinite(servingSize) || servingSize <= 0) {
+        setFoodFormError("custom-food-error", "Reference serving size must be a finite number greater than zero.");
+        return;
+      }
+      const nutrients = {};
+      for (const [key, input] of Object.entries(nutrientInputs)) {
+        const amount = Number(input.value);
+        if (input.validity.badInput || input.value.trim() === "" ||
+            !Number.isFinite(amount) || amount < 0) {
+          setFoodFormError("custom-food-error", "Enter finite, nonnegative values for every nutrient.");
+          return;
+        }
+        nutrients[key] = amount;
+      }
+      const duplicate = allFoods().some((food) =>
+        normalizeText(food.name) === normalizeText(name) &&
+        String(food.id) !== String(editingCustomFoodId)
+      );
+      if (duplicate) {
+        setFoodFormError("custom-food-error", "A food with this name already exists. Search for it or choose another name.");
+        return;
+      }
+
+      const food = {
+        id: editingCustomFoodId || createTrackerId("custom"),
+        name,
+        category,
+        servingSize,
+        servingUnit: document.getElementById("custom-food-serving-unit").value,
+        ...nutrients
+      };
+      if (!isValidCustomFood(food)) {
+        setFoodFormError("custom-food-error", "The custom food values are invalid.");
+        return;
+      }
+      const existingIndex = foodTracker.customFoods.findIndex((item) => item.id === food.id);
+      if (existingIndex >= 0) {
+        foodTracker.customFoods[existingIndex] = food;
+      } else {
+        foodTracker.customFoods.push(food);
+      }
+      saveFoodTrackerState();
+      resetCustomFoodForm();
+      renderFoodTracker();
+    }
+
+    function editCustomFood(food) {
+      editingCustomFoodId = food.id;
+      document.getElementById("custom-food-name").value = food.name;
+      document.getElementById("custom-food-category").value = food.category;
+      document.getElementById("custom-food-serving-size").value = String(food.servingSize);
+      document.getElementById("custom-food-serving-unit").value = food.servingUnit;
+      ["calories", "protein", "carbs", "fat"].forEach((key) => {
+        document.getElementById(`custom-food-${key}`).value = String(food[key]);
+      });
+      document.getElementById("custom-food-details").open = true;
+      document.getElementById("cancel-custom-food-edit").hidden = false;
+      document.getElementById("save-custom-food").textContent = "Save food changes";
+      document.getElementById("custom-food-name").focus();
+    }
+
+    function toggleFoodFavorite(food) {
+      const id = String(food.id);
+      if (foodTracker.favorites.includes(id)) {
+        foodTracker.favorites = foodTracker.favorites.filter((favorite) => favorite !== id);
+      } else {
+        foodTracker.favorites.push(id);
+      }
+      saveFoodTrackerState();
+      renderFoodTracker();
+    }
+
+    function removeFoodLogEntry(entryId) {
+      foodTracker.logs = foodTracker.logs.filter((entry) => entry.id !== entryId);
+      saveFoodTrackerState();
+      renderFoodTracker();
+    }
+
     function renderBudget() {
       document.getElementById("budget-amount").value = state.budget.amount;
       document.querySelectorAll('input[name="strategy"]').forEach((radio) => {
@@ -2111,6 +3312,7 @@
       renderPriceCatalog();
       renderComparison();
       renderNutrition();
+      renderFoodTracker();
     }
 
     function setFilter(filter) {
@@ -2547,6 +3749,46 @@
       handleComparisonMarketChange(event.target);
     });
 
+    document.getElementById("food-search").addEventListener("input", renderFoodCatalog);
+    document.getElementById("food-category-filter").addEventListener("change", renderFoodCatalog);
+    document.getElementById("food-favorites-only").addEventListener("change", renderFoodCatalog);
+    document.getElementById("food-log-date").addEventListener("change", renderFoodDay);
+    document.getElementById("food-log-form").addEventListener("submit", handleFoodLogSubmit);
+    document.getElementById("food-goals-form").addEventListener("submit", handleFoodGoalsSubmit);
+    document.getElementById("custom-food-form").addEventListener("submit", handleCustomFoodSubmit);
+    document.getElementById("cancel-custom-food-edit").addEventListener("click", () => {
+      resetCustomFoodForm();
+    });
+    document.getElementById("food-results").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) {
+        return;
+      }
+      const food = foodById(button.dataset.foodId);
+      if (!food) {
+        return;
+      }
+      if (button.dataset.action === "select-food") {
+        selectFood(food);
+      } else if (button.dataset.action === "toggle-food-favorite") {
+        toggleFoodFavorite(food);
+      } else if (button.dataset.action === "edit-custom-food" && food.source === "custom") {
+        editCustomFood(food);
+      }
+    });
+    document.getElementById("food-log-entries").addEventListener("click", (event) => {
+      const button = event.target.closest('button[data-action="remove-food-log"]');
+      if (button) {
+        removeFoodLogEntry(button.dataset.entryId);
+      }
+    });
+
+    const today = new Date();
+    document.getElementById("food-log-date").value = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
     document.getElementById("recipe-ingredient-rows").append(createIngredientEditorRow());
     updateIngredientRowButtons();
     showCurrentScreen();

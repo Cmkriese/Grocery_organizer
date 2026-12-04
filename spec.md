@@ -35,8 +35,9 @@ The user moves through these screens:
   current retailer prices when exact market data is available. Show a separate
   U.S.-wide grocery benchmark when nationally representative data is available;
   never present that benchmark as a retailer's price. Show calories and macro
-  information for selected meals. This is for comparison and tracking only;
-  the app does not place grocery orders.
+  information for selected meals when exact ingredient data is available, and
+  provide a separate searchable food database and daily macro tracker. This is
+  for comparison and tracking only; the app does not place grocery orders.
 
 Provide clear navigation between screens and preserve the user's work when
 they move between them. Source and data-handling decisions are defined in the
@@ -68,7 +69,9 @@ The main sections are:
   Club, Kroger, and Trader Joe's. Retailer-specific totals and the separate
   U.S.-wide benchmark follow the Price Data rules below.
 - **Nutrition (optional):** Track calories and macros for selected recipes and
-  planned meals.
+  planned meals when exact ingredient data is available. Also search the
+  separate food reference database and log consumed portions by date and meal,
+  with optional daily goals and historical review.
 
 Users choose recipes, set a Budget and serving amounts, then review the updated
 Grocery List. They can independently use the optional Weekly Meal Plan, Store
@@ -201,8 +204,9 @@ implementation.
 - Track energy (Calories), protein (g), total carbohydrate (g), and total fat
   (g). Show per-serving and selected-meal totals for each selected recipe.
 - A selected meal's total uses its selected serving count. Assigning a meal to
-  a weekday organizes it but does not duplicate or aggregate its nutrition;
-  daily and weekly nutrition rollups are out of scope.
+  a weekday organizes it but does not duplicate or aggregate its recipe
+  nutrition. Daily consumed-food totals are handled separately by the food log
+  below.
 - Calculate each value from locally bundled USDA FoodData Central ingredient
   records or explicitly labeled user-provided records, and explicit compatible
   quantity-to-gram conversions. Identify the source type for every value;
@@ -216,6 +220,39 @@ implementation.
   nutrition total.
 - The nutrition source and missing-data behavior are defined in the Data
   section.
+- Provide a separate food reference database and daily food log. Store the
+  supplied 200 foods in `01_data/foods.csv` with the columns `id`, `name`,
+  `category`, `serving_size`, `serving_unit`, `calories`, `protein`, `carbs`,
+  and `fat`. Preserve the supplied food names, categories, food-form
+  distinctions, and numeric values. Use 100 g for foods and 100 ml for
+  beverages.
+- Make the bundled database available offline in the single-page app. A
+  reusable local import/sync script validates the CSV and embeds its contents
+  in `index.html`; the app makes no runtime request for nutrition data. Keep
+  the CSV and embedded copy in sync.
+- Search foods by name as the user types, filter by category, and show each
+  match's category, reference serving, Calories, protein, carbohydrates, and
+  fat. Let users choose a food and enter a positive amount in its reference
+  unit. Calculate each nutrient as `food value * amount / serving_size`;
+  preserve full numeric precision internally and round only for display.
+- Let users create, edit, and save custom foods with a name, category,
+  positive reference serving size, serving unit (g or ml), and finite
+  nonnegative nutrient values. Let users favorite or unfavorite reference and
+  custom foods. Keep custom foods and favorites local to the browser profile.
+- Let users add selected foods to breakfast, lunch, dinner, or snacks for a
+  chosen calendar date. Show date-specific entries grouped by meal and daily
+  totals for Calories, protein, carbohydrates, and fat. Support changing the
+  viewed date so earlier logs can be reviewed.
+- Let users set optional positive daily goals for Calories, protein,
+  carbohydrates, and fat. Show progress against each configured goal; do not
+  display a zero-goal percentage.
+- Store food logs, custom foods, favorites, and goals in a dedicated
+  browser-local storage key separate from the bundled reference CSV. Keep a
+  food-name and nutrient snapshot in each log entry so editing a custom food
+  does not alter historical logs. Do not send this data to a service.
+- Treat the pasted nutrition list as user-provided reference data, not as
+  USDA-verified values or medical guidance. Retain its exact values and
+  identify the source in the data-folder documentation.
 
 ### Saved Progress and Errors
 
@@ -389,9 +426,11 @@ Chrome, Edge, Firefox, and Safari; test responsive layouts from 320 px through
   unavailable; do not treat missing values as zero. Nutrition information is
   for general tracking, not medical advice.
 - No market-matched Smith's retailer snapshots, U.S.-wide benchmark records,
-  or complete nutrition ingredient records are currently bundled. Until
-  source-backed data and compatible conversions are available, the app must
-  show the affected items or ingredients as unavailable.
+  or complete recipe-ingredient nutrition records are currently bundled. The
+  separate user-provided food reference catalog supports daily food logging;
+  it does not by itself establish ingredient-form matches or household-unit
+  conversions for recipe nutrition. Continue to show recipe nutrition as
+  unavailable where those exact records or conversions are missing.
 
 ### Ingredient Matching and Units
 
@@ -529,3 +568,35 @@ Chrome, Edge, Firefox, and Safari; test responsive layouts from 320 px through
     verify that valid recipes, favorites, plans, budgets, and grocery-list edits
     survive migration and reload under the new version. A failed migration
     preserves the original value as specified in case 13.
+27. **Food database integrity:** Verify `01_data/foods.csv` has exactly 200
+    data rows, the specified columns, unique IDs 1 through 200, complete
+    finite nonnegative nutrient values, 100 g reference servings for foods,
+    and 100 ml for beverages. Confirm the app's embedded offline copy exactly
+    matches the CSV and preserves the supplied names, forms, categories, and
+    values.
+28. **Food search and categories:** Search updates matching foods while
+    typing; category filtering narrows results correctly. Each result shows
+    the reference serving and all four requested nutrient values.
+29. **Food portion calculation:** For a 150 g portion of ID 1, display
+    247.5 Calories, 46.5 g protein, 0 g carbohydrates, and 5.4 g fat. For a
+    beverage, calculate using milliliters and its 100 ml reference serving.
+    Keep calculation precision internally and round only in displayed values.
+30. **Daily food logging:** Add foods to breakfast, lunch, dinner, and snacks
+    on a selected date; verify each entry and daily totals use
+    `amount_consumed / reference_serving_size`. Removing an entry updates its
+    meal and daily totals.
+31. **Daily goals:** Valid positive goals persist and show progress for each
+    nutrient. Blank goals show no configured target; zero, negative, malformed,
+    or non-finite goals are rejected without persistence.
+32. **Custom foods and favorites:** Create and edit a custom food, favorite
+    reference and custom foods, and verify search/category filters and state
+    persist after reload. Existing log snapshots remain unchanged after a
+    custom food edit.
+33. **Food-log history and privacy:** Logs are grouped by meal and remain
+    isolated by date after reload. Switching dates retrieves the correct
+    history. Food logs, custom foods, favorites, and goals use a separate
+    local-storage key from the application plan and make no network requests.
+34. **Food import validation:** The reusable local importer rejects missing
+    columns, duplicate or invalid IDs, malformed or missing nutrient values,
+    incorrect serving bases, and a row count other than 200. Its check mode
+    succeeds only when the embedded app data matches the CSV.

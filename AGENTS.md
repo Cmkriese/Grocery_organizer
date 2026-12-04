@@ -64,6 +64,11 @@ being defined.
 
 ## Change Log
 
+- 2026-12-03: Added the 200-row user-provided food macro catalog to
+  `01_data/foods.csv`, an offline daily food tracker with search, portions,
+  meals, custom foods, favorites, goals, and history, and a reusable CSV
+  validation/embedding script. Added specification cases 27-34 and documented
+  that the values are user-provided and not independently USDA-verified.
 - 2026-12-03: Retested the app against the revised specification in Chromium.
   Recorded navigation, catalog, comparison, responsive, keyboard-focus, and
   input-label results, plus the outstanding or failing requirements in

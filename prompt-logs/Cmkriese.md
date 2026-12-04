@@ -280,3 +280,119 @@
 
 **Summary of response:** Explained how a local ingredient macro catalog could be matched to recipe ingredients and used to calculate per-serving and selected-meal totals, while labeling general values as estimates. No application or specification changes were made.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-03 15:44 (local time)
+**Prompt:**
+> I want to integrate a comprehensive food nutrition database into my macro tracker application.
+>
+> Use the following website as the initial data source:
+>
+> [https://nutrola.app/en/blog/macro-cheat-sheet-200-common-foods-protein-carbs-fat-reference-2026](https://nutrola.app/en/blog/macro-cheat-sheet-200-common-foods-protein-carbs-fat-reference-2026)
+>
+> ### Database requirements
+>
+> 1. Create a `data/foods.csv` file.
+> 2. Import all 200 food entries from the 10 nutrition tables on the website.
+> 3. Use the following database fields:
+>
+> - id
+> - name
+> - category
+> - serving_size
+> - serving_unit
+> - calories
+> - protein
+> - carbs
+> - fat
+>
+> 1. Use 100 grams as the default reference serving for foods and 100 milliliters for the beverage category.
+> 2. Preserve distinctions between raw, cooked, dry, lean, and full-fat foods.
+> 3. Preserve the original nutritional values without rounding or recalculating them.
+> 4. Store the data locally so the application does not require an internet connection during normal use.
+> 5. Verify that all 200 entries were imported successfully.
+> 6. Do not remove existing application functionality.
+>
+> ### Food search functionality
+>
+> - Allow users to search for foods by name.
+> - Display matching foods as the user types.
+> - Allow filtering by food category.
+> - Display calories, protein, carbohydrates, and fat for each food.
+> - Allow users to select a food and enter the amount consumed.
+> - Allow users to create, edit, and save custom foods.
+> - Allow users to save frequently consumed foods as favorites.
+>
+> ### Macro calculation
+> Calculate each nutritional value using:
+>
+> multiplier = amount_consumed / reference_serving_size
+>
+> calories = food.calories * multiplier
+>
+> protein = food.protein * multiplier
+>
+> carbs = food.carbs * multiplier
+>
+> fat = food.fat * multiplier
+>
+> Keep full numerical precision internally and round only for display.
+>
+> ### Daily nutrition tracking
+> Allow users to assign foods to breakfast, lunch, dinner, or snacks.
+>
+> Track daily totals for calories, protein, carbohydrates, and fat.
+>
+> Allow users to set daily macro goals and display progress toward each goal.
+>
+> Save historical food logs by date so users can review previous days.
+>
+> Store food log entries separately from the food reference database.
+>
+> ### Implementation
+> Inspect my existing project structure and use its current programming language, framework, and design conventions.
+>
+> Create a reusable import script to extract the nutrition tables from the provided website and save them as CSV.
+>
+> If the application already has a database, integrate the imported foods into the existing database architecture instead of creating a conflicting system.
+>
+> Validate the imported data, handle missing values, and test the portion-size calculations before completing the implementation.
+
+**Summary of response:** Reviewed the requested source and existing project; the data was later provided directly, and no files were changed at this point.
+**Files changed:** none
+
+## 2026-12-03 15:44 (local time)
+**Prompt:**
+> can you create a csv file though if i give you the information?
+
+**Summary of response:** Confirmed the data could be formatted as a local CSV and asked for the information.
+**Files changed:** none
+
+## 2026-12-03 15:49 (local time)
+**Prompt:**
+> Pasted text #1
+>
+> here is the information can you make the csv file that in the app has access to these numbers and can organize it correctly
+
+**Summary of response:** Reviewed the supplied 200-row data attachment; implementation had not yet started.
+**Files changed:** none
+
+## 2026-12-03 16:05 (local time)
+**Prompt:**
+> it is arealdy organized in grams per 100 grams of the serving
+
+**Summary of response:** Confirmed the supplied numbers already use 100 g food servings and 100 ml beverage servings, without recalculation.
+**Files changed:** none
+
+## 2026-12-03 16:59 (local time)
+**Prompt:**
+> pause. i will continue later
+
+**Summary of response:** Paused the implementation as requested.
+**Files changed:** none
+
+## 2026-12-03 17:03 (local time)
+**Prompt:**
+> can you continue now
+
+**Summary of response:** Added the 200-row CSV, local validator and embedding script, offline search and food logging, custom foods, favorites, goals, and date-based meal history. Updated the specification and validation records; the data and targeted browser checks passed.
+**Files changed:** `01_data/foods.csv`, `01_data/import_foods.py`, `01_data/README.md`, `index.html`, `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`, `02_validation/phase-4-results.md`

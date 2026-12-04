@@ -1,0 +1,201 @@
+id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
+1,Chicken breast (skinless cooked),Meat,100,g,165,31,0,3.6
+2,Chicken thigh (skinless cooked),Meat,100,g,209,26,0,10.9
+3,Turkey breast (skinless cooked),Meat,100,g,135,30,0,1
+4,Ground turkey (93% lean cooked),Meat,100,g,176,27,0,8
+5,Beef sirloin (lean cooked),Meat,100,g,183,29,0,6.8
+6,Ground beef (85% lean cooked),Meat,100,g,250,26,0,15
+7,Ribeye steak (cooked),Meat,100,g,271,24,0,18
+8,Pork tenderloin (cooked),Meat,100,g,143,26,0,4
+9,Pork chop (lean cooked),Meat,100,g,201,25,0,9.5
+10,Bacon (cooked),Meat,100,g,541,37,1.4,42
+11,Lamb leg (lean cooked),Meat,100,g,178,26,0,7.7
+12,Veal cutlet (lean cooked),Meat,100,g,184,31,0,6
+13,Bison (cooked),Meat,100,g,146,28,0,3
+14,Duck breast (skinless cooked),Meat,100,g,201,24,0,11
+15,Atlantic farmed salmon (cooked),Seafood,100,g,208,25,0,13
+16,Wild sockeye salmon (cooked),Seafood,100,g,216,27,0,11
+17,Canned tuna in water,Seafood,100,g,116,26,0,1
+18,Canned tuna in oil,Seafood,100,g,198,29,0,8.2
+19,Cod (cooked),Seafood,100,g,105,23,0,0.9
+20,Tilapia (cooked),Seafood,100,g,129,26,0,2.7
+21,Shrimp (cooked),Seafood,100,g,99,24,0.2,1
+22,Canned sardines in oil,Seafood,100,g,208,25,0,11
+23,Mackerel (cooked),Seafood,100,g,262,24,0,17
+24,Canned anchovies in oil,Seafood,100,g,210,29,0,10
+25,Rainbow trout (cooked),Seafood,100,g,168,24,0,6.6
+26,Pickled herring,Seafood,100,g,262,14,10,18
+27,Halibut (cooked),Seafood,100,g,140,27,0,2.3
+28,Crab (cooked),Seafood,100,g,97,20,0,1.5
+29,Lobster (cooked),Seafood,100,g,89,19,0,0.9
+30,Scallops (cooked),Seafood,100,g,137,24,5.4,1
+31,Whole egg (raw),Dairy and Eggs,100,g,155,13,1.1,11
+32,Egg white (raw),Dairy and Eggs,100,g,52,11,0.7,0.2
+33,Egg yolk (raw),Dairy and Eggs,100,g,322,16,3.6,27
+34,Whole milk (3.25%),Dairy and Eggs,100,g,61,3.2,4.8,3.3
+35,2% milk,Dairy and Eggs,100,g,50,3.3,4.8,2
+36,Skim milk,Dairy and Eggs,100,g,34,3.4,5,0.1
+37,Nonfat Greek yogurt,Dairy and Eggs,100,g,59,10,3.6,0.4
+38,2% Greek yogurt,Dairy and Eggs,100,g,73,8.5,3.6,2
+39,Full-fat Greek yogurt,Dairy and Eggs,100,g,97,8.8,3.6,4.1
+40,Plain whole milk yogurt,Dairy and Eggs,100,g,61,3.5,4.7,3.3
+41,Low-fat cottage cheese,Dairy and Eggs,100,g,72,12,3.4,1
+42,Full-fat cottage cheese,Dairy and Eggs,100,g,98,11,3.4,4.3
+43,Part-skim ricotta,Dairy and Eggs,100,g,138,11,5,8
+44,Part-skim mozzarella,Dairy and Eggs,100,g,254,24,2.7,16
+45,Cheddar cheese,Dairy and Eggs,100,g,403,25,1.3,33
+46,Grated Parmesan,Dairy and Eggs,100,g,431,38,4,29
+47,Feta cheese,Dairy and Eggs,100,g,264,14,4.1,21
+48,Cream cheese,Dairy and Eggs,100,g,342,6.2,4.1,34
+49,Unsalted butter,Dairy and Eggs,100,g,717,0.9,0,81
+50,Heavy cream,Dairy and Eggs,100,g,345,2,2.8,36
+51,Firm tofu,Plant Protein,100,g,176,17,2,11
+52,Silken tofu,Plant Protein,100,g,55,6.8,1.9,3
+53,Tempeh,Plant Protein,100,g,192,19,9.4,11
+54,Edamame (cooked),Plant Protein,100,g,122,11,9.9,5.2
+55,Seitan,Plant Protein,100,g,170,25,14,2
+56,Lentils (cooked),Plant Protein,100,g,116,9,20,0.4
+57,Chickpeas (cooked),Plant Protein,100,g,164,8.9,27,2.6
+58,Black beans (cooked),Plant Protein,100,g,132,8.9,24,0.5
+59,Kidney beans (cooked),Plant Protein,100,g,127,8.7,23,0.5
+60,Pinto beans (cooked),Plant Protein,100,g,143,9,26,0.7
+61,Navy beans (cooked),Plant Protein,100,g,140,8.2,26,0.6
+62,Lima beans (cooked),Plant Protein,100,g,115,7.8,20,0.4
+63,Green peas (cooked),Plant Protein,100,g,84,5.4,16,0.2
+64,Split peas (cooked),Plant Protein,100,g,118,8.3,21,0.4
+65,Hummus,Plant Protein,100,g,177,7.9,14,10
+66,Natural peanut butter,Plant Protein,100,g,588,25,20,50
+67,Almond butter,Plant Protein,100,g,614,21,19,56
+68,Unsweetened soy milk (weight),Plant Protein,100,g,33,3.3,1.2,1.9
+69,Pea protein isolate,Plant Protein,100,g,375,80,5,5
+70,Soy protein isolate,Plant Protein,100,g,360,81,4,3
+71,Hemp seeds,Plant Protein,100,g,553,31,9,49
+72,Chia seeds,Plant Protein,100,g,486,17,42,31
+73,Quinoa (cooked),Plant Protein,100,g,120,4.4,21,1.9
+74,Buckwheat (cooked),Plant Protein,100,g,92,3.4,20,0.6
+75,Mycoprotein,Plant Protein,100,g,86,11,4.5,3
+76,Rolled oats (dry),Grains,100,g,389,13,67,7
+77,Oatmeal (cooked with water),Grains,100,g,68,2.4,12,1.4
+78,Brown rice (cooked),Grains,100,g,112,2.6,23,0.9
+79,White rice (cooked),Grains,100,g,130,2.7,28,0.3
+80,Wild rice (cooked),Grains,100,g,101,4,21,0.3
+81,Basmati rice (cooked),Grains,100,g,121,3.5,25,0.5
+82,Whole wheat bread,Grains,100,g,247,13,41,4.2
+83,White bread,Grains,100,g,265,9,49,3.3
+84,Rye bread,Grains,100,g,259,8.5,48,3.3
+85,Sourdough bread,Grains,100,g,231,9,45,2
+86,Plain bagel,Grains,100,g,257,10,53,1.7
+87,Whole wheat pasta (cooked),Grains,100,g,149,5.3,30,1.1
+88,White pasta (cooked),Grains,100,g,158,5.8,30,0.9
+89,Couscous (cooked),Grains,100,g,112,3.8,23,0.2
+90,Bulgur wheat (cooked),Grains,100,g,83,3.1,19,0.2
+91,Pearled barley (cooked),Grains,100,g,123,2.3,28,0.4
+92,Farro (cooked),Grains,100,g,130,5,26,1
+93,Corn tortilla,Grains,100,g,218,5.7,45,2.9
+94,White flour tortilla,Grains,100,g,306,8,49,8
+95,Plain rice cakes,Grains,100,g,387,8,82,3
+96,Broccoli (raw),Vegetables,100,g,34,2.8,7,0.4
+97,Cauliflower (raw),Vegetables,100,g,25,1.9,5,0.3
+98,Brussels sprouts (raw),Vegetables,100,g,43,3.4,9,0.3
+99,Green cabbage (raw),Vegetables,100,g,25,1.3,5.8,0.1
+100,Kale (raw),Vegetables,100,g,49,4.3,9,0.9
+101,Spinach (raw),Vegetables,100,g,23,2.9,3.6,0.4
+102,Romaine lettuce,Vegetables,100,g,17,1.2,3.3,0.3
+103,Arugula,Vegetables,100,g,25,2.6,3.7,0.7
+104,Swiss chard (raw),Vegetables,100,g,19,1.8,3.7,0.2
+105,Bok choy (raw),Vegetables,100,g,13,1.5,2.2,0.2
+106,Collard greens (raw),Vegetables,100,g,32,3,5.4,0.6
+107,Asparagus (raw),Vegetables,100,g,20,2.2,3.9,0.1
+108,Carrots (raw),Vegetables,100,g,41,0.9,10,0.2
+109,Beets (cooked),Vegetables,100,g,44,1.7,10,0.2
+110,Red bell pepper (raw),Vegetables,100,g,31,1,6,0.3
+111,Green bell pepper (raw),Vegetables,100,g,20,0.9,4.6,0.2
+112,Tomato (raw),Vegetables,100,g,18,0.9,3.9,0.2
+113,Cherry tomatoes,Vegetables,100,g,18,1,3.9,0.2
+114,Cucumber (raw),Vegetables,100,g,16,0.7,3.6,0.1
+115,Zucchini (raw),Vegetables,100,g,17,1.2,3.1,0.3
+116,Eggplant (cooked),Vegetables,100,g,35,0.8,9,0.2
+117,White mushrooms (raw),Vegetables,100,g,22,3.1,3.3,0.3
+118,Onion (raw),Vegetables,100,g,40,1.1,9.3,0.1
+119,Garlic (raw),Vegetables,100,g,149,6.4,33,0.5
+120,Sweet potato (baked),Vegetables,100,g,90,2,21,0.1
+121,Apple (with skin),Fruit,100,g,52,0.3,14,0.2
+122,Banana,Fruit,100,g,89,1.1,23,0.3
+123,Orange,Fruit,100,g,47,0.9,12,0.1
+124,Grapefruit,Fruit,100,g,42,0.8,11,0.1
+125,Strawberries,Fruit,100,g,32,0.7,7.7,0.3
+126,Blueberries,Fruit,100,g,57,0.7,14,0.3
+127,Raspberries,Fruit,100,g,52,1.2,12,0.7
+128,Blackberries,Fruit,100,g,43,1.4,10,0.5
+129,Grapes,Fruit,100,g,69,0.7,18,0.2
+130,Pineapple,Fruit,100,g,50,0.5,13,0.1
+131,Mango,Fruit,100,g,60,0.8,15,0.4
+132,Watermelon,Fruit,100,g,30,0.6,7.6,0.2
+133,Cantaloupe,Fruit,100,g,34,0.8,8.2,0.2
+134,Honeydew melon,Fruit,100,g,36,0.5,9.1,0.1
+135,Kiwi,Fruit,100,g,61,1.1,15,0.5
+136,Pear,Fruit,100,g,57,0.4,15,0.1
+137,Peach,Fruit,100,g,39,0.9,10,0.3
+138,Cherries,Fruit,100,g,63,1.1,16,0.2
+139,Avocado,Fruit,100,g,160,2,8.5,15
+140,Medjool dates,Fruit,100,g,277,1.8,75,0.2
+141,Almonds,Nuts and Seeds,100,g,579,21,22,50
+142,Walnuts,Nuts and Seeds,100,g,654,15,14,65
+143,Cashews,Nuts and Seeds,100,g,553,18,30,44
+144,Pistachios,Nuts and Seeds,100,g,560,20,28,45
+145,Pecans,Nuts and Seeds,100,g,691,9.2,14,72
+146,Brazil nuts,Nuts and Seeds,100,g,656,14,12,66
+147,Hazelnuts,Nuts and Seeds,100,g,628,15,17,61
+148,Macadamia nuts,Nuts and Seeds,100,g,718,8,14,76
+149,Roasted peanuts,Nuts and Seeds,100,g,567,26,16,49
+150,Pine nuts,Nuts and Seeds,100,g,673,14,13,68
+151,Sunflower seeds (dry),Nuts and Seeds,100,g,584,21,20,51
+152,Pumpkin seeds (dry),Nuts and Seeds,100,g,559,30,11,49
+153,Sesame seeds,Nuts and Seeds,100,g,573,18,23,50
+154,Ground flaxseeds,Nuts and Seeds,100,g,534,18,29,42
+155,Unsweetened coconut flakes,Nuts and Seeds,100,g,660,7.5,24,64
+156,Extra virgin olive oil,Fats and Oils,100,g,884,0,0,100
+157,Avocado oil,Fats and Oils,100,g,884,0,0,100
+158,Coconut oil,Fats and Oils,100,g,862,0,0,100
+159,Canola oil,Fats and Oils,100,g,884,0,0,100
+160,Sunflower oil,Fats and Oils,100,g,884,0,0,100
+161,Sesame oil,Fats and Oils,100,g,884,0,0,100
+162,Flaxseed oil,Fats and Oils,100,g,884,0,0,100
+163,Ghee,Fats and Oils,100,g,900,0,0,100
+164,Lard,Fats and Oils,100,g,902,0,0,100
+165,MCT oil,Fats and Oils,100,g,835,0,0,100
+166,Protein bar (average),Packaged Foods,100,g,315,25,28,10
+167,Granola bar (average),Packaged Foods,100,g,406,5.5,66,14
+168,Whey protein isolate,Packaged Foods,100,g,380,90,4,1
+169,Casein protein powder,Packaged Foods,100,g,385,80,9,2
+170,Meal replacement shake (average),Packaged Foods,100,g,170,12,20,4
+171,Honey,Condiments,100,g,304,0.3,82,0
+172,Maple syrup,Condiments,100,g,260,0,67,0.1
+173,Ketchup,Condiments,100,g,112,1,27,0.1
+174,Yellow mustard,Condiments,100,g,66,4.4,6,4
+175,Regular mayonnaise,Condiments,100,g,680,1,0.6,75
+176,Light mayonnaise,Condiments,100,g,278,1,8,26
+177,Regular soy sauce,Condiments,100,g,53,8,4.9,0.6
+178,Balsamic vinegar,Condiments,100,g,88,0.5,17,0
+179,Hot sauce,Condiments,100,g,21,1.3,1,1.8
+180,Commercial hummus (average),Condiments,100,g,177,7.9,14,10
+181,Guacamole,Condiments,100,g,150,1.8,7,13
+182,Tomato salsa,Condiments,100,g,36,1.5,7,0.4
+183,Pesto,Condiments,100,g,418,6,7,39
+184,Tahini,Condiments,100,g,595,17,21,54
+185,Nutritional yeast,Condiments,100,g,290,45,36,8
+186,Water,Beverages,100,ml,0,0,0,0
+187,Black coffee,Beverages,100,ml,2,0.1,0,0
+188,Unsweetened black or green tea,Beverages,100,ml,1,0,0.3,0
+189,100% orange juice,Beverages,100,ml,45,0.7,10,0.2
+190,100% apple juice,Beverages,100,ml,46,0.1,11,0.1
+191,100% cranberry juice,Beverages,100,ml,46,0.4,12,0.1
+192,Unsweetened almond milk,Beverages,100,ml,13,0.4,0.6,1.1
+193,Unsweetened oat milk,Beverages,100,ml,50,1.2,6.7,2.1
+194,Unsweetened soy milk (volume),Beverages,100,ml,33,3.3,1.2,1.9
+195,Coconut water,Beverages,100,ml,19,0.7,3.7,0.2
+196,Lager beer (5% ABV),Beverages,100,ml,43,0.5,3.6,0
+197,Red wine (12% ABV),Beverages,100,ml,85,0.1,2.6,0
+198,White wine (12% ABV),Beverages,100,ml,82,0.1,2.6,0
+199,Distilled spirits (40% ABV),Beverages,100,ml,231,0,0,0
+200,Sports drink,Beverages,100,ml,25,0,6,0

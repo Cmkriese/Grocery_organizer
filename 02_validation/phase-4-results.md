@@ -67,3 +67,27 @@ has no GitHub Actions workflows, and Pages settings could not be accessed in
 this environment. Phase 4 release is therefore not complete. To publish the
 top-level `index.html`, configure repository **Settings > Pages** to deploy
 from branch `master` and folder `/ (root)`, then verify the site URL.
+
+## Food database and daily tracker validation
+
+Retested locally on 2026-12-03 at 17:11 local time. Automated browser actions
+used the local `file:` page; temporary test data was removed afterward.
+
+| Case | Result | Notes |
+| --- | --- | --- |
+| 27. Food database integrity | Pass | `python 01_data/import_foods.py --check` confirmed 200 rows and an exact embedded copy. IDs, columns, reference units, nutrient values, and preserved forms were checked. |
+| 28. Food search and categories | Pass | Live search and category filtering returned expected foods, including beverage matches; results showed reference servings and all four nutrients. |
+| 29. Food portion calculation | Pass | ID 1 at 150 g displayed 247.5 Calories, 46.5 g protein, 0 g carbohydrates, and 5.4 g fat. A 250 ml coffee portion displayed 5 Calories. |
+| 30. Daily food logging | Pass | Added entries to breakfast, lunch, dinner, and snacks; verified daily totals, date isolation, and removal updating totals. |
+| 31. Daily goals | Pass | Positive Calories and protein goals persisted across reload and showed progress. A zero goal was rejected and did not create saved data. |
+| 32. Custom foods and favorites | Pass | Created and edited a custom food, favorited it, and verified the favorite and custom category after reload. A previously logged portion retained its original nutrient snapshot. |
+| 33. Food-log history and privacy | Pass | Logs persisted after reload and remained isolated when switching dates. Tracker data used `grocery-organizer.food-tracker.v1`, separate from the plan key; no runtime data request is used. |
+| 34. Food import validation | Pass | `--check` passed; eight invalid inputs were rejected, covering missing columns, wrong row count, malformed or missing nutrients, wrong serving base or unit, duplicate IDs, and invalid IDs. |
+
+Regression smoke checks also confirmed recipe selection, grocery-list generation,
+the existing six-category price catalog, and responsive layouts at 320 px,
+768 px, and 1280 px. At each width the document did not exceed the viewport.
+The supplied nutrition values remain user-provided and were not independently
+verified against the linked article. Existing Phase 4 limitations in cases
+1-26 remain as recorded above; recipe nutrition still requires exact source
+records and compatible conversions.
