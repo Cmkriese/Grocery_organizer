@@ -3,6 +3,11 @@
 ## 2026-12-06
 
 - **Entered by:** Carter Kriese
+- **Asked:** Shared six nutrition screenshots for the food catalog.
+- **Changed:** Reviewed the screenshots and requested clarification on which foods to add, how to handle existing entries, and whether incomplete rows should be skipped.
+- **Worked:** Pending clarification; no catalog data was changed.
+
+- **Entered by:** Carter Kriese
 - **Asked:** How to provide more ingredients for the existing catalog and per-serving calorie calculation.
 - **Changed:** Prepared a catalog-row and conversion template that matches the current offline data schema.
 - **Worked:** Yes. Explained the nutrient fields, food-form details, household-unit conversions, and exact-name matching needed.
