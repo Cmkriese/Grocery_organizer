@@ -64,6 +64,10 @@ being defined.
 
 ## Change Log
 
+- 2026-12-06: Added per-serving calories to scheduled meals using exact,
+  convertible matches from the user-provided offline food catalog. Grocery
+  checklist state does not affect the calculation; unavailable ingredients are
+  identified instead of estimating a partial value.
 - 2026-12-04: Removed the duplicated welcome description and phase badge, and
   replaced colorful header food art with white-outline icons integrated into
   the ribbon.

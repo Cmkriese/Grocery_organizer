@@ -98,5 +98,19 @@ the existing six-category price catalog, and responsive layouts at 320 px,
 768 px, and 1280 px. At each width the document did not exceed the viewport.
 The supplied nutrition values remain user-provided and were not independently
 verified against the linked article. Existing Phase 4 limitations in cases
-1-26 remain as recorded above; recipe nutrition still requires exact source
-records and compatible conversions.
+1-26 remain as recorded above; the separate full-macro nutrition panel still
+requires exact source records and compatible conversions.
+
+## Weekly-plan calorie validation
+
+Retested locally on 2026-12-06 using the local `file:` page.
+
+| Case | Result | Notes |
+| --- | --- | --- |
+| 35. Weekly-plan calories | Pass | A two-serving custom recipe with 100 g of `Apple (with skin)` showed 26 Calories per serving and identified the user-provided catalog as its source. The same value appeared for 3.5274 oz; unchecking the grocery item and changing planned servings to four did not change it. Adding an unmatched ingredient or changing the apple quantity to cups made the entire calorie value unavailable and identified the missing ingredient. |
+
+Responsive checks at 320 px, 768 px, and 1280 px showed no horizontal overflow.
+The offline food-data check passed, editor diagnostics reported no errors, and
+the browser recorded no external HTTP requests. Temporary test recipe and plan
+data were removed. Recipes with unmatched catalog names or unsupported units
+continue to show unavailable rather than an estimate.

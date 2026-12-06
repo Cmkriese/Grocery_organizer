@@ -396,3 +396,24 @@
 
 **Summary of response:** Added the 200-row CSV, local validator and embedding script, offline search and food logging, custom foods, favorites, goals, and date-based meal history. Updated the specification and validation records; the data and targeted browser checks passed.
 **Files changed:** `01_data/foods.csv`, `01_data/import_foods.py`, `01_data/README.md`, `index.html`, `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`, `02_validation/phase-4-results.md`
+
+## 2026-12-06 11:57 (local time)
+**Prompt:**
+> I want to edit the feature for the recipes list in the weekly meal plan tab. I want the recipes to show what the serving calories are. I am thinking that it would be able to do that by evaluating what the ingredients calories are and then sum them to make a total that would be displayed next the meal that you chose in the weekly meal plan tab. dont write anything yet, but plan with me what we could do with this idea and how we could it
+
+**Summary of response:** Planned a per-serving calorie display, discussed source and conversion requirements, and identified unavailable-data behavior without changing files.
+**Files changed:** none
+
+## 2026-12-06 12:03 (local time)
+**Prompt:**
+> something i could see as an issue is that not every ingredient on the shopping list will be checked as something to buy since it is something that the user doesn;t want or already has. So to fix that discrepency i think the calories per serving aren't going to work if its based off of the shopping list only it needs to be based off of the potential ingredients there
+
+**Summary of response:** Confirmed calories must use every selected recipe ingredient, independent of grocery-list checkbox state; no files changed.
+**Files changed:** none
+
+## 2026-12-06 12:04 (local time)
+**Prompt:**
+> ok now can you build this feature in the code
+
+**Summary of response:** Added per-serving calories to scheduled weekly-plan meals using exact, convertible matches from the user-provided food catalog; verified checkbox and serving-count independence, conversion, and unavailable handling.
+**Files changed:** `index.html`, `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`, `02_validation/phase-4-results.md`

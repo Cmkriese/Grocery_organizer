@@ -1,5 +1,22 @@
 # Prompts
 
+## 2026-12-06
+
+- **Entered by:** Carter Kriese
+- **Asked:** Plan a recipe calorie-per-serving display in the weekly meal plan without starting implementation.
+- **Changed:** Discussed data-source, ingredient-matching, and missing-data behavior; implementation was deferred.
+- **Worked:** Yes. Agreed to use the existing user-provided food catalog and show calories per serving.
+
+- **Entered by:** Carter Kriese
+- **Asked:** Ensure recipe calories include all ingredients even when grocery-list items are unchecked.
+- **Changed:** Clarified that recipe ingredients drive nutrition while checkboxes only control what the user needs to buy.
+- **Worked:** Yes. Confirmed the calculation must not depend on grocery-list selections.
+
+- **Entered by:** Carter Kriese
+- **Asked:** Build the per-serving calorie feature in the code.
+- **Changed:** Added a weekly-plan calorie line backed by exact matches and compatible conversions from the offline food catalog; updated the specification, change log, prompt logs, and validation report.
+- **Worked:** Yes. Browser checks verified per-serving math, weight conversion, checkbox/serving independence, unavailable handling, responsive widths, and no external requests.
+
 ## 2026-12-04
 
 - **Entered by:** Braden Thurgood

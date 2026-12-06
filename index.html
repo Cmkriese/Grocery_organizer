@@ -1061,7 +1061,7 @@
     <section class="screen" id="weekly-plan" data-screen aria-labelledby="weekly-plan-title" hidden>
       <p class="eyebrow">Optional feature</p>
       <h2 id="weekly-plan-title">Weekly meal plan</h2>
-      <p class="lead">Assign selected meals to a day of the week. You can schedule more than one meal per day or leave meals unscheduled.</p>
+      <p class="lead">Assign selected meals to a day of the week. You can schedule more than one meal per day or leave meals unscheduled. Calories per serving use every recipe ingredient, even if an item is unchecked on the grocery list.</p>
       <p id="weekly-plan-empty" class="notice" hidden>Add recipes on the Recipes screen to start your optional weekly plan.</p>
       <p id="weekly-plan-unscheduled" class="muted" hidden></p>
       <div id="weekly-plan-days" class="weekly-plan-grid"></div>
@@ -2363,6 +2363,68 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
       });
     }
 
+    function recipeIngredientAmountInReferenceUnit(ingredient, food) {
+      const unit = normalizeText(ingredient.unit);
+      if (food.servingUnit === "g") {
+        if (["g", "gram", "grams"].includes(unit)) {
+          return ingredient.amount;
+        }
+        const info = unitInfo(unit);
+        return info.dimension === "weight"
+          ? ingredient.amount * info.factor * 28.349523125
+          : null;
+      }
+      if (food.servingUnit === "ml" &&
+          ["ml", "milliliter", "milliliters"].includes(unit)) {
+        return ingredient.amount;
+      }
+      return null;
+    }
+
+    function caloriesPerRecipeServing(recipe) {
+      if (!Number.isFinite(recipe.servings) ||
+          recipe.servings <= 0 ||
+          !Array.isArray(recipe.ingredients) ||
+          recipe.ingredients.length === 0) {
+        return { available: false, missing: ["recipe serving information"] };
+      }
+
+      const missing = [];
+      let totalCalories = 0;
+      recipe.ingredients.forEach((ingredient) => {
+        const food = FOOD_DATABASE.find((item) =>
+          normalizeText(item.name) === normalizeText(ingredient.name)
+        );
+        const amount = food
+          ? recipeIngredientAmountInReferenceUnit(ingredient, food)
+          : null;
+        if (!food ||
+            !Number.isFinite(amount) ||
+            amount <= 0 ||
+            !Number.isFinite(food.servingSize) ||
+            food.servingSize <= 0 ||
+            !Number.isFinite(food.calories) ||
+            food.calories < 0) {
+          missing.push(ingredient.name);
+          return;
+        }
+        const ingredientCalories = amount / food.servingSize * food.calories;
+        if (!Number.isFinite(ingredientCalories) ||
+            !Number.isFinite(totalCalories + ingredientCalories)) {
+          missing.push(ingredient.name);
+          return;
+        }
+        totalCalories += ingredientCalories;
+      });
+
+      const calories = totalCalories / recipe.servings;
+      return {
+        available: missing.length === 0 && Number.isFinite(calories),
+        calories,
+        missing
+      };
+    }
+
     function renderWeeklyPlan() {
       const container = document.getElementById("weekly-plan-days");
       container.replaceChildren();
@@ -2398,7 +2460,13 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
             const servings = document.createElement("p");
             servings.className = "muted";
             servings.textContent = `${meal.servings} servings`;
-            item.append(name, servings);
+            const calorieLine = document.createElement("p");
+            calorieLine.className = "muted";
+            const calorieResult = caloriesPerRecipeServing(recipe);
+            calorieLine.textContent = calorieResult.available
+              ? `${Math.round(calorieResult.calories)} Calories per serving (user-provided catalog; not USDA-verified).`
+              : `Calories per serving unavailable: no exact catalog match or compatible conversion for ${calorieResult.missing.join(", ")}.`;
+            item.append(name, servings, calorieLine);
             meals.append(item);
           });
         }

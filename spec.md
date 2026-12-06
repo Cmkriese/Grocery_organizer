@@ -29,6 +29,12 @@ The user moves through these screens:
   for each meal, defaulting to two servings. Adjusting servings updates recipe
   and grocery-list quantities.
 - **Weekly Meal Plan:** Organize selected recipes into a plan for the week.
+  Show calories per serving beside each scheduled recipe when its complete
+  ingredient list has exact matches and compatible quantity conversions in the
+  bundled food catalog. Calculate from every recipe ingredient, regardless of
+  grocery-list checkboxes, and label the values as user-provided catalog data,
+  not USDA-verified. If data is incomplete, show calories as unavailable and
+  identify the ingredients; do not show partial totals.
 - **Grocery List:** Show the combined ingredients as an editable checklist so
   users can choose which items they need. The list updates when recipe serving
   sizes change.
@@ -433,10 +439,18 @@ Chrome, Edge, Firefox, and Safari; test responsive layouts from 320 px through
   for general tracking, not medical advice.
 - No market-matched Smith's retailer snapshots, U.S.-wide benchmark records,
   or complete recipe-ingredient nutrition records are currently bundled. The
-  separate user-provided food reference catalog supports daily food logging;
-  it does not by itself establish ingredient-form matches or household-unit
-  conversions for recipe nutrition. Continue to show recipe nutrition as
-  unavailable where those exact records or conversions are missing.
+  weekly-plan calorie line may use exact matches from the user-provided food
+  catalog, but catalog entries do not by themselves establish recipe ingredient
+  forms or household-unit conversions. Only calculate when every recipe
+  ingredient has an exact normalized catalog-name match and compatible
+  conversion. Convert recipe weights to grams for foods; for beverages, accept
+  milliliters only. Volume and count measures require an explicit
+  ingredient-specific conversion and are otherwise unavailable. Do not infer
+  food forms, synonyms, or household measures. If any ingredient is missing a
+  match or conversion, show the weekly-plan calories as unavailable and identify
+  the ingredient.
+  The separate macro nutrition view continues to require complete ingredient
+  records as defined above.
 
 ### Ingredient Matching and Units
 
@@ -606,3 +620,11 @@ Chrome, Edge, Firefox, and Safari; test responsive layouts from 320 px through
     columns, duplicate or invalid IDs, malformed or missing nutrient values,
     incorrect serving bases, and a row count other than 200. Its check mode
     succeeds only when the embedded app data matches the CSV.
+35. **Weekly-plan calories:** Schedule a custom recipe with two base servings
+    and 100 g of the exact catalog food `Apple (with skin)` (52 Calories per
+    100 g). Show 26 Calories per serving and identify the user-provided catalog
+    as the source, not USDA. Unchecking the recipe's grocery item does not
+    change the value; changing planned servings does not change calories per
+    serving. Adding an unmatched ingredient or using an unsupported quantity
+    conversion makes the entire value unavailable and identifies that
+    ingredient, without showing a partial total.
