@@ -29,10 +29,11 @@ def parse_and_validate(text):
         raise ValueError("CSV header must contain the specified nine columns in order.")
 
     rows = list(reader)
-    if len(rows) != 200:
-        raise ValueError("Food database must contain exactly 200 data rows.")
+    if len(rows) < 200:
+        raise ValueError("Food database must contain at least 200 data rows.")
 
     seen_ids = set()
+    seen_names = set()
     for row_number, row in enumerate(rows, start=2):
         if None in row or any(row[field] is None or row[field].strip() == "" for field in FIELDS):
             raise ValueError("Row {} has a missing or extra field.".format(row_number))
@@ -40,11 +41,17 @@ def parse_and_validate(text):
             food_id = int(row["id"])
         except ValueError as error:
             raise ValueError("Row {} has an invalid ID.".format(row_number)) from error
+        if food_id < 1:
+            raise ValueError("Row {} has an invalid ID.".format(row_number))
         if food_id in seen_ids:
             raise ValueError("Duplicate food ID {}.".format(food_id))
         seen_ids.add(food_id)
         if not row["name"].strip() or not row["category"].strip():
             raise ValueError("Row {} needs a name and category.".format(row_number))
+        normalized_name = " ".join(row["name"].casefold().split())
+        if normalized_name in seen_names:
+            raise ValueError("Row {} duplicates a normalized food name.".format(row_number))
+        seen_names.add(normalized_name)
 
         try:
             serving_size = Decimal(row["serving_size"])
@@ -60,8 +67,8 @@ def parse_and_validate(text):
         if row["serving_unit"].strip().casefold() != expected_unit:
             raise ValueError("Row {} must use {} for its serving unit.".format(row_number, expected_unit))
 
-    if seen_ids != set(range(1, 201)):
-        raise ValueError("Food IDs must be unique integers from 1 through 200.")
+    if seen_ids != set(range(1, len(rows) + 1)):
+        raise ValueError("Food IDs must be unique integers from 1 through the number of records.")
     return rows
 
 

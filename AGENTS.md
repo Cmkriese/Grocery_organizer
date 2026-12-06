@@ -64,6 +64,9 @@ being defined.
 
 ## Change Log
 
+- 2026-12-06: Added 31 complete, nonduplicate foods from user-provided
+  nutrition screenshots without changing the original 200 catalog rows.
+  Normalized serving-based values to per 100 g and documented their source.
 - 2026-12-06: Added per-serving calories to scheduled meals using exact,
   convertible matches from the user-provided offline food catalog. Grocery
   checklist state does not affect the calculation; unavailable ingredients are

@@ -431,3 +431,17 @@
 
 **Summary of response:** Reviewed the nutrition screenshots and noted overlapping entries and data needed before safe catalog import. Local attachment paths were redacted to avoid recording private machine and session paths; requested clarification before changing catalog data.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-06 12:35 (local time)
+**Prompt:**
+> Import all complete unique foods from the screenshots, preserve existing entries, and skip incomplete entries.
+
+**Summary of response:** Added the complete, nonduplicate screenshot entries to the offline catalog, normalized weighted portions to the per-100-g basis, expanded import validation for a larger catalog, and recorded source provenance.
+**Files changed:** `01_data/foods.csv`, `01_data/import_foods.py`, `01_data/README.md`, `index.html`, `spec.md`, `AGENTS.md`, `prompts.md`, `02_validation/phase-4-results.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-06 12:40 (local time)
+**Prompt:**
+> can you wrap it up with what you could finish up
+
+**Summary of response:** Finalized and checked the screenshot-derived food catalog additions, importer, embedded app data, specification, provenance documentation, validation notes, and prompt history.
+**Files changed:** `01_data/foods.csv`, `01_data/import_foods.py`, `01_data/README.md`, `index.html`, `spec.md`, `AGENTS.md`, `prompts.md`, `02_validation/phase-4-results.md`, `prompt-logs/Cmkriese.md`

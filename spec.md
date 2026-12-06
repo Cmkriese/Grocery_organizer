@@ -228,11 +228,13 @@ implementation.
 - The nutrition source and missing-data behavior are defined in the Data
   section.
 - Provide a separate food reference database and daily food log. Store the
-  supplied 200 foods in `01_data/foods.csv` with the columns `id`, `name`,
-  `category`, `serving_size`, `serving_unit`, `calories`, `protein`, `carbs`,
-  and `fat`. Preserve the supplied food names, categories, food-form
-  distinctions, and numeric values. Use 100 g for foods and 100 ml for
-  beverages.
+  original 200 foods and additional complete user-provided records in
+  `01_data/foods.csv` with the columns `id`, `name`, `category`,
+  `serving_size`, `serving_unit`, `calories`, `protein`, `carbs`, and `fat`.
+  Preserve the original foods' names, categories, food-form distinctions,
+  and numeric values. Additional records may be normalized to the catalog
+  basis from a complete, explicitly weighted source serving. Use 100 g for
+  foods and 100 ml for beverages.
 - Make the bundled database available offline in the single-page app. A
   reusable local import/sync script validates the CSV and embeds its contents
   in `index.html`; the app makes no runtime request for nutrition data. Keep
@@ -257,9 +259,10 @@ implementation.
   browser-local storage key separate from the bundled reference CSV. Keep a
   food-name and nutrient snapshot in each log entry so editing a custom food
   does not alter historical logs. Do not send this data to a service.
-- Treat the pasted nutrition list as user-provided reference data, not as
-  USDA-verified values or medical guidance. Retain its exact values and
-  identify the source in the data-folder documentation.
+- Treat user-provided nutrition data as reference data, not as USDA-verified
+  values or medical guidance. Keep the original 200-food values unchanged;
+  document the source, serving basis, any conversion to the catalog basis, and
+  update date for each additional batch in the data-folder documentation.
 
 ### Saved Progress and Errors
 
@@ -588,8 +591,8 @@ Chrome, Edge, Firefox, and Safari; test responsive layouts from 320 px through
     verify that valid recipes, favorites, plans, budgets, and grocery-list edits
     survive migration and reload under the new version. A failed migration
     preserves the original value as specified in case 13.
-27. **Food database integrity:** Verify `01_data/foods.csv` has exactly 200
-    data rows, the specified columns, unique IDs 1 through 200, complete
+27. **Food database integrity:** Verify `01_data/foods.csv` has at least 200
+    data rows, the specified columns, unique contiguous IDs 1 through N, complete
     finite nonnegative nutrient values, 100 g reference servings for foods,
     and 100 ml for beverages. Confirm the app's embedded offline copy exactly
     matches the CSV and preserves the supplied names, forms, categories, and
@@ -617,9 +620,10 @@ Chrome, Edge, Firefox, and Safari; test responsive layouts from 320 px through
     history. Food logs, custom foods, favorites, and goals use a separate
     local-storage key from the application plan and make no network requests.
 34. **Food import validation:** The reusable local importer rejects missing
-    columns, duplicate or invalid IDs, malformed or missing nutrient values,
-    incorrect serving bases, and a row count other than 200. Its check mode
-    succeeds only when the embedded app data matches the CSV.
+    columns, duplicate IDs or normalized food names, noncontiguous or invalid
+    IDs, malformed or missing nutrient values, incorrect serving bases, and
+    fewer than 200 rows. Its check mode succeeds only when the embedded app
+    data matches the CSV.
 35. **Weekly-plan calories:** Schedule a custom recipe with two base servings
     and 100 g of the exact catalog food `Apple (with skin)` (52 Calories per
     100 g). Show 26 Calories per serving and identify the user-provided catalog
@@ -628,3 +632,8 @@ Chrome, Edge, Firefox, and Safari; test responsive layouts from 320 px through
     serving. Adding an unmatched ingredient or using an unsupported quantity
     conversion makes the entire value unavailable and identifies that
     ingredient, without showing a partial total.
+36. **Screenshot catalog additions:** Verify the catalog contains 231 rows:
+    the original 200 are unchanged and 31 complete, nonduplicate screenshot
+    records are normalized to 100 g and retain user-provided provenance.
+    Incomplete screenshot entries and existing duplicate foods are not added;
+    the embedded app copy matches the CSV.

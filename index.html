@@ -1478,6 +1478,37 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
 198,White wine (12% ABV),Beverages,100,ml,82,0.1,2.6,0
 199,Distilled spirits (40% ABV),Beverages,100,ml,231,0,0,0
 200,Sports drink,Beverages,100,ml,25,0,6,0
+201,Bell pepper (raw),Vegetables,100,g,16.89,0.68,4.05,0
+202,Celery (raw),Vegetables,100,g,13.64,0,3.64,0
+203,Green snap beans (raw),Vegetables,100,g,24.1,1.2,4.82,0
+204,Green onion (raw),Vegetables,100,g,40,0,8,0
+205,Iceberg lettuce (raw),Vegetables,100,g,11.24,1.12,2.25,0
+206,Leaf lettuce (raw),Vegetables,100,g,17.65,1.18,2.35,0
+207,Mushrooms (raw),Vegetables,100,g,23.81,3.57,3.57,0
+208,Potato (raw),Vegetables,100,g,74.32,2.03,17.57,0
+209,Radishes (raw),Vegetables,100,g,11.76,0,3.53,0
+210,Summer squash (raw),Vegetables,100,g,20.41,1.02,4.08,0
+211,Sweet corn (raw),Vegetables,100,g,100,4.44,20,2.78
+212,Sweet potato (raw),Vegetables,100,g,76.92,1.54,17.69,0
+213,Lemon (raw),Fruit,100,g,25.86,0,8.62,0
+214,Lime (raw),Fruit,100,g,29.85,0,10.45,0
+215,Nectarine (raw),Fruit,100,g,42.86,0.71,10.71,0.36
+216,Plums (raw),Fruit,100,g,46.36,0.66,10.6,0
+217,Tangerine (raw),Fruit,100,g,45.87,0,11.93,0
+218,Blue crab (cooked),Seafood,100,g,119.05,23.81,0,1.19
+219,Catfish (cooked),Seafood,100,g,154.76,20.24,0,7.14
+220,Clams (cooked),Seafood,100,g,130.95,20.24,7.14,1.79
+221,Flounder/sole (cooked),Seafood,100,g,119.05,22.62,0,1.79
+222,Haddock (cooked),Seafood,100,g,119.05,25,0,0.6
+223,Ocean perch (cooked),Seafood,100,g,130.95,25,0,2.38
+224,Orange roughy (cooked),Seafood,100,g,95.24,19.05,0,0.6
+225,Oysters (cooked),Seafood,100,g,119.05,11.9,7.14,2.38
+226,Pollock (cooked),Seafood,100,g,107.14,23.81,0,1.19
+227,Rockfish (cooked),Seafood,100,g,130.95,25,0,2.38
+228,"Salmon (chum/pink, cooked)",Seafood,100,g,154.76,26.19,0,5.95
+229,Swordfish (cooked),Seafood,100,g,142.86,19.05,0,7.14
+230,Tuna (cooked),Seafood,100,g,154.76,30.95,0,1.79
+231,Mozzarella cheese,Dairy and Eggs,100,g,280,28,3.1,17
 </script>
   <script>
     const STORAGE_KEY = "grocery-organizer.phase2.v1";
@@ -1676,23 +1707,27 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
         "carbs",
         "fat"
       ];
+      const expectedFoodCount = rows.length - 1;
       if (!rows.length || rows[0].length !== fields.length ||
           rows[0].some((field, index) => field !== fields[index]) ||
-          rows.length !== 201) {
+          expectedFoodCount < 200) {
         throw new Error("The bundled food database is incomplete or has an invalid header.");
       }
 
       const seenIds = new Set();
-      return rows.slice(1).map((row, rowIndex) => {
+      const seenNames = new Set();
+      const foods = rows.slice(1).map((row, rowIndex) => {
         const id = Number(row[0]);
         const servingSize = Number(row[3]);
-        const nutrients = row.slice(5).map(Number);
+        const nutrients = row.slice(5, 9).map(Number);
         const expectedUnit = row[2] === "Beverages" ? "ml" : "g";
+        const normalizedName = String(row[1] || "").trim().toLowerCase().replace(/\s+/g, " ");
         if (row.length !== fields.length ||
             !Number.isSafeInteger(id) ||
             id < 1 ||
-            id > 200 ||
+            id > expectedFoodCount ||
             seenIds.has(id) ||
+            seenNames.has(normalizedName) ||
             !row[1].trim() ||
             !row[2].trim() ||
             !Number.isFinite(servingSize) ||
@@ -1703,6 +1738,7 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
           throw new Error(`The bundled food database has invalid data on row ${rowIndex + 2}.`);
         }
         seenIds.add(id);
+        seenNames.add(normalizedName);
         return {
           id,
           name: row[1],
@@ -1716,6 +1752,10 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
           source: "reference"
         };
       });
+      if (seenIds.size !== expectedFoodCount) {
+        throw new Error("The bundled food database IDs must be contiguous from 1.");
+      }
+      return foods;
     }
 
     let FOOD_DATABASE = [];

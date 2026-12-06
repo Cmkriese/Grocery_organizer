@@ -99,7 +99,23 @@ the existing six-category price catalog, and responsive layouts at 320 px,
 The supplied nutrition values remain user-provided and were not independently
 verified against the linked article. Existing Phase 4 limitations in cases
 1-26 remain as recorded above; the separate full-macro nutrition panel still
-requires exact source records and compatible conversions.
+requires exact source records, ingredient-level matches, and compatible
+conversions.
+
+## Expanded food catalog validation
+
+Retested locally on 2026-12-06 after adding the screenshot-derived records.
+
+| Case | Result | Notes |
+| --- | --- | --- |
+| 27. Food database integrity | Pass | The catalog contains 231 rows with unique contiguous IDs, complete nutrients, expected reference units, and an exact embedded copy. The original 200 rows are unchanged. |
+| 28. Food search and categories | Pass | Browser search for `Nectarine` returned the new `Nectarine (raw)` entry with its 100 g reference serving and all four nutrients. |
+| 34. Food import validation | Pass | The importer accepted 231 rows and rejected fewer than 200 rows, a missing ID, a duplicate ID, a normalized duplicate name, and a missing nutrient. `--check` confirmed the embedded CSV. |
+| 36. Screenshot catalog additions | Pass | All 31 supported entries were present; serving-based values matched per-100-g calculations from the displayed portion weights. The original rows and incomplete/duplicate exclusions were checked. |
+
+The supplied screenshot values remain user-provided and are not independently
+verified. Recipe household measures still require their own explicit,
+ingredient-specific conversions before they can be used in weekly-plan totals.
 
 ## Weekly-plan calorie validation
 
