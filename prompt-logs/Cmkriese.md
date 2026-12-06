@@ -417,3 +417,10 @@
 
 **Summary of response:** Added per-serving calories to scheduled weekly-plan meals using exact, convertible matches from the user-provided food catalog; verified checkbox and serving-count independence, conversion, and unavailable handling.
 **Files changed:** `index.html`, `spec.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/Cmkriese.md`, `02_validation/phase-4-results.md`
+
+## 2026-12-06 12:13 (local time)
+**Prompt:**
+> it looks like i just need to add more ingredients. how do you want them so that you can add them to the existing catalog and be able to use for the calorie per serving
+
+**Summary of response:** Explained the catalog row format and the exact food forms, source values, and recipe-unit conversions needed to calculate calories per serving.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`

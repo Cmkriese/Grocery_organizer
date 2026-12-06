@@ -3,6 +3,11 @@
 ## 2026-12-06
 
 - **Entered by:** Carter Kriese
+- **Asked:** How to provide more ingredients for the existing catalog and per-serving calorie calculation.
+- **Changed:** Prepared a catalog-row and conversion template that matches the current offline data schema.
+- **Worked:** Yes. Explained the nutrient fields, food-form details, household-unit conversions, and exact-name matching needed.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Plan a recipe calorie-per-serving display in the weekly meal plan without starting implementation.
 - **Changed:** Discussed data-source, ingredient-matching, and missing-data behavior; implementation was deferred.
 - **Worked:** Yes. Agreed to use the existing user-provided food catalog and show calories per serving.
