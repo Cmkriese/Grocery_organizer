@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Selected the Recipes and Grocery List screens for the README screenshots.
+- **Changed:** Recorded the preferred screenshot subjects and continued the README walkthrough.
+- **Worked:** Yes.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Confirmed the proposed description and audience for the README.
 - **Changed:** Accepted the user's wording as the README opening and continued the walkthrough to the usage screenshots.
 - **Worked:** Yes.
