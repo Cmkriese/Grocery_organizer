@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Move `README.md` to the top of the repository.
+- **Changed:** Verified that `README.md` is already at the repository root; no move was needed.
+- **Worked:** Yes. The README is already in the requested location.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Approved the proposed team contribution descriptions.
 - **Changed:** Created the root README with the approved app description and contribution summaries, live Pages link, usage instructions, two screenshots, run instructions, current limitations, and source links.
 - **Worked:** Yes. Both screenshot links resolve to files in `03_output/`, and the live app URL is available.
