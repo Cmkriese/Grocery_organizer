@@ -445,3 +445,24 @@
 
 **Summary of response:** Finalized and checked the screenshot-derived food catalog additions, importer, embedded app data, specification, provenance documentation, validation notes, and prompt history.
 **Files changed:** `01_data/foods.csv`, `01_data/import_foods.py`, `01_data/README.md`, `index.html`, `spec.md`, `AGENTS.md`, `prompts.md`, `02_validation/phase-4-results.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-07 10:22 (local time)
+**Prompt:**
+> [Pasted Image]([REDACTED local attachment path])
+
+**Summary of response:** Recorded the assignment rubric's grading criteria as project context for future work.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-07 10:23 (local time)
+**Prompt:**
+> just know it
+
+**Summary of response:** Kept the shared rubric in project context; no app changes were requested.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-07 10:24 (local time)
+**Prompt:**
+> this is the rubric for this assignment. can you read the spec and explain what the app does
+
+**Summary of response:** Read the specification and prepared an overview of the app's purpose, planning flow, optional comparison and nutrition features, data limitations, and current project status.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`

@@ -1,5 +1,22 @@
 # Prompts
 
+## 2026-12-07
+
+- **Entered by:** Carter Kriese
+- **Asked:** Shared an assignment grading rubric image.
+- **Changed:** Recorded the rubric criteria for future project guidance.
+- **Worked:** Yes. The rubric is available as project context.
+
+- **Entered by:** Carter Kriese
+- **Asked:** "just know it"
+- **Changed:** Kept the shared assignment rubric in project context; no app changes were requested.
+- **Worked:** Yes.
+
+- **Entered by:** Carter Kriese
+- **Asked:** Read the specification and explain what the app does.
+- **Changed:** Reviewed `spec.md` and prepared an explanation of the app's purpose, features, data limitations, and current project phase.
+- **Worked:** Yes.
+
 ## 2026-12-06
 
 - **Entered by:** Carter Kriese
