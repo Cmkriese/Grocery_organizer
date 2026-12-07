@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Confirmed the proposed description and audience for the README.
+- **Changed:** Accepted the user's wording as the README opening and continued the walkthrough to the usage screenshots.
+- **Worked:** Yes.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Walk through creating the top-level README from the assignment checklist.
 - **Changed:** Started a section-by-section walkthrough using the specification to propose the app description and audience; asked for confirmation before drafting.
 - **Worked:** In progress.
