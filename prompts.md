@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Confirmed the GitHub Pages deployment settings were saved.
+- **Changed:** Recorded the deployment setup and moved on to verify that the Pages address serves the app.
+- **Worked:** In progress; waiting for Pages to publish.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Confirmed the GitHub Pages settings screen is open.
 - **Changed:** Continued the deployment walkthrough by asking the user to select `master` and `/(root)` and save.
 - **Worked:** In progress.

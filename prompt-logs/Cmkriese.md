@@ -530,3 +530,10 @@
 
 **Summary of response:** Continued the GitHub Pages walkthrough after the user confirmed the Pages settings screen is open.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-07 12:39 (local time)
+**Prompt:**
+> saved
+
+**Summary of response:** Recorded that the GitHub Pages source, branch, and root-folder settings were saved, then proceeded to verify publication.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
