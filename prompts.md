@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Confirmed the GitHub Pages settings screen is open.
+- **Changed:** Continued the deployment walkthrough by asking the user to select `master` and `/(root)` and save.
+- **Worked:** In progress.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Enable GitHub Pages before documenting it as the run method.
 - **Changed:** Proceeded with the Pages deployment walkthrough; repository settings must be configured to deploy `master` from the root folder.
 - **Worked:** In progress.
