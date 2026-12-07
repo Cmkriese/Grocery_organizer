@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Confirmed the team list and requested balanced contribution summaries based on each member's prompt log.
+- **Changed:** Reviewed all three student logs and drafted similarly sized, evidence-based contribution descriptions for user confirmation.
+- **Worked:** Yes. The summaries distinguish each member's documented focus without claiming equal coding work.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Confirmed the GitHub Pages deployment settings were saved.
 - **Changed:** Recorded the deployment setup and moved on to verify that the Pages address serves the app.
 - **Worked:** In progress; waiting for Pages to publish.

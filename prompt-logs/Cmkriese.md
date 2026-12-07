@@ -537,3 +537,10 @@
 
 **Summary of response:** Recorded that the GitHub Pages source, branch, and root-folder settings were saved, then proceeded to verify publication.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-07 12:41 (local time)
+**Prompt:**
+> that is the correct list of team names. can you go through the prompt-logs to determine who did what. Try to make it pretty even of a description for each person
+
+**Summary of response:** Reviewed the three student prompt logs and prepared similarly sized contribution summaries grounded in their documented requirements, data, implementation direction, and validation work.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
