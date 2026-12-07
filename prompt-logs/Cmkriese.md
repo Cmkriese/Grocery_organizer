@@ -509,3 +509,10 @@
 
 **Summary of response:** Recorded Recipes and Grocery List as the two README screenshot subjects and continued the walkthrough.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-07 12:36 (local time)
+**Prompt:**
+> github_pages
+
+**Summary of response:** Recorded GitHub Pages as the preferred README run method and verified that the expected Pages URL currently returns 404, so deployment is required before listing it as working.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`

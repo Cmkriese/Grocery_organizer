@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Chose GitHub Pages as the README run method.
+- **Changed:** Recorded the preference and checked the Pages URL; it currently returns 404, so it must be published before the README can present it as a working address.
+- **Worked:** In progress; deployment decision is needed.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Selected the Recipes and Grocery List screens for the README screenshots.
 - **Changed:** Recorded the preferred screenshot subjects and continued the README walkthrough.
 - **Worked:** Yes.
