@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Walk through creating the top-level README from the assignment checklist.
+- **Changed:** Started a section-by-section walkthrough using the specification to propose the app description and audience; asked for confirmation before drafting.
+- **Worked:** In progress.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Check whether the README has usage screenshots and instructions for running the app.
 - **Changed:** Inspected all README files; found no top-level README, usage screenshots, or app run instructions. The data README documents only the food-import utility.
 - **Worked:** Yes. Reported the current README gaps without changing app documentation.
