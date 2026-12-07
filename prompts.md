@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Check whether the README has usage screenshots and instructions for running the app.
+- **Changed:** Inspected all README files; found no top-level README, usage screenshots, or app run instructions. The data README documents only the food-import utility.
+- **Worked:** Yes. Reported the current README gaps without changing app documentation.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Which validation cases do not work and should be fixed or removed with their functions.
 - **Changed:** Identified confirmed failures, incomplete or untestable cases, and cases that passed based on the latest validation report.
 - **Worked:** Yes. Distinguished implementation failures from missing test data or coverage so scope decisions can be made accurately.

@@ -480,3 +480,10 @@
 
 **Summary of response:** Listed confirmed failures separately from partial or untested cases, using the Phase 4 report to distinguish missing implementation from unavailable data and test-environment limits.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-07 10:49 (local time)
+**Prompt:**
+> can you check the readme file to see if it has the usage screenshots and how to run ?
+
+**Summary of response:** Inspected the repository's README files and confirmed there is no top-level user README, app usage guide, screenshot, or app run instructions; the data README only documents the importer.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
