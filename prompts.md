@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Which validation cases do not work and should be fixed or removed with their functions.
+- **Changed:** Identified confirmed failures, incomplete or untestable cases, and cases that passed based on the latest validation report.
+- **Worked:** Yes. Distinguished implementation failures from missing test data or coverage so scope decisions can be made accurately.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Whether the validation plan works.
 - **Changed:** Reviewed the 36 specification cases and the Phase 4 validation report, identifying coverage strengths and outstanding gaps.
 - **Worked:** Yes. The plan is broad, but it needs more reproducible setup and evidence details; several cases remain failed, partial, or unrun.

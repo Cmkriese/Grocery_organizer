@@ -473,3 +473,10 @@
 
 **Summary of response:** Reviewed the 36 specification validation cases and the Phase 4 results, explaining that coverage is broad but reproducibility details are missing and several cases remain failed, partial, or unrun.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-07 10:36 (local time)
+**Prompt:**
+> what are the cases that dont work. because those cases i need to edit to work or i need to delete the function
+
+**Summary of response:** Listed confirmed failures separately from partial or untested cases, using the Phase 4 report to distinguish missing implementation from unavailable data and test-environment limits.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
