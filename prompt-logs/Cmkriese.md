@@ -544,3 +544,10 @@
 
 **Summary of response:** Reviewed the three student prompt logs and prepared similarly sized contribution summaries grounded in their documented requirements, data, implementation direction, and validation work.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-07 12:45 (local time)
+**Prompt:**
+> Approve this draft
+
+**Summary of response:** Created the top-level README with the approved project description and team contributions, the live GitHub Pages link, usage steps, two screenshots, run instructions, limitations, and external source links.
+**Files changed:** `README.md`, `03_output/recipes.png`, `03_output/grocery-list.png`, `prompts.md`, `prompt-logs/Cmkriese.md`

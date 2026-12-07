@@ -3,6 +3,11 @@
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese
+- **Asked:** Approved the proposed team contribution descriptions.
+- **Changed:** Created the root README with the approved app description and contribution summaries, live Pages link, usage instructions, two screenshots, run instructions, current limitations, and source links.
+- **Worked:** Yes. Both screenshot links resolve to files in `03_output/`, and the live app URL is available.
+
+- **Entered by:** Carter Kriese
 - **Asked:** Confirmed the team list and requested balanced contribution summaries based on each member's prompt log.
 - **Changed:** Reviewed all three student logs and drafted similarly sized, evidence-based contribution descriptions for user confirmation.
 - **Worked:** Yes. The summaries distinguish each member's documented focus without claiming equal coding work.
