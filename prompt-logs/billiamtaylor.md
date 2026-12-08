@@ -139,6 +139,13 @@
 **Summary of response:** Reviewed the full specification and prepared prioritized findings with line references. No specification or app behavior was changed.
 **Files changed:** prompts.md, prompt-logs/billiamtaylor.md
 
+## 2026-12-08 08:35 (local time)
+**Prompt:**
+> can you check the validation and retrun which work and which do not?
+
+**Summary of response:** Pulled the latest code, reran the offline food-data consistency check and targeted Chromium tests for navigation, recipes, food search, portions, logging, goals, custom foods, privacy, and weekly-plan calories. Updated the validation report with current passes, partial checks, and missing features.
+**Files changed:** 02_validation/phase-4-results.md, AGENTS.md, prompts.md, prompt-logs/billiamtaylor.md
+
 ## 2026-12-03 16:23 (local time)
 **Prompt:**
 > fix it please

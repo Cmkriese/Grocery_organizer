@@ -1,5 +1,12 @@
 # Prompts
 
+## 2026-12-08
+
+- **Entered by:** William Taylor
+- **Asked:** can you check the validation and retrun which work and which do not?
+- **Changed:** Pulled the latest `master`, reran the offline food-data check and targeted Chromium tests for navigation, recipes, food search/logging/goals/custom foods, privacy, and weekly-plan calories. Updated the validation report with current results and confirmed gaps.
+- **Worked:** Partially. Cases 1, 3, and 27-36 pass; the national benchmark, package-cost calculation, budget-fit logic, and saved-data migration fail or remain unimplemented. Market data, cross-browser accessibility, and some numeric-boundary checks remain partial.
+
 ## 2026-12-07
 
 - **Entered by:** Carter Kriese

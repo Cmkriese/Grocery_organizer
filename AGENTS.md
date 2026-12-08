@@ -64,6 +64,11 @@ being defined.
 
 ## Change Log
 
+- 2026-12-08: Revalidated the latest food catalog, recipe flow, food search,
+  portion math, food log, goals, custom-food snapshots, and weekly-plan
+  calories. Updated the validation report with current results and remaining
+  failures for national benchmarks, package-cost totals, budget fit, migration,
+  accessibility, and price-data coverage.
 - 2026-12-06: Added 31 complete, nonduplicate foods from user-provided
   nutrition screenshots without changing the original 200 catalog rows.
   Normalized serving-based values to per 100 g and documented their source.

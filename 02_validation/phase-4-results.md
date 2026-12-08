@@ -32,10 +32,9 @@ Date: 2026-12-03
 - Results for cases 1-18 are from the prior catalog validation run. Cases
   requiring an isolated profile, market-specific price records, or complete
   USDA records remain partial.
-- New or expanded requirements remain incomplete. Cases 21, 23, and 26 fail
-  based on missing implementation; cases 20 and 22 cannot be fully exercised
-  without benchmark or market-matched price fixtures; cases 24 and 25 remain
-  partial.
+- New or expanded requirements remain incomplete. Cases 20, 21, 23, and 26
+  fail because required functionality is missing. Cases 22 and 25 are partial;
+  case 24 still lacks contrast and cross-browser checks.
 
 ## Specification cases
 
@@ -60,7 +59,7 @@ Date: 2026-12-03
 | 17. Phase 3 persistence and privacy | Pass | Weekday assignments remain local after reload; no third-party requests observed. |
 | 18. Categorized price catalog | Pass | All 19 listed prices appear under the six categories; Pantry is empty, the date and required product fields display, and the conditional Soda entry is excluded from totals. |
 | 19. Reference-only comparison hints | Pass | Smith's shows the 85/15 and 80/20 ground beef prices and iceberg and romaine lettuce prices beside generic items; both remain excluded from current match counts and totals. No unrelated catalog prices are shown. |
-| 20. National benchmark isolation | Not run | No source-backed U.S.-wide benchmark records are bundled, so the benchmark panel and partial-basket behavior cannot be exercised. |
+| 20. National benchmark isolation | Fail | The current app has no national benchmark panel or benchmark data path; missing benchmark items cannot be displayed. |
 | 21. Package-purchase calculation | Fail | Retail totals multiply required quantity by listed price; whole-package rounding and package-yield conversions are absent. |
 | 22. Price provenance and conditions | Partial | The reference catalog labels its user-provided source, unspecified market, date, and conditional sale. No market-matched snapshots are available to test current/stale selection or coupon eligibility. |
 | 23. Budget result semantics | Fail | The app saves the budget and preference but has no budget-fit calculation for retailer or national totals. |
@@ -130,3 +129,31 @@ The offline food-data check passed, editor diagnostics reported no errors, and
 the browser recorded no external HTTP requests. Temporary test recipe and plan
 data were removed. Recipes with unmatched catalog names or unsupported units
 continue to show unavailable rather than an estimate.
+
+## Latest revalidation
+
+Retested on 2026-12-08 at 08:35 local time against the current `master` checkout.
+The test page used temporary test entries; both plan and tracker local-storage
+values were restored after the run. `python 01_data/import_foods.py --check`
+validated 231 records and confirmed the embedded CSV is an exact match.
+
+| Case | Latest result | Notes |
+| --- | --- | --- |
+| 1. Section navigation | Pass | No-fragment startup showed Welcome; navigation, browser Back, and Forward showed the expected screens. |
+| 3. Recipe creation and favorites | Pass | Created a valid custom recipe and found it in the saved-recipe filter. Earlier checks cover invalid entries and favorite toggling. |
+| 27. Food database integrity | Pass | The importer check confirmed all 231 records and exact CSV-to-app synchronization. |
+| 28. Food search and categories | Pass | Search returned `Nectarine (raw)`; Fruit filtering retained the match and its nutrient values. |
+| 29. Food portion calculation | Pass | 150 g of ID 1 displayed 247.5 Calories, 46.5 g protein, 0 g carbohydrates, and 5.4 g fat. |
+| 30. Daily food logging | Pass | Logged across all four meal groups, verified a 250 ml coffee entry, date isolation, and total recalculation after removal. |
+| 31. Daily goals | Pass | Positive goals saved and appeared as progress (`2,000 Calories`, `100 g` protein); a zero goal was rejected. |
+| 32. Custom foods and favorites | Pass | Created, favorited, and edited a custom food; its prior log retained the original nutrient snapshot. |
+| 33. Food-log history and privacy | Pass | Plan and tracker use distinct storage keys; no external HTTP(S) requests occurred. |
+| 34. Food import validation | Pass | Canonical `--check` passed now; malformed-input rejection cases passed in the 2026-12-06 importer run. |
+| 35. Weekly-plan calories | Pass | `Apple (with skin)` showed 26 Calories per serving with user-provided provenance; grocery unchecking and changing planned servings did not alter it. |
+| 36. Screenshot catalog additions | Pass | The 2026-12-06 run verified all 31 additions, unchanged original rows, and correct normalization; no data files changed since that check. |
+
+Cases 2, 4-26 retain the results in the first table above. In particular,
+retailer totals cannot be fully exercised without market-specific price
+snapshots; national benchmarks have no UI/data implementation; package-based
+purchase math, budget-fit calculation, and schema migration are missing.
+Contrast/WCAG 2.2 AA and non-Chromium browser coverage remain unverified.
