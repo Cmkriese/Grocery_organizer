@@ -3,6 +3,11 @@
 ## 2026-12-08
 
 - **Entered by:** Braden Thurgood
+- **Asked:** How can we fix the failure?
+- **Changed:** Explained that quantity validation must also check serving-scaled, unit-converted amounts and combined totals before changing or saving state, with a final guard against displaying non-finite quantities. Suggested regression tests for extreme quantities, aggregation, and serving changes.
+- **Worked:** Yes. This addresses the confirmed overflow without imposing an arbitrary quantity cap; no app behavior was changed.
+
+- **Entered by:** Braden Thurgood
 - **Asked:** Check Validation
 - **Changed:** Reran checks against the current 27-case specification, including recipe/grocery unit matching, saved-state handling, storage blocking, keyboard focus, food logging, and catalog integrity. Updated the validation report with current results.
 - **Worked:** Partially. Nineteen cases pass, seven are partial, and one fails: a finite extreme quantity overflows to an infinite grocery amount. Separate-profile, WCAG contrast, other-browser, and some numeric-boundary checks remain outstanding.

@@ -60,3 +60,10 @@
 
 **Summary of response:** Rechecked the current 27-case specification using Chromium and the food importer, then updated the validation report and required project logs. One numeric-overflow failure remains; separate-profile, cross-browser, WCAG contrast, and some numeric-boundary checks are still outstanding.
 **Files changed:** `02_validation/phase-4-results.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/bradengt.md`
+
+## 2026-12-08 09:10 (local time)
+**Prompt:**
+> How can we fix the failure?
+
+**Summary of response:** Explained a checked-arithmetic fix: validate serving-scaled and unit-converted ingredient quantities and combined totals before changing or persisting state, and guard against formatting non-finite values. Suggested regression tests; app behavior was not changed.
+**Files changed:** `prompts.md`, `prompt-logs/bradengt.md`
