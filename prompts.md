@@ -3,6 +3,11 @@
 ## 2026-12-08
 
 - **Entered by:** Braden Thurgood
+- **Asked:** Check Validation
+- **Changed:** Reran checks against the current 27-case specification, including recipe/grocery unit matching, saved-state handling, storage blocking, keyboard focus, food logging, and catalog integrity. Updated the validation report with current results.
+- **Worked:** Partially. Nineteen cases pass, seven are partial, and one fails: a finite extreme quantity overflows to an infinite grocery amount. Separate-profile, WCAG contrast, other-browser, and some numeric-boundary checks remain outstanding.
+
+- **Entered by:** Braden Thurgood
 - **Asked:** pull
 - **Changed:** Pulled the latest changes from `origin/master`, fast-forwarding `master` from `261336b` to `cd30259`. Reviewed the new scope revalidation and checked the 231-record offline food catalog.
 - **Worked:** Yes. The catalog matches its embedded copy, and the current-scope report records passing navigation, removed-feature, nutrition, legacy-plan, and responsive checks.

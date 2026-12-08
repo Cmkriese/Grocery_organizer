@@ -53,3 +53,10 @@
 
 **Summary of response:** Pulled the latest changes from `origin/master`, fast-forwarding `master` from `261336b` to `cd30259`. Reviewed the updated current-scope validation and confirmed the 231-record offline food catalog matches its embedded copy.
 **Files changed:** `02_validation/phase-4-results.md`, `AGENTS.md`, `README.md`, `index.html`, `prompt-logs/billiamtaylor.md`, `prompts.md`, `spec.md`, `prompt-logs/bradengt.md`
+
+## 2026-12-08 09:04 (local time)
+**Prompt:**
+> Check Validation
+
+**Summary of response:** Rechecked the current 27-case specification using Chromium and the food importer, then updated the validation report and required project logs. One numeric-overflow failure remains; separate-profile, cross-browser, WCAG contrast, and some numeric-boundary checks are still outstanding.
+**Files changed:** `02_validation/phase-4-results.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/bradengt.md`

@@ -182,3 +182,47 @@ No page errors occurred during the Chromium checks. The full 27-case suite,
 WCAG 2.2 AA contrast, and the other supported browsers were not rerun. Saved
 data from a version older than the current version-1 schema still has no
 general migration path; that remains a separate limitation.
+
+## Latest results against the current 27-case specification
+
+Retested on 2026-12-08 at 09:04 local time. Checks used the local Chromium
+`file:` page, isolated temporary browser-storage fixtures, and the food-data
+importer. Plan and food-tracker storage values were restored after browser
+tests. This table is the authoritative current-scope case mapping; older
+sections retain their historical case numbering and feature scope.
+
+| Case | Result | Notes |
+| --- | --- | --- |
+| 1. Section navigation | Pass | Welcome default, section links, direct fragments, and Back/Forward returned to the expected screens. |
+| 2. Shared recipe catalog | Partial | Built-in recipes were available and saved user data remained profile-local; a separate browser profile was not available for isolation testing. |
+| 3. Recipe creation and favorites | Pass | A valid custom recipe survived reload and favorite toggling. Whitespace-only names, zero ingredient quantities, and zero base servings were rejected with alerts and not saved. |
+| 4. Ingredient matching | Pass | Case/spacing-normalized flour names combined; green onion and scallion remained separate. |
+| 5. Volume conversion | Pass | 3 tsp plus 1 tbsp displayed as 2 tbsp. |
+| 6. Weight conversion | Pass | 8 oz plus 1 lb displayed as 1.5 lb. |
+| 7. Incompatible units | Pass | Rice volume and weight, beans measured as cans versus packages, and different can sizes remained separate. |
+| 8. Serving and grocery updates | Pass | Default servings, scaling, matching ingredients, checklist changes, custom item add/remove, navigation, and persistence were covered by the current and preceding Chromium checks. |
+| 9. Nutrition availability | Partial | The exact user-provided Apple catalog calculation and unavailable handling for unmatched ingredients passed. A complete USDA-backed recipe-data path was not available for verification. |
+| 10. Persistence and privacy | Partial | Same-profile reload persistence, separate plan/tracker keys, blocked-storage warning, and no third-party requests were verified. Separate-profile isolation was not. |
+| 11. Storage errors | Pass | Corrupt JSON and an unsupported schema produced warnings without overwriting the original values; the corrupt-data session remained usable. |
+| 12. Weekly meal plan | Pass | Two meals grouped on Tuesday, survived reload, and removing one preserved the other meal's assignment. |
+| 13. Nutrition tracking | Partial | Food logging and date isolation passed; an empty meal plan showed a prompt rather than a zero-valued total. Full per-meal macro completeness and all missing-conversion branches were not rerun. |
+| 14. Planning privacy | Pass | Weekday assignments persisted locally; the browser checks recorded no third-party requests. |
+| 15. Accessibility and supported browsers | Partial | Keyboard focus was visible, inspected controls had accessible names, and responsive widths from 320 px through 1280 px had no horizontal overflow. WCAG 2.2 AA contrast and other browsers remain unverified. |
+| 16. Input bounds and numeric safety | Fail | Whitespace-only names, zero quantities, and zero servings were rejected. However, a finite `1e308` ingredient quantity was accepted; adding its two-serving meal overflowed and displayed `∞ gallons`. |
+| 17. Saved-data migration | Partial | A valid version-1 plan with legacy fields loaded and retained its valid planning data; removed fields disappeared on save. An unsupported version-0 fixture was preserved with a warning, but there is no general older-schema migration. |
+| 18. Food database integrity | Pass | The importer validated 231 records and the exact embedded copy. The original 200 CSV records match the parent of the catalog-expansion commit field-for-field. |
+| 19. Food search and categories | Pass | Search and category filtering returned expected catalog results with reference servings and nutrient values. |
+| 20. Food portion calculation | Pass | ID 1 at 150 g displayed 247.5 Calories, 46.5 g protein, 0 g carbohydrates, and 5.4 g fat; the 250 ml coffee calculation was also checked. |
+| 21. Daily food logging | Pass | Entries across all four meal groups, date isolation, and total updates after removal passed. |
+| 22. Daily goals | Partial | Positive goals persisted and a zero goal was rejected. Negative, malformed, and non-finite goal boundaries were not all rerun. |
+| 23. Custom foods and favorites | Pass | Custom-food creation, editing, favorites, persistence, and unchanged historical log snapshots passed. |
+| 24. Food-log history and privacy | Pass | Date-isolated history persisted; food tracking used a separate local-storage key from the meal plan, with no third-party requests observed. |
+| 25. Food import validation | Pass | The importer check passed, and nine invalid-input fixtures were rejected for schema, duplicate, ID, nutrient, serving-basis, and row-count errors. |
+| 26. Weekly-plan calories | Pass | `Apple (with skin)` showed 26 Calories per serving with user-provided provenance; grocery checkbox and serving changes did not affect it. Unmatched or unsupported ingredients made the result unavailable. |
+| 27. Screenshot catalog additions | Pass | The 31 complete additions were present; all original 200 rows were unchanged, and the embedded copy matched the 231-row CSV. |
+
+`python3 01_data/import_foods.py --check` passed, and `git diff --check`
+reported no whitespace errors. The confirmed numeric-overflow failure should
+be fixed before treating numeric safety as complete. Separate-profile testing,
+full WCAG/browser coverage, older-schema migration, and remaining numeric
+boundaries also remain outstanding.

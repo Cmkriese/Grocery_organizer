@@ -64,6 +64,9 @@ being defined.
 
 ## Change Log
 
+- 2026-12-08: Revalidated all 27 current specification cases and recorded
+  updated pass, partial, and fail results. Found a numeric-overflow failure
+  when scaling an extreme finite ingredient quantity.
 - 2026-12-08: Removed the budget, retailer-comparison screens, and local price
   catalog from the app and specification. Kept nutrition as a separate
   destination, and validated navigation, legacy saved-state compatibility, and
