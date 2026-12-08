@@ -558,3 +558,10 @@
 
 **Summary of response:** Verified that `README.md` is already located at the repository root, so no move was necessary.
 **Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`
+
+## 2026-12-08 09:16 (local time)
+**Prompt:**
+> remember the validation cases we did can you pull up those results again
+
+**Summary of response:** Pulled the latest validation report and summarized the recorded case results, including the current-scope revalidation after removal of budget and retailer comparison features.
+**Files changed:** `prompts.md`, `prompt-logs/Cmkriese.md`

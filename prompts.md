@@ -2,6 +2,11 @@
 
 ## 2026-12-08
 
+- **Entered by:** Carter Kriese
+- **Asked:** Bring up the results from the validation cases completed earlier.
+- **Changed:** Pulled the latest validation report and summarized the recorded pass, partial, fail, and current-scope results.
+- **Worked:** Yes. The report includes the 36-case historical results and the newer revalidation after scope changes.
+
 - **Entered by:** Braden Thurgood
 - **Asked:** How can we fix the failure?
 - **Changed:** Explained that quantity validation must also check serving-scaled, unit-converted amounts and combined totals before changing or saving state, with a final guard against displaying non-finite quantities. Suggested regression tests for extreme quantities, aggregation, and serving changes.
