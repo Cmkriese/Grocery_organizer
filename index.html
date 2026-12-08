@@ -1766,14 +1766,22 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
       return String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
 
+    function isSafeUnitQuantity(amount, unit) {
+      if (!Number.isFinite(amount) || amount <= 0 ||
+          typeof unit !== "string" || unit.trim() === "") {
+        return false;
+      }
+      const convertedAmount = amount * unitInfo(unit).factor;
+      return Number.isFinite(convertedAmount) && convertedAmount > 0;
+    }
+
     function isValidIngredient(ingredient) {
       return ingredient &&
         typeof ingredient.name === "string" &&
         ingredient.name.trim() !== "" &&
-        Number.isFinite(ingredient.amount) &&
-        ingredient.amount > 0 &&
         typeof ingredient.unit === "string" &&
         ingredient.unit.trim() !== "" &&
+        isSafeUnitQuantity(ingredient.amount, ingredient.unit) &&
         (ingredient.packageSize === undefined || typeof ingredient.packageSize === "string");
     }
 
@@ -1834,7 +1842,34 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
           typeof item.id === "string" &&
           isValidIngredient(item) &&
           typeof item.included === "boolean"
-        );
+        ) &&
+        hasSafeSavedQuantities(value);
+    }
+
+    function hasSafeSavedQuantities(value) {
+      const recipes = BUILT_IN_RECIPES.map((recipe) => {
+        const override = value.recipeOverrides.find((item) => item.id === recipe.id);
+        return override ? { ...recipe, ...override } : recipe;
+      }).concat(value.savedRecipes);
+
+      if (recipes.some((recipe) =>
+        recipe.ingredients.some((ingredient) =>
+          !isSafeUnitQuantity(ingredient.amount, ingredient.unit)
+        )
+      )) {
+        return false;
+      }
+
+      if (recipes.some((recipe) =>
+        buildGeneratedItems(
+          [{ id: "recipe-validation", recipeId: recipe.id, servings: 2 }],
+          recipes
+        ).error
+      )) {
+        return false;
+      }
+
+      return !buildGeneratedItems(value.selectedMeals, recipes).error;
     }
 
     let storageAvailable = true;
@@ -1874,7 +1909,7 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
       }
 
       if (!isValidSavedState(parsed)) {
-        disablePersistence("Saved data has an unsupported or incomplete format. The existing saved value was left untouched; changes in this session will not persist.");
+        disablePersistence("Saved data has an unsupported, incomplete, or unsafe format. The existing saved value was left untouched; changes in this session will not persist.");
         return emptyState();
       }
 
@@ -2060,7 +2095,10 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
     }
 
     function formatNumber(value) {
-      return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
+      const options = Math.abs(value) >= 1e12
+        ? { notation: "scientific", maximumFractionDigits: 2 }
+        : { maximumFractionDigits: 2 };
+      return new Intl.NumberFormat("en-US", options).format(value);
     }
 
     function unitInfo(rawUnit) {
@@ -2105,6 +2143,10 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
     }
 
     function formatQuantity(amount, unit, packageSize) {
+      if (!isSafeUnitQuantity(amount, unit)) {
+        setMessage("app-status", "A grocery quantity exceeds the safe display range and was not shown.", true);
+        return "Quantity unavailable";
+      }
       const info = unitInfo(unit);
       const baseAmount = amount * info.factor;
       let displayAmount = baseAmount;
@@ -2432,21 +2474,36 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
       ]);
     }
 
-    function buildGeneratedItems() {
+    function buildGeneratedItems(meals = state.selectedMeals, recipes = allRecipes()) {
       const groups = new Map();
-      state.selectedMeals.forEach((meal) => {
-        const recipe = findRecipe(meal.recipeId);
+      const recipesById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
+      for (const meal of meals) {
+        const recipe = recipesById.get(meal.recipeId);
         if (!recipe) {
-          return;
+          continue;
         }
         const scale = meal.servings / recipe.servings;
-        recipe.ingredients.forEach((ingredient) => {
+        if (!Number.isFinite(scale) || scale <= 0) {
+          return { items: [], error: `Servings for ${recipe.name} cannot be calculated safely.` };
+        }
+        for (const ingredient of recipe.ingredients) {
+          if (!isSafeUnitQuantity(ingredient.amount, ingredient.unit)) {
+            return { items: [], error: `The quantity for ${ingredient.name} cannot be calculated safely.` };
+          }
           const info = unitInfo(ingredient.unit);
           const key = ingredientGroupKey(ingredient, info);
-          const quantity = ingredient.amount * scale * info.factor;
+          const baseAmount = ingredient.amount * info.factor;
+          const quantity = baseAmount * scale;
+          if (!Number.isFinite(quantity) || quantity <= 0) {
+            return { items: [], error: `The quantity for ${ingredient.name} cannot be calculated safely.` };
+          }
           const existing = groups.get(key);
           if (existing) {
-            existing.baseAmount += quantity;
+            const combinedAmount = existing.baseAmount + quantity;
+            if (!Number.isFinite(combinedAmount) || combinedAmount <= 0) {
+              return { items: [], error: `The combined quantity for ${ingredient.name} cannot be calculated safely.` };
+            }
+            existing.baseAmount = combinedAmount;
             existing.sources.add(recipe.name);
           } else {
             groups.set(key, {
@@ -2454,15 +2511,15 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
               name: ingredient.name.trim(),
               unit: info.unit,
               dimension: info.dimension,
-              baseAmount: quantity,
+              baseAmount,
               packageSize: ingredient.packageSize || "",
               sources: new Set([recipe.name])
             });
           }
-        });
-      });
+        }
+      }
 
-      return Array.from(groups.values()).map((item) => {
+      const items = Array.from(groups.values()).map((item) => {
         let amount = item.baseAmount;
         let unit = item.unit;
         if (item.dimension === "volume") {
@@ -2479,25 +2536,34 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
           sources: Array.from(item.sources)
         };
       });
+      return { items, error: "" };
     }
 
     function currentItems() {
-      const generated = buildGeneratedItems().filter((item) => {
-        const preference = state.itemPreferences[item.key];
-        return !preference || !preference.removed;
-      });
+      const generatedResult = buildGeneratedItems();
       const custom = state.customGroceryItems.map((item) => ({
         ...item,
         key: `custom:${item.id}`,
         sources: ["Added by you"]
       }));
-      return generated.concat(custom);
+      if (generatedResult.error) {
+        return { items: custom, error: generatedResult.error };
+      }
+      const generated = generatedResult.items.filter((item) => {
+        const preference = state.itemPreferences[item.key];
+        return !preference || !preference.removed;
+      });
+      return { items: generated.concat(custom), error: "" };
     }
 
     function renderGroceryList() {
       const list = document.getElementById("grocery-items");
       list.replaceChildren();
-      const items = currentItems();
+      const result = currentItems();
+      const items = result.items;
+      if (result.error) {
+        setMessage("app-status", result.error, true);
+      }
       document.getElementById("grocery-empty").hidden = items.length > 0;
 
       items.forEach((item) => {
@@ -3215,11 +3281,17 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
         setMessage("recipe-message", "That recipe is no longer available. Refresh the recipe list and try again.", true);
         return;
       }
-      state.selectedMeals.push({
+      const meal = {
         id: `meal-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         recipeId,
         servings: 2
-      });
+      };
+      const result = buildGeneratedItems([...state.selectedMeals, meal]);
+      if (result.error) {
+        setMessage("recipe-message", result.error, true);
+        return;
+      }
+      state.selectedMeals.push(meal);
       saveState();
       renderAll();
       setMessage("recipe-message", `${recipe.name} added to your plan for 2 servings.`, false);
@@ -3309,6 +3381,15 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
         setMessage("app-status", "Servings must be a whole number greater than zero.", true);
         return;
       }
+      const candidateMeals = state.selectedMeals.map((candidate) =>
+        candidate.id === meal.id ? { ...candidate, servings } : candidate
+      );
+      const result = buildGeneratedItems(candidateMeals);
+      if (result.error) {
+        input.value = String(meal.servings);
+        setMessage("app-status", result.error, true);
+        return;
+      }
       meal.servings = servings;
       saveState();
       renderAll();
@@ -3367,6 +3448,23 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
         ingredients
       };
 
+      const candidateRecipes = allRecipes().map((recipe) =>
+        recipe.id === updatedRecipe.id ? updatedRecipe : recipe
+      );
+      if (!candidateRecipes.some((recipe) => recipe.id === updatedRecipe.id)) {
+        candidateRecipes.push(updatedRecipe);
+      }
+      const defaultMealResult = buildGeneratedItems(
+        [{ id: "recipe-validation", recipeId: updatedRecipe.id, servings: 2 }],
+        candidateRecipes
+      );
+      const currentPlanResult = buildGeneratedItems(state.selectedMeals, candidateRecipes);
+      const quantityError = defaultMealResult.error || currentPlanResult.error;
+      if (quantityError) {
+        setMessage("recipe-form-error", quantityError, true);
+        return;
+      }
+
       if (editingRecipeId) {
         const savedIndex = state.savedRecipes.findIndex((recipe) => recipe.id === editingRecipeId);
         if (savedIndex >= 0) {
@@ -3410,6 +3508,10 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
         setMessage("item-form-error", "Enter an item name, a positive quantity, and a unit.", true);
         return;
       }
+      if (!isSafeUnitQuantity(amount, unit)) {
+        setMessage("item-form-error", "That quantity is too large or small to calculate safely.", true);
+        return;
+      }
 
       state.customGroceryItems.push({
         id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -3442,8 +3544,11 @@ id,name,category,serving_size,serving_unit,calories,protein,carbs,fat
       saveState();
       const items = currentItems();
       input.closest(".grocery-row").classList.toggle("is-excluded", !input.checked);
-      updateGrocerySummary(items);
+      updateGrocerySummary(items.items);
       setMessage("app-status", input.checked ? "Item marked as needed." : "Item marked as not needed.", false);
+      if (items.error) {
+        setMessage("app-status", items.error, true);
+      }
     }
 
     function removeGroceryItem(itemKey) {

@@ -64,6 +64,9 @@ being defined.
 
 ## Change Log
 
+- 2026-12-08: Added checked arithmetic for recipe scaling, unit conversion,
+  combined grocery quantities, and saved data. Inputs that overflow fail with
+  clear messages; compact formatting keeps finite large quantities responsive.
 - 2026-12-08: Revalidated all 27 current specification cases and recorded
   updated pass, partial, and fail results. Found a numeric-overflow failure
   when scaling an extreme finite ingredient quantity.

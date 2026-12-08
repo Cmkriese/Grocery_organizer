@@ -188,7 +188,8 @@ general migration path; that remains a separate limitation.
 Retested on 2026-12-08 at 09:04 local time. Checks used the local Chromium
 `file:` page, isolated temporary browser-storage fixtures, and the food-data
 importer. Plan and food-tracker storage values were restored after browser
-tests. This table is the authoritative current-scope case mapping; older
+tests. Case 16 was subsequently revalidated at 09:18 after the numeric-safety
+fix. This table is the authoritative current-scope case mapping; older
 sections retain their historical case numbering and feature scope.
 
 | Case | Result | Notes |
@@ -208,7 +209,7 @@ sections retain their historical case numbering and feature scope.
 | 13. Nutrition tracking | Partial | Food logging and date isolation passed; an empty meal plan showed a prompt rather than a zero-valued total. Full per-meal macro completeness and all missing-conversion branches were not rerun. |
 | 14. Planning privacy | Pass | Weekday assignments persisted locally; the browser checks recorded no third-party requests. |
 | 15. Accessibility and supported browsers | Partial | Keyboard focus was visible, inspected controls had accessible names, and responsive widths from 320 px through 1280 px had no horizontal overflow. WCAG 2.2 AA contrast and other browsers remain unverified. |
-| 16. Input bounds and numeric safety | Fail | Whitespace-only names, zero quantities, and zero servings were rejected. However, a finite `1e308` ingredient quantity was accepted; adding its two-serving meal overflowed and displayed `∞ gallons`. |
+| 16. Input bounds and numeric safety | Pass | Whitespace-only names, zero quantities, and zero servings are rejected. Extreme unit conversions, default-serving scale, within-recipe and cross-recipe sums, serving changes, and custom grocery items now reject overflow without persisting invalid changes. Large finite values use compact notation and do not overflow responsive layouts. |
 | 17. Saved-data migration | Partial | A valid version-1 plan with legacy fields loaded and retained its valid planning data; removed fields disappeared on save. An unsupported version-0 fixture was preserved with a warning, but there is no general older-schema migration. |
 | 18. Food database integrity | Pass | The importer validated 231 records and the exact embedded copy. The original 200 CSV records match the parent of the catalog-expansion commit field-for-field. |
 | 19. Food search and categories | Pass | Search and category filtering returned expected catalog results with reference servings and nutrient values. |
@@ -222,7 +223,21 @@ sections retain their historical case numbering and feature scope.
 | 27. Screenshot catalog additions | Pass | The 31 complete additions were present; all original 200 rows were unchanged, and the embedded copy matched the 231-row CSV. |
 
 `python3 01_data/import_foods.py --check` passed, and `git diff --check`
-reported no whitespace errors. The confirmed numeric-overflow failure should
-be fixed before treating numeric safety as complete. Separate-profile testing,
-full WCAG/browser coverage, older-schema migration, and remaining numeric
-boundaries also remain outstanding.
+reported no whitespace errors. The current case results are 20 pass, 7
+partial, and no known failures. Separate-profile testing, full WCAG/browser
+coverage, older-schema migration, and remaining numeric-boundary cases remain
+outstanding.
+
+### Numeric-safety fix revalidation
+
+Retested on 2026-12-08 at 09:18 local time in Chromium. The app now checks
+converted ingredient quantities and serving-scaled amounts before saving a
+recipe or adding/changing a planned meal. It also checks sums before combining
+grocery items, rejects unsafe custom grocery quantities, and refuses unsafe
+saved plan data without overwriting it. The confirmed `1e308` overflow,
+same-recipe and cross-recipe aggregation overflow, and an overflowing serving
+change were rejected with visible errors. The previous servings remained
+selected, and invalid recipes/items were not persisted. A finite `1e307`
+quantity displayed in compact scientific notation without horizontal overflow
+at 320 px, 768 px, or 1280 px. Normal volume, weight, and incompatible-unit
+conversion checks continued to pass.

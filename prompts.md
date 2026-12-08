@@ -3,6 +3,11 @@
 ## 2026-12-08
 
 - **Entered by:** Braden Thurgood
+- **Asked:** Ok. DO it
+- **Changed:** Added checked quantity validation before recipe saves, meal additions, serving changes, and grocery aggregation; rejected unsafe saved or manual grocery quantities and used compact notation for large finite values. Updated validation and project logs.
+- **Worked:** Yes. Chromium regression checks reject overflow without persisting invalid changes, preserve normal conversions, and show no horizontal overflow at 320 px, 768 px, or 1280 px.
+
+- **Entered by:** Braden Thurgood
 - **Asked:** How can we fix the failure?
 - **Changed:** Explained that quantity validation must also check serving-scaled, unit-converted amounts and combined totals before changing or saving state, with a final guard against displaying non-finite quantities. Suggested regression tests for extreme quantities, aggregation, and serving changes.
 - **Worked:** Yes. This addresses the confirmed overflow without imposing an arbitrary quantity cap; no app behavior was changed.

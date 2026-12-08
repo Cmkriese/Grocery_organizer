@@ -67,3 +67,10 @@
 
 **Summary of response:** Explained a checked-arithmetic fix: validate serving-scaled and unit-converted ingredient quantities and combined totals before changing or persisting state, and guard against formatting non-finite values. Suggested regression tests; app behavior was not changed.
 **Files changed:** `prompts.md`, `prompt-logs/bradengt.md`
+
+## 2026-12-08 09:18 (local time)
+**Prompt:**
+> Ok. DO it
+
+**Summary of response:** Added checks for unit-conversion, serving-scale, and combined-quantity overflow before saving recipes or plans; unsafe stored and manually added quantities are also rejected. Chromium checks confirmed invalid changes are not persisted, ordinary conversions still work, and large finite numbers do not cause horizontal overflow.
+**Files changed:** `index.html`, `02_validation/phase-4-results.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/bradengt.md`
