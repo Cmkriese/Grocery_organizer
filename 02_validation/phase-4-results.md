@@ -1,6 +1,11 @@
 # Phase 4 Validation Results
 
-Date: 2026-12-03
+Original validation date: 2026-12-03
+
+> **Scope note:** Results in the historical sections below predate removal of
+> budget and retailer price-comparison features. The current specification and
+> the latest scope revalidation at the end of this report supersede those
+> feature-specific results.
 
 ## Test environment
 
@@ -157,3 +162,23 @@ retailer totals cannot be fully exercised without market-specific price
 snapshots; national benchmarks have no UI/data implementation; package-based
 purchase math, budget-fit calculation, and schema migration are missing.
 Contrast/WCAG 2.2 AA and non-Chromium browser coverage remain unverified.
+
+## Current-scope revalidation
+
+Retested on 2026-12-08 after removing the budget and retailer price-comparison
+features. The temporary legacy-state test data was restored after the run.
+
+| Check | Result | Notes |
+| --- | --- | --- |
+| Navigation and screen separation | Pass | Welcome is the no-fragment default. Recipe, weekly-plan, grocery-list, and Nutrition destinations work; browser Back/Forward returned to the expected sections. |
+| Removed UI | Pass | The budget form, comparison controls, Smith's price catalog, store-result panel, and old navigation links are absent. |
+| Nutrition preservation | Pass | `#nutrition` opens a dedicated Nutrition screen with the food tracker still present. |
+| Legacy saved plan | Pass | A valid version-1 plan containing old budget/comparison fields loaded without a persistence warning. After a meal save, the plan and meal remained while obsolete fields were omitted. The original browser storage values were restored. |
+| Responsive layout | Pass | Welcome, Recipes, Weekly Meal Plan, Grocery List, and Nutrition had no horizontal overflow at 320 px, 768 px, and 1280 px. |
+| Food catalog synchronization | Pass | `01_data/import_foods.py --check` validated 231 records and confirmed the embedded app data exactly matches the CSV. |
+| Diff whitespace check | Pass | `git diff --check` reported no whitespace errors. |
+
+No page errors occurred during the Chromium checks. The full 27-case suite,
+WCAG 2.2 AA contrast, and the other supported browsers were not rerun. Saved
+data from a version older than the current version-1 schema still has no
+general migration path; that remains a separate limitation.

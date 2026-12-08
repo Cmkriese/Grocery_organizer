@@ -173,3 +173,10 @@
 
 **Summary of response:** Confirmed the configured GitHub remote and provided the canonical repository link.
 **Files changed:** prompts.md, prompt-logs/billiamtaylor.md
+
+## 2026-12-08 08:43 (local time)
+**Prompt:**
+> remove the budget and store comparison. Remove the price data section as well.
+
+**Summary of response:** Removed budget and retailer price-comparison features from the app and specification while keeping recipe planning, grocery checklists, weekly planning, and nutrition. Validated navigation, legacy saved-plan compatibility, responsive layouts, and food catalog synchronization; broader accessibility and cross-browser checks remain outstanding.
+**Files changed:** index.html, spec.md, README.md, 02_validation/phase-4-results.md, AGENTS.md, prompts.md, prompt-logs/billiamtaylor.md

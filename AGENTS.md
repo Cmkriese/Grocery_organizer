@@ -64,6 +64,10 @@ being defined.
 
 ## Change Log
 
+- 2026-12-08: Removed the budget, retailer-comparison screens, and local price
+  catalog from the app and specification. Kept nutrition as a separate
+  destination, and validated navigation, legacy saved-state compatibility, and
+  food-catalog synchronization.
 - 2026-12-08: Revalidated the latest food catalog, recipe flow, food search,
   portion math, food log, goals, custom-food snapshots, and weekly-plan
   calories. Updated the validation report with current results and remaining
