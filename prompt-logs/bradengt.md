@@ -75,6 +75,13 @@
 **Summary of response:** Added checks for unit-conversion, serving-scale, and combined-quantity overflow before saving recipes or plans; unsafe stored and manually added quantities are also rejected. Chromium checks confirmed invalid changes are not persisted, ordinary conversions still work, and large finite numbers do not cause horizontal overflow.
 **Files changed:** `index.html`, `02_validation/phase-4-results.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/bradengt.md`
 
+## 2026-12-10 12:58 (local time)
+**Prompt:**
+> pull
+
+**Summary of response:** Checked `origin/master`; the branch was already current, so no app changes needed pulling.
+**Files changed:** `prompts.md`, `prompt-logs/bradengt.md`
+
 ## 2026-12-08 13:57 (local time)
 **Prompt:**
 > pull
